@@ -37,10 +37,11 @@ def _collect_hl7_names() -> None:
             continue
         for cat in _CATEGORIES:
             cat_dir = ver_dir / cat
-            if cat_dir.is_dir():
-                for p in cat_dir.glob("*.py"):
-                    if p.stem != "__init__":
-                        _ALL_HL7_NAMES.add(p.stem)
+            if not cat_dir.is_dir():
+                continue
+            for p in cat_dir.glob("*.py"):
+                if p.stem != "__init__":
+                    _ALL_HL7_NAMES.add(p.stem)
 
 
 _collect_hl7_names()
