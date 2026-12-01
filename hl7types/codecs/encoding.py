@@ -52,6 +52,16 @@ def split_segments(wire: str, segment_separator: str) -> list[str]:
     return [segment for segment in wire.split(segment_separator) if segment]
 
 
+def _lenient_encoding_chars(msh2: str, fallback: EncodingChars) -> EncodingChars:
+    return EncodingChars(
+        component=msh2[0] if len(msh2) > 0 else fallback.component,
+        repetition=msh2[1] if len(msh2) > 1 else fallback.repetition,
+        escape=msh2[2] if len(msh2) > 2 else fallback.escape,
+        subcomponent=msh2[3] if len(msh2) > 3 else fallback.subcomponent,
+        truncation=msh2[4] if len(msh2) > 4 else "",
+    )
+
+
 def encoding_from_segment(
     segment: str,
     *,
@@ -67,13 +77,7 @@ def encoding_from_segment(
     if strict:
         base = EncodingChars.from_msh2(msh2, hl7_version) if msh2 else fallback
     else:
-        base = EncodingChars(
-            component=msh2[0] if len(msh2) > 0 else fallback.component,
-            repetition=msh2[1] if len(msh2) > 1 else fallback.repetition,
-            escape=msh2[2] if len(msh2) > 2 else fallback.escape,
-            subcomponent=msh2[3] if len(msh2) > 3 else fallback.subcomponent,
-            truncation=msh2[4] if len(msh2) > 4 else "",
-        )
+        base = _lenient_encoding_chars(msh2, fallback)
     return EncodingChars(
         field=field,
         component=base.component,

@@ -202,6 +202,233 @@ def _parse_field(raw: str, base_type: Any, is_list: bool, enc: EncodingChars) ->
     return _parse_rep(raw, base_type, enc)
 
 
+def _encoding_for_segment(seg_str: str, seg_name: str, enc: EncodingChars) -> EncodingChars:
+    if seg_name not in DELIM_DEF or len(seg_str) <= 3:
+        return enc
+    if seg_str[3] == enc.field:
+        return enc
+    return encoding_from_segment(seg_str, fallback=enc) or enc
+
+
+def _decode_segment_fields(
+    tokens: list[str],
+    pos_map: dict[int, tuple[str, Any, bool]],
+    enc: EncodingChars,
+    *,
+    delimiter_definition: bool,
+) -> dict[str, Any]:
+    data: dict[str, Any] = {}
+    if delimiter_definition and 1 in pos_map:
+        data[pos_map[1][0]] = enc.field
+
+    start = 2 if delimiter_definition else 1
+    for i, token in enumerate(tokens[1:], start=start):
+        if i not in pos_map:
+            continue
+        if delimiter_definition and i == 2:
+            data[pos_map[2][0]] = token
+            continue
+        if not token:
+            continue
+        fname, base_type, is_list = pos_map[i]
+        val = _parse_field(token, base_type, is_list, enc)
+        if val is not None:
+            data[fname] = val
+    return data
+
+
+def _lenient_segment_value(
+    seg_cls: type[BaseModel], fname: str, base_type: Any, is_list: bool
+) -> Any:
+    if not is_list:
+        return {} if _is_model(base_type) else ""
+    fi = seg_cls.model_fields[fname]
+    min_len = next((c.min_length for c in fi.metadata if isinstance(c, MinLen)), 0)
+    if min_len < 1:
+        return []
+    return [{}] if _is_model(base_type) else [""]
+
+
+def _fill_missing_segment_fields(
+    seg_cls: type[BaseModel],
+    pos_map: dict[int, tuple[str, Any, bool]],
+    data: dict[str, Any],
+) -> list[str]:
+    skipped: list[str] = []
+    for _, (fname, base_type, is_list) in pos_map.items():
+        if fname in data or not seg_cls.model_fields[fname].is_required():
+            continue
+        skipped.append(fname)
+        data[fname] = _lenient_segment_value(seg_cls, fname, base_type, is_list)
+    return skipped
+
+
+def _report_diagnostic(message: str, diagnostics: list[str] | None) -> None:
+    if diagnostics is not None:
+        diagnostics.append(message)
+        return
+    warnings.warn(message, UserWarning, stacklevel=2)
+
+
+def _skip_unreachable_segments(
+    segs: list[tuple[str, str]],
+    idx: int,
+    reachable: frozenset[str],
+    model_name: str,
+    diagnostics: list[str] | None,
+) -> int:
+    while idx < len(segs) and segs[idx][0] not in reachable:
+        _report_diagnostic(
+            f"Skipped unknown segment {segs[idx][0]!r} in {model_name}.",
+            diagnostics,
+        )
+        idx += 1
+    return idx
+
+
+def _decode_list_struct(
+    segs: list[tuple[str, str]],
+    idx: int,
+    model_cls: type[BaseModel],
+    enc: EncodingChars,
+    strict: bool,
+    registry: HL7Registry | None,
+    reachable: frozenset[str],
+    dt_parser: Callable[[str], str] | None,
+    dtm_parser: Callable[[str], str] | None,
+    diagnostics: list[str] | None,
+) -> tuple[int, list[BaseModel]]:
+    items: list[BaseModel] = []
+    while idx < len(segs):
+        idx = _skip_unreachable_segments(segs, idx, reachable, model_cls.__name__, diagnostics)
+        if idx >= len(segs):
+            break
+        new_idx, item = _decode_struct(
+            segs,
+            idx,
+            model_cls,
+            enc,
+            strict=strict,
+            registry=registry,
+            _globally_reachable=reachable,
+            dt_parser=dt_parser,
+            dtm_parser=dtm_parser,
+            _diagnostics=diagnostics,
+        )
+        if item is None:
+            break
+        items.append(item)
+        idx = new_idx
+    return idx, items
+
+
+def _decode_model_fields(
+    segs: list[tuple[str, str]],
+    idx: int,
+    model_cls: type[BaseModel],
+    hints: dict[str, Any],
+    enc: EncodingChars,
+    strict: bool,
+    registry: HL7Registry | None,
+    reachable: frozenset[str],
+    dt_parser: Callable[[str], str] | None,
+    dtm_parser: Callable[[str], str] | None,
+    diagnostics: list[str] | None,
+) -> tuple[int, dict[str, Any]]:
+    data: dict[str, Any] = {}
+    for fname in model_cls.model_fields:
+        idx, value = _decode_model_field(
+            segs,
+            idx,
+            fname,
+            hints.get(fname),
+            model_cls.__name__,
+            enc,
+            strict,
+            registry,
+            reachable,
+            dt_parser,
+            dtm_parser,
+            diagnostics,
+        )
+        if value is not None:
+            data[fname] = value
+    return idx, data
+
+
+def _decode_model_field(
+    segs: list[tuple[str, str]],
+    idx: int,
+    fname: str,
+    annotation: Any,
+    model_name: str,
+    enc: EncodingChars,
+    strict: bool,
+    registry: HL7Registry | None,
+    reachable: frozenset[str],
+    dt_parser: Callable[[str], str] | None,
+    dtm_parser: Callable[[str], str] | None,
+    diagnostics: list[str] | None,
+) -> tuple[int, Any]:
+    if annotation is None:
+        return idx, None
+    base_type, is_list = _unwrap(annotation)
+    if not _is_model(base_type):
+        return idx, None
+
+    idx = _skip_unreachable_segments(segs, idx, reachable, model_name, diagnostics)
+    seg_name = base_type.__name__
+    resolved_type = (
+        registry.get_segment(seg_name) if registry and is_segment_cls(base_type, registry) else None
+    ) or base_type
+    if is_list:
+        idx, items = _decode_list_struct(
+            segs,
+            idx,
+            resolved_type,
+            enc,
+            strict,
+            registry,
+            reachable,
+            dt_parser,
+            dtm_parser,
+            diagnostics,
+        )
+        return idx, items or None
+
+    new_idx, item = _decode_struct(
+        segs,
+        idx,
+        resolved_type,
+        enc,
+        strict=strict,
+        registry=registry,
+        _globally_reachable=reachable,
+        dt_parser=dt_parser,
+        dtm_parser=dtm_parser,
+        _diagnostics=diagnostics,
+    )
+    return (new_idx, item) if item is not None else (idx, None)
+
+
+def _fill_missing_struct_fields(
+    model_cls: type[BaseModel], hints: dict[str, Any], data: dict[str, Any]
+) -> list[str]:
+    skipped: list[str] = []
+    for fname, fi in model_cls.model_fields.items():
+        if fname in data or not fi.is_required():
+            continue
+        ann = hints.get(fname)
+        if ann is None:
+            continue
+        base_type, is_list = _unwrap(ann)
+        if not _is_model(base_type):
+            continue
+        skipped.append(fname)
+        data[fname] = [] if is_list else base_type.model_construct()
+    return skipped
+
+
 def decode_er7_segment(
     seg_str: str,
     seg_cls: type[BaseModel],
@@ -273,72 +500,18 @@ def decode_er7_segment(
     'AA'
     """
     seg_name = seg_cls.__name__
-
-    if seg_name in DELIM_DEF and len(seg_str) > 3:
-        field_sep = seg_str[3]
-        if field_sep != enc.field:
-            # Version unknown at this point; truncation support requires decode_er7 path
-            detected = encoding_from_segment(seg_str, fallback=enc)
-            if detected is not None:
-                enc = detected
+    enc = _encoding_for_segment(seg_str, seg_name, enc)
 
     tokens = seg_str.split(enc.field)
     pm = _build_pos_map(seg_cls)
-    data: dict[str, Any] = {}
-
-    if seg_name in DELIM_DEF:
-        if 1 in pm:
-            data[pm[1][0]] = enc.field
-        for i, token in enumerate(tokens[1:], start=2):
-            if i not in pm:
-                continue
-            if i == 2:
-                data[pm[2][0]] = token
-                continue
-            if not token:
-                continue
-            fname, base_type, is_list = pm[i]
-            val = _parse_field(token, base_type, is_list, enc)
-            if val is not None:
-                data[fname] = val
-    else:
-        for i, token in enumerate(tokens[1:], start=1):
-            if not token or i not in pm:
-                continue
-            fname, base_type, is_list = pm[i]
-            val = _parse_field(token, base_type, is_list, enc)
-            if val is not None:
-                data[fname] = val
+    data = _decode_segment_fields(tokens, pm, enc, delimiter_definition=seg_name in DELIM_DEF)
 
     if not strict:
         # Real-world messages routinely omit fields that the XSD marks as required.
         # Inject safe empty defaults so model_validate doesn't raise on missing keys:
         # composite fields get an empty dict (all their sub-fields are optional so
         # Pydantic constructs a zero-value instance), lists get [], scalars get "".
-        skipped_fields: list[str] = []
-
-        for _, (fname, base_type, is_list) in pm.items():
-            if fname in data:
-                continue
-            if not seg_cls.model_fields[fname].is_required():
-                continue
-
-            skipped_fields.append(fname)
-
-            if is_list:
-                fi = seg_cls.model_fields[fname]
-                min_len = next(
-                    (c.min_length for c in fi.metadata if isinstance(c, MinLen)),
-                    0,
-                )
-                if min_len >= 1:
-                    data[fname] = [{}] if _is_model(base_type) else [""]
-                else:
-                    data[fname] = []
-            elif _is_model(base_type):
-                data[fname] = {}
-            else:
-                data[fname] = ""
+        skipped_fields = _fill_missing_segment_fields(seg_cls, pm, data)
 
         if skipped_fields:
             msg = (
@@ -346,10 +519,7 @@ def decode_er7_segment(
                 f"on segment {seg_name}: {', '.join(skipped_fields)}. "
                 "Placeholder values were injected because strict=False."
             )
-            if _diagnostics is not None:
-                _diagnostics.append(msg)
-            else:
-                warnings.warn(msg, UserWarning, stacklevel=2)
+            _report_diagnostic(msg, _diagnostics)
 
     context: dict[str, Any] | None = None
     if dt_parser is not None or dtm_parser is not None:
@@ -392,78 +562,19 @@ def _decode_struct(
     if _globally_reachable is None:
         _globally_reachable = _reachable_segment_names(model_cls, registry)
 
-    for fname in model_cls.model_fields:
-        ann = hints.get(fname)
-        if ann is None:
-            continue
-        base_type, is_list = _unwrap(ann)
-        if not _is_model(base_type):
-            continue
-
-        # Drain segments whose names are not reachable anywhere in the message
-        # structure. These are true unknowns (e.g. unregistered Z-segments).
-        while idx < len(segs) and segs[idx][0] not in _globally_reachable:
-            msg = f"Skipped unknown segment {segs[idx][0]!r} in {model_cls.__name__}."
-            if _diagnostics is not None:
-                _diagnostics.append(msg)
-            else:
-                warnings.warn(msg, UserWarning, stacklevel=2)
-            idx += 1
-
-        seg_name = base_type.__name__
-        resolved_type = (
-            registry.get_segment(seg_name)
-            if registry and is_segment_cls(base_type, registry)
-            else None
-        ) or base_type
-
-        if is_list:
-            items: list[Any] = []
-            while idx < len(segs):
-                # Drain unknowns between repetitions of a list field too.
-                while idx < len(segs) and segs[idx][0] not in _globally_reachable:
-                    msg = f"Skipped unknown segment {segs[idx][0]!r} in {model_cls.__name__}."
-                    if _diagnostics is not None:
-                        _diagnostics.append(msg)
-                    else:
-                        warnings.warn(msg, UserWarning, stacklevel=2)
-                    idx += 1
-                if idx >= len(segs):
-                    break
-                new_idx, item = _decode_struct(
-                    segs,
-                    idx,
-                    resolved_type,
-                    enc,
-                    strict=strict,
-                    registry=registry,
-                    _globally_reachable=_globally_reachable,
-                    dt_parser=dt_parser,
-                    dtm_parser=dtm_parser,
-                    _diagnostics=_diagnostics,
-                )
-                if item is None:
-                    break
-                items.append(item)
-                idx = new_idx
-            if items:
-                data[fname] = items
-        else:
-            new_idx, item = _decode_struct(
-                segs,
-                idx,
-                resolved_type,
-                enc,
-                strict=strict,
-                registry=registry,
-                _globally_reachable=_globally_reachable,
-                dt_parser=dt_parser,
-                dtm_parser=dtm_parser,
-                _diagnostics=_diagnostics,
-            )
-            if item is not None:
-                data[fname] = item
-                idx = new_idx
+    idx, data = _decode_model_fields(
+        segs,
+        idx,
+        model_cls,
+        hints,
+        enc,
+        strict,
+        registry,
+        _globally_reachable,
+        dt_parser,
+        dtm_parser,
+        _diagnostics,
+    )
 
     if not data:
         return idx, None
@@ -475,20 +586,7 @@ def _decode_struct(
         # for any required model-type field that wasn't found in the segment stream.
         # Scalar required fields on message/group models are not handled here because
         # those are owned by segments, which are covered in decode_er7_segment above.
-        skipped_fields: list[str] = []
-
-        for fname, fi in model_cls.model_fields.items():
-            if fname in data or not fi.is_required():
-                continue
-            ann = hints.get(fname)
-            if ann is None:
-                continue
-            base_type, is_list = _unwrap(ann)
-            if not _is_model(base_type):
-                continue
-
-            skipped_fields.append(fname)
-            data[fname] = [] if is_list else base_type.model_construct()
+        skipped_fields = _fill_missing_struct_fields(model_cls, hints, data)
 
         if skipped_fields:
             msg = (
@@ -496,10 +594,7 @@ def _decode_struct(
                 f"field(s) on {model_cls.__name__}: {', '.join(skipped_fields)}. "
                 "Placeholder values were injected because strict=False."
             )
-            if _diagnostics is not None:
-                _diagnostics.append(msg)
-            else:
-                warnings.warn(msg, UserWarning, stacklevel=2)
+            _report_diagnostic(msg, _diagnostics)
 
     context: dict[str, Any] | None = None
     if dt_parser is not None or dtm_parser is not None:
@@ -510,6 +605,41 @@ def _decode_struct(
 def _seg_name(seg_str: str, field_sep: str = "|") -> str:
     idx = seg_str.find(field_sep)
     return seg_str[:idx] if idx != -1 else seg_str
+
+
+def _message_structure(msh9: str, comp_sep: str) -> str:
+    parts = msh9.split(comp_sep)
+    if len(parts) >= 3 and parts[2]:
+        return parts[2]
+    if len(parts) >= 2 and parts[0] and parts[1]:
+        return f"{parts[0]}_{parts[1]}"
+    return parts[0]
+
+
+def _load_message_class(version: str, structure: str) -> type[BaseModel]:
+    mod_name = version_to_module(version)
+    try:
+        module = importlib.import_module(f"hl7types.hl7.{mod_name}.messages.{structure}")
+        return getattr(module, structure)
+    except (ModuleNotFoundError, AttributeError) as exc:
+        raise ValueError(
+            f"Unknown message structure {structure!r} for HL7 version {version!r}"
+        ) from exc
+
+
+def _message_details(msh_str: str) -> tuple[str, str, str]:
+    if len(msh_str) < 4:
+        raise ValueError(f"MSH segment too short to contain a field separator: {msh_str!r}")
+    tokens = msh_str.split(msh_str[3])
+    msh2 = tokens[1] if len(tokens) > 1 else ""
+    msh12 = tokens[11] if len(tokens) > 11 else ""
+    enc = EncodingChars.from_msh2(msh2, msh12 or None) if msh2 else DEFAULT_ENCODING
+    msh9 = tokens[8] if len(tokens) > 8 else ""
+    if not msh9:
+        raise ValueError("MSH.9 is empty. Unable to auto-detect message type")
+    if not msh12:
+        raise ValueError("MSH.12 is empty. Unable to auto-detect HL7 version")
+    return msh9, msh12, enc.component
 
 
 def _resolve_msg_cls(
@@ -523,30 +653,8 @@ def _resolve_msg_cls(
     if not msh_str:
         raise ValueError("No MSH segment found, cannot auto-detect message type")
 
-    if len(msh_str) < 4:
-        raise ValueError(f"MSH segment too short to contain a field separator: {msh_str!r}")
-    field_sep = msh_str[3]
-    tokens = msh_str.split(field_sep)
-    msh2 = tokens[1] if len(tokens) > 1 else ""
-    msh12 = tokens[11] if len(tokens) > 11 else ""
-    enc = EncodingChars.from_msh2(msh2, msh12 or None) if msh2 else DEFAULT_ENCODING
-    comp_sep = enc.component
-
-    msh9 = tokens[8] if len(tokens) > 8 else ""
-
-    if not msh9:
-        raise ValueError("MSH.9 is empty. Unable to auto-detect message type")
-    if not msh12:
-        raise ValueError("MSH.12 is empty. Unable to auto-detect HL7 version")
-
-    parts = msh9.split(comp_sep)
-    if len(parts) >= 3 and parts[2]:
-        structure = parts[2]
-    elif len(parts) >= 2 and parts[0] and parts[1]:
-        structure = f"{parts[0]}_{parts[1]}"
-    else:
-        structure = parts[0]
-
+    msh9, msh12, comp_sep = _message_details(msh_str)
+    structure = _message_structure(msh9, comp_sep)
     version = msh12.split(comp_sep)[0]
 
     if registry:
@@ -554,14 +662,7 @@ def _resolve_msg_cls(
         if cls is not None:
             return cls
 
-    mod_name = version_to_module(version)
-    try:
-        module = importlib.import_module(f"hl7types.hl7.{mod_name}.messages.{structure}")
-        return getattr(module, structure)
-    except (ModuleNotFoundError, AttributeError) as exc:
-        raise ValueError(
-            f"Unknown message structure {structure!r} for HL7 version {version!r}"
-        ) from exc
+    return _load_message_class(version, structure)
 
 
 def decode_er7(
