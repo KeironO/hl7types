@@ -40,7 +40,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install nox
-        run: uv tool install 'nox[pbs]''
+        run: uv tool install 'nox[pbs]'
 
       - name: Run examples
         run: nox -s "examples-3.13"
