@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 from .CQ import CQ
 from .CWE import CWE
@@ -23,7 +23,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class TQ(HL7Model):
+class TQ(HL7Composite):
     """Timing quantity (S2.A.76).
 
     Attributes
@@ -65,6 +65,9 @@ class TQ(HL7Model):
         TQ.12 (opt) - Total Occurrences (NM)
     """
 
+    datatype_id = 'TQ'
+    version = '2.6'
+
     tq_1: Optional[CQ] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -74,6 +77,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.1",
         title="Quantity",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_2: Optional[RI] = Field(
@@ -85,6 +89,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.2",
         title="Interval",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'RI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_3: Optional[str] = Field(
@@ -97,6 +102,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.3",
         title="Duration",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_4: Optional[str] = Field(
@@ -109,6 +115,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.4",
         title="Start Date/Time",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_5: Optional[str] = Field(
@@ -121,6 +128,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.5",
         title="End Date/Time",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_6: Optional[str] = Field(
@@ -133,6 +141,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.6",
         title="Priority",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_7: Optional[str] = Field(
@@ -145,6 +154,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.7",
         title="Condition",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_8: Optional[str] = Field(
@@ -156,6 +166,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.8",
         title="Text",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_9: Optional[str] = Field(
@@ -168,6 +179,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.9",
         title="Conjunction",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_10: Optional[OSD] = Field(
@@ -179,6 +191,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.10",
         title="Order Sequencing",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'OSD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_11: Optional[CWE] = Field(
@@ -190,6 +203,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.11",
         title="Occurrence Duration",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_12: Optional[str] = Field(
@@ -202,6 +216,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.12",
         title="Total Occurrences",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("tq_4", "tq_5", mode='before')

@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CWE import CWE
@@ -19,7 +19,7 @@ from ..datatypes.CWE import CWE
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RXC(HL7Model):
+class RXC(HL7Segment):
     """Pharmacy/Treatment Component Order (S4.14.3).
 
     Attributes
@@ -52,6 +52,9 @@ class RXC(HL7Model):
         RXC.9 - Component Drug Strength Volume Units (CWE) O S4.14.3.9
     """
 
+    segment_id = 'RXC'
+    version = '2.5'
+
     rxc_1: str = Field(
         validation_alias=AliasChoices(
             "rxc_1",
@@ -61,6 +64,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.1",
         title="RX Component Type",
         description="R | Item #00313 | Table 0166 - RX Component Type | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_2: CE = Field(
@@ -72,6 +76,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.2",
         title="Component Code",
         description="R | Item #00314",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_3: str = Field(
@@ -83,6 +88,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.3",
         title="Component Amount",
         description="R | Item #00315 | LEN:20",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_4: CE = Field(
@@ -94,6 +100,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.4",
         title="Component Units",
         description="R | Item #00316",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_5: Optional[str] = Field(
@@ -106,6 +113,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.5",
         title="Component Strength",
         description="O | Item #01124 | LEN:20",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxc_6: Optional[CE] = Field(
@@ -118,6 +126,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.6",
         title="Component Strength Units",
         description="O | Item #01125",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxc_7: Optional[List[CE]] = Field(
@@ -130,6 +139,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.7",
         title="Supplementary Code",
         description="O | Item #01476",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxc_8: Optional[str] = Field(
@@ -142,6 +152,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.8",
         title="Component Drug Strength Volume",
         description="O | Item #01671 | LEN:5",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxc_9: Optional[CWE] = Field(
@@ -154,6 +165,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.9",
         title="Component Drug Strength Volume Units",
         description="O | Item #01672",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rxc_3", "rxc_5", "rxc_8", mode='before')

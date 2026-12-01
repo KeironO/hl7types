@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TQ import TQ
 
@@ -20,7 +20,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class QRF(HL7Model):
+class QRF(HL7Segment):
     """Original style query filter (S5.10.4.2).
 
     Attributes
@@ -56,6 +56,9 @@ class QRF(HL7Model):
         QRF.10 - Search Confidence Threshold (NM) O S5.10.4.2.10
     """
 
+    segment_id = 'QRF'
+    version = '2.6'
+
     qrf_1: List[str] = Field(
         min_length=1,
         validation_alias=AliasChoices(
@@ -66,6 +69,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.1",
         title="Where Subject Filter",
         description="R | Item #00037 | LEN:20",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     qrf_2: Optional[str] = Field(
@@ -78,6 +82,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.2",
         title="When Data Start Date/Time",
         description="O | Item #00038",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrf_3: Optional[str] = Field(
@@ -90,6 +95,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.3",
         title="When Data End Date/Time",
         description="O | Item #00039",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrf_4: Optional[List[str]] = Field(
@@ -102,6 +108,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.4",
         title="What User Qualifier",
         description="O | Item #00040 | LEN:60",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_5: Optional[List[str]] = Field(
@@ -114,6 +121,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.5",
         title="Other QRY Subject Filter",
         description="O | Item #00041 | LEN:60",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_6: Optional[List[str]] = Field(
@@ -128,6 +136,7 @@ class QRF(HL7Model):
         description=(
             "O | Item #00042 | Table 0156 - Which date/time qualifier | LEN:12"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_7: Optional[List[str]] = Field(
@@ -143,6 +152,7 @@ class QRF(HL7Model):
             "O | Item #00043 | Table 0157 - Which date/time status qualifier | "
             "LEN:12"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_8: Optional[List[str]] = Field(
@@ -158,6 +168,7 @@ class QRF(HL7Model):
             "O | Item #00044 | Table 0158 - Date/time selection qualifier | "
             "LEN:12"
         ),
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_9: Optional[TQ] = Field(
@@ -170,6 +181,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.9",
         title="When Quantity/Timing Qualifier",
         description="O | Item #00694",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'TQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrf_10: Optional[str] = Field(
@@ -182,6 +194,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.10",
         title="Search Confidence Threshold",
         description="O | Item #01442 | LEN:10",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("qrf_2", "qrf_3", mode='before')

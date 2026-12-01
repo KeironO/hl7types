@@ -11,13 +11,13 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_SI = re.compile(r'\d*')
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class PID(HL7Model):
+class PID(HL7Segment):
     """PATIENT IDENTIFICATION (S3.3.3).
 
     Attributes
@@ -83,6 +83,9 @@ class PID(HL7Model):
         PID.20 - DRIVER'S LIC NUM - PATIENT (CM) O
     """
 
+    segment_id = 'PID'
+    version = '2.1'
+
     pid_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -93,6 +96,7 @@ class PID(HL7Model):
         serialization_alias="PID.1",
         title="SET ID - PATIENT ID",
         description="O | Item #00572 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_2: Optional[str] = Field(
@@ -107,6 +111,7 @@ class PID(HL7Model):
         description=(
             "O | Item #00581 | Table 0061 - CHECK DIGIT SCHEME | LEN:16"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CK', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_3: str = Field(
@@ -120,6 +125,7 @@ class PID(HL7Model):
         description=(
             "R | Item #00034 | Table 0061 - CHECK DIGIT SCHEME | LEN:16"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CK', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pid_4: Optional[str] = Field(
@@ -132,6 +138,7 @@ class PID(HL7Model):
         serialization_alias="PID.4",
         title="ALTERNATE PATIENT ID",
         description="O | Item #00038 | LEN:12",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_5: str = Field(
@@ -143,6 +150,7 @@ class PID(HL7Model):
         serialization_alias="PID.5",
         title="PATIENT NAME",
         description="R | Item #00041 | LEN:48",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'PN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pid_6: Optional[str] = Field(
@@ -155,6 +163,7 @@ class PID(HL7Model):
         serialization_alias="PID.6",
         title="MOTHER'S MAIDEN NAME",
         description="O | Item #00582 | LEN:30",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_7: Optional[str] = Field(
@@ -167,6 +176,7 @@ class PID(HL7Model):
         serialization_alias="PID.7",
         title="DATE OF BIRTH",
         description="O | Item #00043 | LEN:8",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_8: Optional[str] = Field(
@@ -179,6 +189,7 @@ class PID(HL7Model):
         serialization_alias="PID.8",
         title="SEX",
         description="O | Item #00042 | Table 0001 - SEX | LEN:1",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_9: Optional[List[str]] = Field(
@@ -191,6 +202,7 @@ class PID(HL7Model):
         serialization_alias="PID.9",
         title="PATIENT ALIAS",
         description="O | Item #00597 | LEN:48",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'PN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pid_10: Optional[str] = Field(
@@ -203,6 +215,7 @@ class PID(HL7Model):
         serialization_alias="PID.10",
         title="ETHNIC GROUP",
         description="O | Item #00044 | Table 0005 - ETHNIC GROUP | LEN:1",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_11: Optional[str] = Field(
@@ -215,6 +228,7 @@ class PID(HL7Model):
         serialization_alias="PID.11",
         title="PATIENT ADDRESS",
         description="O | Item #00020 | LEN:106",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_12: Optional[str] = Field(
@@ -227,6 +241,7 @@ class PID(HL7Model):
         serialization_alias="PID.12",
         title="COUNTY CODE",
         description="O | Item #00026 | LEN:4",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_13: Optional[List[str]] = Field(
@@ -239,6 +254,7 @@ class PID(HL7Model):
         serialization_alias="PID.13",
         title="PHONE NUMBER - HOME",
         description="O | Item #00049 | LEN:40",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pid_14: Optional[List[str]] = Field(
@@ -251,6 +267,7 @@ class PID(HL7Model):
         serialization_alias="PID.14",
         title="PHONE NUMBER - BUSINESS",
         description="O | Item #00050 | LEN:40",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pid_15: Optional[str] = Field(
@@ -263,6 +280,7 @@ class PID(HL7Model):
         serialization_alias="PID.15",
         title="LANGUAGE - PATIENT",
         description="O | Item #00464 | LEN:25",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_16: Optional[str] = Field(
@@ -275,6 +293,7 @@ class PID(HL7Model):
         serialization_alias="PID.16",
         title="MARITAL STATUS",
         description="O | Item #00046 | Table 0002 - MARITAL STATUS | LEN:1",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_17: Optional[str] = Field(
@@ -287,6 +306,7 @@ class PID(HL7Model):
         serialization_alias="PID.17",
         title="RELIGION",
         description="O | Item #00045 | Table 0006 - RELIGION | LEN:3",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_18: Optional[str] = Field(
@@ -301,6 +321,7 @@ class PID(HL7Model):
         description=(
             "O | Item #00035 | Table 0061 - CHECK DIGIT SCHEME | LEN:20"
         ),
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CK', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_19: Optional[str] = Field(
@@ -313,6 +334,7 @@ class PID(HL7Model):
         serialization_alias="PID.19",
         title="SSN NUMBER - PATIENT",
         description="O | Item #00457 | LEN:16",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pid_20: Optional[str] = Field(
@@ -325,6 +347,7 @@ class PID(HL7Model):
         serialization_alias="PID.20",
         title="DRIVER'S LIC NUM - PATIENT",
         description="O | Item #00453 | LEN:25",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pid_1", mode='before')

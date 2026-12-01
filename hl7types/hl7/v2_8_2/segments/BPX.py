@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -27,7 +27,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class BPX(HL7Model):
+class BPX(HL7Segment):
     """Blood product dispense status (S4.14.2).
 
     Attributes
@@ -96,6 +96,9 @@ class BPX(HL7Model):
         BPX.21 - BP Dispensing Individual (XCN) O S4.14.2.21
     """
 
+    segment_id = 'BPX'
+    version = '2.8.2'
+
     bpx_1: str = Field(
         validation_alias=AliasChoices(
             "bpx_1",
@@ -105,6 +108,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.1",
         title="Set ID - BPX",
         description="R | Item #01714 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bpx_2: CWE = Field(
@@ -118,6 +122,7 @@ class BPX(HL7Model):
         description=(
             "R | Item #01715 | Table 0510 - Blood Product Dispense Status"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bpx_3: str = Field(
@@ -132,6 +137,7 @@ class BPX(HL7Model):
             "R | Item #01716 | Table 0511 - BP Observation Status Codes "
             "Interpretation | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bpx_4: str = Field(
@@ -143,6 +149,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.4",
         title="BP Date/Time of Status",
         description="R | Item #01717",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bpx_5: Optional[EI] = Field(
@@ -155,6 +162,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.5",
         title="BC Donation ID",
         description="C | Item #01718",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_6: Optional[CNE] = Field(
@@ -167,6 +175,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.6",
         title="BC Component",
         description="C | Item #01719 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_7: Optional[CNE] = Field(
@@ -179,6 +188,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.7",
         title="BC Donation Type / Intended Use",
         description="O | Item #01720 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_8: Optional[CWE] = Field(
@@ -191,6 +201,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.8",
         title="CP Commercial Product",
         description="C | Item #01721 | Table 0512 - Commercial Product",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_9: Optional[XON] = Field(
@@ -203,6 +214,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.9",
         title="CP Manufacturer",
         description="C | Item #01722",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_10: Optional[EI] = Field(
@@ -215,6 +227,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.10",
         title="CP Lot Number",
         description="C | Item #01723",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_11: Optional[CNE] = Field(
@@ -227,6 +240,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.11",
         title="BP Blood Group",
         description="O | Item #01724 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_12: Optional[List[CNE]] = Field(
@@ -239,6 +253,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.12",
         title="BC Special Testing",
         description="O | Item #01725 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     bpx_13: Optional[str] = Field(
@@ -251,6 +266,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.13",
         title="BP Expiration Date/Time",
         description="O | Item #01726",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_14: str = Field(
@@ -262,6 +278,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.14",
         title="BP Quantity",
         description="R | Item #01727",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bpx_15: Optional[str] = Field(
@@ -274,6 +291,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.15",
         title="BP Amount",
         description="O | Item #01728",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_16: Optional[CWE] = Field(
@@ -286,6 +304,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.16",
         title="BP Units",
         description="O | Item #01729 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_17: Optional[EI] = Field(
@@ -298,6 +317,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.17",
         title="BP Unique ID",
         description="O | Item #01730",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_18: Optional[PL] = Field(
@@ -310,6 +330,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.18",
         title="BP Actual Dispensed To Location",
         description="O | Item #01731",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_19: Optional[XAD] = Field(
@@ -322,6 +343,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.19",
         title="BP Actual Dispensed To Address",
         description="O | Item #01732",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_20: Optional[XCN] = Field(
@@ -334,6 +356,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.20",
         title="BP Dispensed to Receiver",
         description="O | Item #01733",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpx_21: Optional[XCN] = Field(
@@ -346,6 +369,7 @@ class BPX(HL7Model):
         serialization_alias="BPX.21",
         title="BP Dispensing Individual",
         description="O | Item #01734",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("bpx_1", mode='before')

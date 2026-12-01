@@ -8,11 +8,14 @@ Type: Segment
 from __future__ import annotations
 
 from pydantic import ConfigDict
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class QRF(HL7Model):
+class QRF(HL7Segment):
     """withdrawn."""
+
+    segment_id = 'QRF'
+    version = '2.7'
 
     pass
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.OBX import OBX
 from ..segments.RXC import RXC
@@ -22,7 +22,7 @@ _RXE = RXE
 _RXR = RXR
 
 
-class CCM_I21_MEDICATION_ENCODING_DETAIL(HL7Model):
+class CCM_I21_MEDICATION_ENCODING_DETAIL(HL7Group):
     """HL7 v2 CCM_I21.MEDICATION_ENCODING_DETAIL group.
 
     Attributes:
@@ -31,6 +31,24 @@ class CCM_I21_MEDICATION_ENCODING_DETAIL(HL7Model):
         RXC (Optional[List[RXC]]): Pharmacy/Treatment Component Order, optional
         OBX (Optional[List[OBX]]): Observation/Result, optional
     """
+
+    group_name = 'CCM_I21.MEDICATION_ENCODING_DETAIL'
+    version = '2.7.1'
+    declared_members = (
+        Member('RXE', _RXE, 1, 1, 1, 'segment'),
+        Member('RXR', _RXR, 2, 1, None, 'segment'),
+        Member('RXC', _RXC, 3, 0, None, 'segment'),
+        Member('OBX', _OBX, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('RXE', _RXE, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, None, member=Member('RXR', _RXR, 2, 1, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('RXC', _RXC, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('OBX', _OBX, 4, 0, None, 'segment')),
+        )),
+    )
 
     RXE: _RXE = Field(
         title="RXE",

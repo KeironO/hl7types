@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.EVN import EVN
 from ..segments.OBX import OBX
@@ -24,7 +24,7 @@ _PV1 = PV1
 _TXA = TXA
 
 
-class DOC_T12_RESULT(HL7Model):
+class DOC_T12_RESULT(HL7Group):
     """HL7 v2 DOC_T12.RESULT group.
 
     Attributes:
@@ -34,6 +34,26 @@ class DOC_T12_RESULT(HL7Model):
         TXA (TXA): Transcription Document Header, required
         OBX (Optional[List[OBX]]): Observation/Result, optional
     """
+
+    group_name = 'DOC_T12.RESULT'
+    version = '2.6'
+    declared_members = (
+        Member('EVN', _EVN, 1, 0, 1, 'segment'),
+        Member('PID', _PID, 2, 1, 1, 'segment'),
+        Member('PV1', _PV1, 3, 1, 1, 'segment'),
+        Member('TXA', _TXA, 4, 1, 1, 'segment'),
+        Member('OBX', _OBX, 5, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('EVN', _EVN, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('PID', _PID, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('PV1', _PV1, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('TXA', _TXA, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('OBX', _OBX, 5, 0, None, 'segment')),
+        )),
+    )
 
     EVN: Optional[_EVN] = Field(
         default=None,

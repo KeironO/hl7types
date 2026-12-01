@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class NSC(HL7Model):
+class NSC(HL7Segment):
     """STATUS CHANGE.
 
     Attributes
@@ -45,6 +45,9 @@ class NSC(HL7Model):
         NSC.9 - NEW FACILITY (ST) O
     """
 
+    segment_id = 'NSC'
+    version = '2.1'
+
     nsc_1: str = Field(
         validation_alias=AliasChoices(
             "nsc_1",
@@ -54,6 +57,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.1",
         title="NETWORK CHANGE TYPE",
         description="R | Item #00758 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     nsc_2: Optional[str] = Field(
@@ -66,6 +70,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.2",
         title="CURRENT CPU",
         description="O | Item #00759 | LEN:30",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nsc_3: Optional[str] = Field(
@@ -78,6 +83,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.3",
         title="CURRENT FILESERVER",
         description="O | Item #00760 | LEN:30",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nsc_4: Optional[str] = Field(
@@ -90,6 +96,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.4",
         title="CURRENT APPLICATION",
         description="O | Item #00761 | LEN:30",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nsc_5: Optional[str] = Field(
@@ -102,6 +109,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.5",
         title="CURRENT FACILITY",
         description="O | Item #00762 | LEN:30",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nsc_6: Optional[str] = Field(
@@ -114,6 +122,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.6",
         title="NEW CPU",
         description="O | Item #00763 | LEN:30",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nsc_7: Optional[str] = Field(
@@ -126,6 +135,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.7",
         title="NEW FILESERVER",
         description="O | Item #00764 | LEN:30",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nsc_8: Optional[str] = Field(
@@ -138,6 +148,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.8",
         title="NEW APPLICATION",
         description="O | Item #00765 | LEN:30",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nsc_9: Optional[str] = Field(
@@ -150,6 +161,7 @@ class NSC(HL7Model):
         serialization_alias="NSC.9",
         title="NEW FACILITY",
         description="O | Item #00766 | LEN:30",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

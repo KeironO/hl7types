@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
 
 
-class IPC(HL7Model):
+class IPC(HL7Segment):
     """Imaging Procedure Control Segment (S4.4.6).
 
     Attributes
@@ -48,6 +48,9 @@ class IPC(HL7Model):
         IPC.9 - Scheduled Station AE Title (ST) O S4.4.6.9
     """
 
+    segment_id = 'IPC'
+    version = '2.7.1'
+
     ipc_1: EI = Field(
         validation_alias=AliasChoices(
             "ipc_1",
@@ -57,6 +60,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.1",
         title="Accession Identifier",
         description="R | Item #01330",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ipc_2: EI = Field(
@@ -68,6 +72,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.2",
         title="Requested Procedure ID",
         description="R | Item #01658",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ipc_3: EI = Field(
@@ -79,6 +84,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.3",
         title="Study Instance UID",
         description="R | Item #01659",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ipc_4: EI = Field(
@@ -90,6 +96,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.4",
         title="Scheduled Procedure Step ID",
         description="R | Item #01660",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ipc_5: Optional[CWE] = Field(
@@ -102,6 +109,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.5",
         title="Modality",
         description="O | Item #01661 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ipc_6: Optional[List[CWE]] = Field(
@@ -114,6 +122,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.6",
         title="Protocol Code",
         description="O | Item #01662 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ipc_7: Optional[EI] = Field(
@@ -126,6 +135,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.7",
         title="Scheduled Station Name",
         description="O | Item #01663",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ipc_8: Optional[List[CWE]] = Field(
@@ -138,6 +148,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.8",
         title="Scheduled Procedure Step Location",
         description="O | Item #01664 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ipc_9: Optional[str] = Field(
@@ -150,6 +161,7 @@ class IPC(HL7Model):
         serialization_alias="IPC.9",
         title="Scheduled Station AE Title",
         description="O | Item #01665",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.PL import PL
@@ -22,7 +22,7 @@ from ..datatypes.XTN import XTN
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class LDP(HL7Model):
+class LDP(HL7Segment):
     """Location Department (S8.9.5).
 
     Attributes
@@ -64,6 +64,9 @@ class LDP(HL7Model):
         LDP.12 - Location Cost Center (CWE) O S8.9.5.12 | 0462 - Location Cost Center
     """
 
+    segment_id = 'LDP'
+    version = '2.8'
+
     ldp_1: PL = Field(
         validation_alias=AliasChoices(
             "ldp_1",
@@ -73,6 +76,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.1",
         title="Primary Key Value - LDP",
         description="R | Item #00963",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'PL', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ldp_2: CWE = Field(
@@ -84,6 +88,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.2",
         title="Location Department",
         description="R | Item #00964 | Table 0264 - Location Department",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ldp_3: Optional[List[CWE]] = Field(
@@ -96,6 +101,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.3",
         title="Location Service",
         description="O | Item #00965 | Table 0069 - Hospital Service",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ldp_4: Optional[List[CWE]] = Field(
@@ -108,6 +114,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.4",
         title="Specialty Type",
         description="O | Item #00966 | Table 0265 - Specialty Type",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ldp_5: Optional[List[CWE]] = Field(
@@ -120,6 +127,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.5",
         title="Valid Patient Classes",
         description="O | Item #00967 | Table 0004 - Patient Class",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ldp_6: Optional[str] = Field(
@@ -132,6 +140,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.6",
         title="Active/Inactive Flag",
         description="O | Item #00675 | Table 0183 - Active/Inactive | LEN:1",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ldp_7: Optional[str] = Field(
@@ -144,6 +153,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.7",
         title="Activation Date - LDP",
         description="O | Item #00969",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ldp_8: Optional[str] = Field(
@@ -156,6 +166,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.8",
         title="Inactivation Date - LDP",
         description="O | Item #00970",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ldp_9: Optional[str] = Field(
@@ -168,6 +179,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.9",
         title="Inactivated Reason",
         description="O | Item #00971",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ldp_10: Optional[List[VH]] = Field(
@@ -180,6 +192,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.10",
         title="Visiting Hours",
         description="O | Item #00976 | Table 0267 - Days of the Week",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'VH', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ldp_11: Optional[XTN] = Field(
@@ -192,6 +205,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.11",
         title="Contact Phone",
         description="O | Item #00978",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ldp_12: Optional[CWE] = Field(
@@ -204,6 +218,7 @@ class LDP(HL7Model):
         serialization_alias="LDP.12",
         title="Location Cost Center",
         description="O | Item #01584 | Table 0462 - Location Cost Center",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ldp_7", "ldp_8", mode='before')

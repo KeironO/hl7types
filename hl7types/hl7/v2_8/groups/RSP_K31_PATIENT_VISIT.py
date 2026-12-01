@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ARV import ARV
 from ..segments.PRT import PRT
@@ -22,7 +22,7 @@ _PV1 = PV1
 _PV2 = PV2
 
 
-class RSP_K31_PATIENT_VISIT(HL7Model):
+class RSP_K31_PATIENT_VISIT(HL7Group):
     """HL7 v2 RSP_K31.PATIENT_VISIT group.
 
     Attributes:
@@ -31,6 +31,24 @@ class RSP_K31_PATIENT_VISIT(HL7Model):
         PRT (Optional[List[PRT]]): Participation Information, optional
         ARV (Optional[List[ARV]]): Access Restriction, optional
     """
+
+    group_name = 'RSP_K31.PATIENT_VISIT'
+    version = '2.8'
+    declared_members = (
+        Member('PV1', _PV1, 1, 1, 1, 'segment'),
+        Member('PV2', _PV2, 2, 0, 1, 'segment'),
+        Member('PRT', _PRT, 3, 0, None, 'segment'),
+        Member('ARV', _ARV, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PV1', _PV1, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('PV2', _PV2, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('PRT', _PRT, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('ARV', _ARV, 4, 0, None, 'segment')),
+        )),
+    )
 
     PV1: _PV1 = Field(
         title="PV1",

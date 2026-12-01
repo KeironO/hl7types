@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OM3(HL7Model):
+class OM3(HL7Segment):
     """Categorical Service/Test/Observation (S8.8.5).
 
     Attributes
@@ -45,6 +45,9 @@ class OM3(HL7Model):
         OM3.7 - Value Type (ID) O S8.8.5.7 | 0125 - Value type
     """
 
+    segment_id = 'OM3'
+    version = '2.4'
+
     om3_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -55,6 +58,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.1",
         title="Sequence Number - Test/ Observation Master File",
         description="O | Item #00586 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_2: Optional[CE] = Field(
@@ -69,6 +73,7 @@ class OM3(HL7Model):
         description=(
             "O | Item #00636 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_3: Optional[CE] = Field(
@@ -83,6 +88,7 @@ class OM3(HL7Model):
         description=(
             "O | Item #00637 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_4: Optional[List[CE]] = Field(
@@ -97,6 +103,7 @@ class OM3(HL7Model):
         description=(
             "O | Item #00638 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om3_5: Optional[CE] = Field(
@@ -111,6 +118,7 @@ class OM3(HL7Model):
         description=(
             "O | Item #00639 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_6: Optional[CE] = Field(
@@ -125,6 +133,7 @@ class OM3(HL7Model):
         description=(
             "O | Item #00640 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_7: Optional[str] = Field(
@@ -137,6 +146,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.7",
         title="Value Type",
         description="O | Item #00570 | Table 0125 - Value type | LEN:2",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("om3_1", mode='before')

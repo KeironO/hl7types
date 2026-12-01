@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class VR(HL7Model):
+class VR(HL7Composite):
     """Value range (S2.A.82).
 
     Attributes
@@ -24,6 +24,9 @@ class VR(HL7Model):
         VR.2 (opt) - Last Data Code Value (ST)
     """
 
+    datatype_id = 'VR'
+    version = '2.5'
+
     vr_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -33,6 +36,7 @@ class VR(HL7Model):
         ),
         serialization_alias="VR.1",
         title="First Data Code Value",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     vr_2: Optional[str] = Field(
@@ -44,6 +48,7 @@ class VR(HL7Model):
         ),
         serialization_alias="VR.2",
         title="Last Data Code Value",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

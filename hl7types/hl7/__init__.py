@@ -198,6 +198,17 @@ class Member:
     order: int
     min_occurs: int
     max_occurs: int | None
+    kind: str = "segment"
+
+
+@dataclass(frozen=True)
+class Particle:
+    kind: str
+    path: tuple[int, ...]
+    min_occurs: int
+    max_occurs: int | None
+    member: Member | None = None
+    children: tuple[Particle, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -213,10 +224,15 @@ class Position:
 class _Structure(HL7Model):
     version: ClassVar[str]
     declared_members: ClassVar[tuple[Member, ...]] = ()
+    declared_structure: ClassVar[tuple[Particle, ...]] = ()
 
     @classmethod
     def members(cls) -> tuple[Member, ...]:
         return cls.declared_members
+
+    @classmethod
+    def structure(cls) -> tuple[Particle, ...]:
+        return cls.declared_structure
 
 
 class HL7Message(_Structure):

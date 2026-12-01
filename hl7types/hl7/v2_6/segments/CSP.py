@@ -11,15 +11,15 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class CSP(HL7Model):
+class CSP(HL7Segment):
     """Clinical Study Phase (S7.8.2).
 
     Attributes
@@ -37,6 +37,9 @@ class CSP(HL7Model):
         CSP.4 - Study Phase Evaluability (CWE) C S7.8.2.4 | 9999 - no table for CE
     """
 
+    segment_id = 'CSP'
+    version = '2.6'
+
     csp_1: CWE = Field(
         validation_alias=AliasChoices(
             "csp_1",
@@ -46,6 +49,7 @@ class CSP(HL7Model):
         serialization_alias="CSP.1",
         title="Study Phase Identifier",
         description="R | Item #01022",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csp_2: str = Field(
@@ -57,6 +61,7 @@ class CSP(HL7Model):
         serialization_alias="CSP.2",
         title="Date/time Study Phase Began",
         description="R | Item #01052 | LEN:24",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csp_3: Optional[str] = Field(
@@ -69,6 +74,7 @@ class CSP(HL7Model):
         serialization_alias="CSP.3",
         title="Date/time Study Phase Ended",
         description="O | Item #01053 | LEN:24",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csp_4: Optional[CWE] = Field(
@@ -81,6 +87,7 @@ class CSP(HL7Model):
         serialization_alias="CSP.4",
         title="Study Phase Evaluability",
         description="C | Item #01054 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("csp_2", "csp_3", mode='before')

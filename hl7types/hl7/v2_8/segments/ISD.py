@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class ISD(HL7Model):
+class ISD(HL7Segment):
     """Interaction Status Detail (S13.4.2).
 
     Attributes
@@ -33,6 +33,9 @@ class ISD(HL7Model):
         ISD.3 - Interaction Active State (CWE) R S13.4.2.3 | 0387 - Command Response
     """
 
+    segment_id = 'ISD'
+    version = '2.8'
+
     isd_1: str = Field(
         validation_alias=AliasChoices(
             "isd_1",
@@ -42,6 +45,7 @@ class ISD(HL7Model):
         serialization_alias="ISD.1",
         title="Reference Interaction Number",
         description="R | Item #01326",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     isd_2: Optional[CWE] = Field(
@@ -54,6 +58,7 @@ class ISD(HL7Model):
         serialization_alias="ISD.2",
         title="Interaction Type Identifier",
         description="O | Item #01327 | Table 0368 - Remote Control Command",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     isd_3: CWE = Field(
@@ -65,6 +70,7 @@ class ISD(HL7Model):
         serialization_alias="ISD.3",
         title="Interaction Active State",
         description="R | Item #01328 | Table 0387 - Command Response",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("isd_1", mode='before')

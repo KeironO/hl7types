@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
@@ -19,7 +19,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class PR1(HL7Model):
+class PR1(HL7Segment):
     """PROCEDURES (S6.4.3).
 
     Attributes
@@ -67,6 +67,9 @@ class PR1(HL7Model):
         PR1.14 - Procedure priority (NM) NA S6.4.3.14
     """
 
+    segment_id = 'PR1'
+    version = '2.2'
+
     pr1_1: str = Field(
         validation_alias=AliasChoices(
             "pr1_1",
@@ -76,6 +79,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.1",
         title="Set ID - procedure",
         description="R | Item #00391 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pr1_2: List[str] = Field(
@@ -90,6 +94,7 @@ class PR1(HL7Model):
         description=(
             "R | Item #00392 | Table 0089 - PROCEDURE CODING METHOD | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     pr1_3: List[str] = Field(
@@ -102,6 +107,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.3",
         title="Procedure code",
         description="R | Item #00393 | Table 0088 - PROCEDURE CODE | LEN:10",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     pr1_4: Optional[List[str]] = Field(
@@ -114,6 +120,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.4",
         title="Procedure description",
         description="NA | Item #00394 | LEN:40",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pr1_5: TS = Field(
@@ -125,6 +132,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.5",
         title="Procedure date / time",
         description="R | Item #00395",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pr1_6: str = Field(
@@ -136,6 +144,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.6",
         title="Procedure type",
         description="R | Item #00396 | Table 0090 - PROCEDURE TYPE | LEN:2",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pr1_7: Optional[str] = Field(
@@ -148,6 +157,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.7",
         title="Procedure minutes",
         description="NA | Item #00397 | LEN:4",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pr1_8: Optional[str] = Field(
@@ -160,6 +170,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.8",
         title="Anesthesiologist",
         description="NA | Item #00398 | Table 0010 - PHYSICIAN ID",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pr1_9: Optional[str] = Field(
@@ -172,6 +183,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.9",
         title="Anesthesia code",
         description="NA | Item #00399 | Table 0019 - ANESTHESIA CODE | LEN:2",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pr1_10: Optional[str] = Field(
@@ -184,6 +196,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.10",
         title="Anesthesia minutes",
         description="NA | Item #00400 | LEN:4",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pr1_11: Optional[str] = Field(
@@ -196,6 +209,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.11",
         title="Surgeon",
         description="NA | Item #00401 | Table 0010 - PHYSICIAN ID",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pr1_12: Optional[List[str]] = Field(
@@ -208,6 +222,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.12",
         title="Procedure Practitioner",
         description="NA | Item #00402 | Table 0010 - PHYSICIAN ID",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pr1_13: Optional[str] = Field(
@@ -220,6 +235,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.13",
         title="Consent code",
         description="NA | Item #00403 | Table 0059 - CONSENT CODE | LEN:2",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pr1_14: Optional[str] = Field(
@@ -232,6 +248,7 @@ class PR1(HL7Model):
         serialization_alias="PR1.14",
         title="Procedure priority",
         description="NA | Item #00404 | LEN:2",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pr1_1", mode='before')

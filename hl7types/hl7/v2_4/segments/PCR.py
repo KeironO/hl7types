@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CQ import CQ
 from ..datatypes.TS import TS
 
 
-class PCR(HL7Model):
+class PCR(HL7Segment):
     """Possible Causal Relationship (S7.12.3).
 
     Attributes
@@ -91,6 +91,9 @@ class PCR(HL7Model):
         PCR.23 - Indirect Exposure Mechanism (ID) O rep S7.12.3.23 | 0253 - Indirect exposure mechanism
     """
 
+    segment_id = 'PCR'
+    version = '2.4'
+
     pcr_1: CE = Field(
         validation_alias=AliasChoices(
             "pcr_1",
@@ -100,6 +103,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.1",
         title="Implicated Product",
         description="R | Item #01098",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pcr_2: Optional[str] = Field(
@@ -112,6 +116,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.2",
         title="Generic Product",
         description="O | Item #01099 | Table 0249 - Generic product | LEN:1",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_3: Optional[CE] = Field(
@@ -124,6 +129,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.3",
         title="Product Class",
         description="O | Item #01100",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_4: Optional[CQ] = Field(
@@ -136,6 +142,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.4",
         title="Total Duration Of Therapy",
         description="O | Item #01101",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_5: Optional[TS] = Field(
@@ -148,6 +155,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.5",
         title="Product Manufacture Date",
         description="O | Item #01102",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_6: Optional[TS] = Field(
@@ -160,6 +168,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.6",
         title="Product Expiration Date",
         description="O | Item #01103",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_7: Optional[TS] = Field(
@@ -172,6 +181,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.7",
         title="Product Implantation Date",
         description="O | Item #01104",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_8: Optional[TS] = Field(
@@ -184,6 +194,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.8",
         title="Product Explantation Date",
         description="O | Item #01105",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_9: Optional[str] = Field(
@@ -196,6 +207,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.9",
         title="Single Use Device",
         description="O | Item #01106 | Table 0244 - Single use device | LEN:8",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_10: Optional[CE] = Field(
@@ -208,6 +220,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.10",
         title="Indication For Product Use",
         description="O | Item #01107",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_11: Optional[str] = Field(
@@ -220,6 +233,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.11",
         title="Product Problem",
         description="O | Item #01108 | Table 0245 - Product problem | LEN:8",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_12: Optional[List[str]] = Field(
@@ -232,6 +246,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.12",
         title="Product Serial/Lot Number",
         description="O | Item #01109 | LEN:30",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pcr_13: Optional[str] = Field(
@@ -247,6 +262,7 @@ class PCR(HL7Model):
             "O | Item #01110 | Table 0246 - Product available for inspection | "
             "LEN:1"
         ),
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_14: Optional[CE] = Field(
@@ -259,6 +275,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.14",
         title="Product Evaluation Performed",
         description="O | Item #01111",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_15: Optional[CE] = Field(
@@ -271,6 +288,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.15",
         title="Product Evaluation Status",
         description="O | Item #01112 | Table 0247 - Status of evaluation",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_16: Optional[CE] = Field(
@@ -283,6 +301,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.16",
         title="Product Evaluation Results",
         description="O | Item #01113",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_17: Optional[str] = Field(
@@ -295,6 +314,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.17",
         title="Evaluated Product Source",
         description="O | Item #01114 | Table 0248 - Product source | LEN:8",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_18: Optional[TS] = Field(
@@ -307,6 +327,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.18",
         title="Date Product Returned To Manufacturer",
         description="O | Item #01115",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_19: Optional[str] = Field(
@@ -322,6 +343,7 @@ class PCR(HL7Model):
             "O | Item #01116 | Table 0242 - Primary observer's qualification | "
             "LEN:1"
         ),
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_20: Optional[str] = Field(
@@ -336,6 +358,7 @@ class PCR(HL7Model):
         description=(
             "O | Item #01117 | Table 0250 - Relatedness assessment | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_21: Optional[List[str]] = Field(
@@ -351,6 +374,7 @@ class PCR(HL7Model):
             "O | Item #01118 | Table 0251 - Action taken in response to the event "
             "| LEN:2"
         ),
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pcr_22: Optional[List[str]] = Field(
@@ -365,6 +389,7 @@ class PCR(HL7Model):
         description=(
             "O | Item #01119 | Table 0252 - Causality observations | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pcr_23: Optional[List[str]] = Field(
@@ -379,6 +404,7 @@ class PCR(HL7Model):
         description=(
             "O | Item #01120 | Table 0253 - Indirect exposure mechanism | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

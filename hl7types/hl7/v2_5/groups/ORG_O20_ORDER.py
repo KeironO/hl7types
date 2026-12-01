@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTI import CTI
 from ..segments.NTE import NTE
@@ -27,7 +27,7 @@ _ORG_O20_SPECIMEN = ORG_O20_SPECIMEN
 _ORG_O20_TIMING = ORG_O20_TIMING
 
 
-class ORG_O20_ORDER(HL7Model):
+class ORG_O20_ORDER(HL7Group):
     """HL7 v2 ORG_O20.ORDER group.
 
     Attributes:
@@ -38,6 +38,28 @@ class ORG_O20_ORDER(HL7Model):
         CTI (Optional[List[CTI]]): Clinical Trial Identification, optional
         SPECIMEN (Optional[List[ORG_O20_SPECIMEN]]): optional
     """
+
+    group_name = 'ORG_O20.ORDER'
+    version = '2.5'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _ORG_O20_TIMING, 2, 0, None, 'group'),
+        Member('OBR', _OBR, 3, 0, 1, 'segment'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+        Member('CTI', _CTI, 5, 0, None, 'segment'),
+        Member('SPECIMEN', _ORG_O20_SPECIMEN, 6, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _ORG_O20_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, 1, member=Member('OBR', _OBR, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('CTI', _CTI, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('SPECIMEN', _ORG_O20_SPECIMEN, 6, 0, None, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

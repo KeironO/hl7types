@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 
@@ -19,13 +19,27 @@ _CSU_C09_PATIENT = CSU_C09_PATIENT
 _MSH = MSH
 
 
-class CSU_C09(HL7Model):
+class CSU_C09(HL7Message):
     """CSU - Automated time intervals for reporting, like monthly.
 
     Attributes:
         MSH (MSH): Message header segment, required
         PATIENT (List[CSU_C09_PATIENT]): required
     """
+
+    structure_id = 'CSU_C09'
+    version = '2.3'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('PATIENT', _CSU_C09_PATIENT, 2, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, None, member=Member('PATIENT', _CSU_C09_PATIENT, 2, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

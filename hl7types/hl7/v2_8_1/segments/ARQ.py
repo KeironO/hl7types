@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -27,7 +27,7 @@ from ..datatypes.XTN import XTN
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class ARQ(HL7Model):
+class ARQ(HL7Segment):
     """Appointment Request (S10.6.1).
 
     Attributes
@@ -108,6 +108,9 @@ class ARQ(HL7Model):
         ARQ.25 - Filler Order Number (EI) C rep S10.6.1.25
     """
 
+    segment_id = 'ARQ'
+    version = '2.8.1'
+
     arq_1: EI = Field(
         validation_alias=AliasChoices(
             "arq_1",
@@ -117,6 +120,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.1",
         title="Placer Appointment ID",
         description="R | Item #00860",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     arq_2: Optional[EI] = Field(
@@ -129,6 +133,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.2",
         title="Filler Appointment ID",
         description="C | Item #00861",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_3: Optional[str] = Field(
@@ -141,6 +146,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.3",
         title="Occurrence Number",
         description="C | Item #00862",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_4: Optional[EIP] = Field(
@@ -153,6 +159,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.4",
         title="Placer Group Number",
         description="O | Item #00218",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EIP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_5: Optional[CWE] = Field(
@@ -165,6 +172,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.5",
         title="Schedule ID",
         description="O | Item #00864",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_6: Optional[CWE] = Field(
@@ -177,6 +185,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.6",
         title="Request Event Reason",
         description="O | Item #00865",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_7: Optional[CWE] = Field(
@@ -189,6 +198,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.7",
         title="Appointment Reason",
         description="O | Item #00866 | Table 0276 - Appointment reason codes",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_8: Optional[CWE] = Field(
@@ -201,6 +211,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.8",
         title="Appointment Type",
         description="O | Item #00867 | Table 0277 - Appointment Type Codes",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_9: Optional[str] = Field(
@@ -213,6 +224,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.9",
         title="Appointment Duration",
         description="O | Item #00868",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_10: Optional[CNE] = Field(
@@ -225,6 +237,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.10",
         title="Appointment Duration Units",
         description="O | Item #00869",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_11: Optional[List[DR]] = Field(
@@ -237,6 +250,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.11",
         title="Requested Start Date/Time Range",
         description="O | Item #00870",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     arq_12: Optional[str] = Field(
@@ -249,6 +263,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.12",
         title="Priority-ARQ",
         description="O | Item #00871",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_13: Optional[RI] = Field(
@@ -261,6 +276,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.13",
         title="Repeating Interval",
         description="O | Item #00872",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'RI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_14: Optional[str] = Field(
@@ -273,6 +289,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.14",
         title="Repeating Interval Duration",
         description="O | Item #00873",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_15: List[XCN] = Field(
@@ -285,6 +302,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.15",
         title="Placer Contact Person",
         description="R | Item #00874",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     arq_16: Optional[List[XTN]] = Field(
@@ -297,6 +315,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.16",
         title="Placer Contact Phone Number",
         description="O | Item #00875",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     arq_17: Optional[List[XAD]] = Field(
@@ -309,6 +328,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.17",
         title="Placer Contact Address",
         description="O | Item #00876",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     arq_18: Optional[PL] = Field(
@@ -321,6 +341,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.18",
         title="Placer Contact Location",
         description="O | Item #00877",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_19: List[XCN] = Field(
@@ -333,6 +354,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.19",
         title="Entered By Person",
         description="R | Item #00878",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     arq_20: Optional[List[XTN]] = Field(
@@ -345,6 +367,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.20",
         title="Entered By Phone Number",
         description="O | Item #00879",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     arq_21: Optional[PL] = Field(
@@ -357,6 +380,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.21",
         title="Entered By Location",
         description="O | Item #00880",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_22: Optional[EI] = Field(
@@ -369,6 +393,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.22",
         title="Parent Placer Appointment ID",
         description="O | Item #00881",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_23: Optional[EI] = Field(
@@ -381,6 +406,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.23",
         title="Parent Filler Appointment ID",
         description="O | Item #00882",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arq_24: Optional[List[EI]] = Field(
@@ -393,6 +419,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.24",
         title="Placer Order Number",
         description="C | Item #00216",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     arq_25: Optional[List[EI]] = Field(
@@ -405,6 +432,7 @@ class ARQ(HL7Model):
         serialization_alias="ARQ.25",
         title="Filler Order Number",
         description="C | Item #00217",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("arq_3", "arq_9", mode='before')

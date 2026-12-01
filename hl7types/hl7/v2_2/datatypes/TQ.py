@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .TS import TS
 
 
-class TQ(HL7Model):
+class TQ(HL7Composite):
     """Timing quantity (S2.4.5.20).
 
     Attributes
@@ -50,6 +50,9 @@ class TQ(HL7Model):
         TQ.10 (opt) - order sequencing (ST)
     """
 
+    datatype_id = 'TQ'
+    version = '2.2'
+
     tq_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -59,6 +62,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.1",
         title="Quantity",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_2: Optional[str] = Field(
@@ -70,6 +74,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.2",
         title="interval",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_3: Optional[str] = Field(
@@ -81,6 +86,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.3",
         title="duration",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_4: Optional[TS] = Field(
@@ -92,6 +98,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.4",
         title="start date/time",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_5: Optional[TS] = Field(
@@ -103,6 +110,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.5",
         title="end date/time",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_6: Optional[str] = Field(
@@ -114,6 +122,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.6",
         title="priority",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_7: Optional[str] = Field(
@@ -125,6 +134,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.7",
         title="condition",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_8: Optional[str] = Field(
@@ -136,6 +146,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.8",
         title="text (TX)",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_9: Optional[str] = Field(
@@ -147,6 +158,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.9",
         title="conjunction",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq_10: Optional[str] = Field(
@@ -158,6 +170,7 @@ class TQ(HL7Model):
         ),
         serialization_alias="TQ.10",
         title="order sequencing",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTD import CTD
 from ..segments.PRD import PRD
@@ -18,13 +18,27 @@ _CTD = CTD
 _PRD = PRD
 
 
-class RQC_I05_PROVIDER(HL7Model):
+class RQC_I05_PROVIDER(HL7Group):
     """HL7 v2 RQC_I05.PROVIDER group.
 
     Attributes:
         PRD (PRD): Provider Data, required
         CTD (Optional[List[CTD]]): Contact Data, optional
     """
+
+    group_name = 'RQC_I05.PROVIDER'
+    version = '2.7'
+    declared_members = (
+        Member('PRD', _PRD, 1, 1, 1, 'segment'),
+        Member('CTD', _CTD, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PRD', _PRD, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('CTD', _CTD, 2, 0, None, 'segment')),
+        )),
+    )
 
     PRD: _PRD = Field(
         title="PRD",

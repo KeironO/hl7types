@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
@@ -19,7 +19,7 @@ from ..datatypes.TS import TS
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RXA(HL7Model):
+class RXA(HL7Segment):
     """PHARMACY AADMINISTRATION (S4.8.14).
 
     Attributes
@@ -61,6 +61,9 @@ class RXA(HL7Model):
         RXA.12 - Administered Per (Time Unit) (ST) C S4.8.14.12
     """
 
+    segment_id = 'RXA'
+    version = '2.2'
+
     rxa_1: str = Field(
         validation_alias=AliasChoices(
             "rxa_1",
@@ -70,6 +73,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.1",
         title="Give Sub-ID Counter",
         description="R | Item #00342 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_2: str = Field(
@@ -81,6 +85,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.2",
         title="Administration Sub-ID Counter",
         description="R | Item #00344 | LEN:4",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_3: TS = Field(
@@ -92,6 +97,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.3",
         title="Date / time start of administration",
         description="R | Item #00345",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_4: TS = Field(
@@ -103,6 +109,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.4",
         title="Date / time end of administration",
         description="R | Item #00346",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_5: CE = Field(
@@ -114,6 +121,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.5",
         title="Administered Code",
         description="R | Item #00347",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_6: str = Field(
@@ -125,6 +133,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.6",
         title="Administered Amount",
         description="R | Item #00348 | LEN:20",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_7: Optional[CE] = Field(
@@ -137,6 +146,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.7",
         title="Administered Units",
         description="C | Item #00349",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_8: Optional[CE] = Field(
@@ -149,6 +159,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.8",
         title="Administered Dosage Form",
         description="NA | Item #00350",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_9: Optional[str] = Field(
@@ -161,6 +172,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.9",
         title="Administration Notes",
         description="C | Item #00351 | LEN:200",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_10: Optional[str] = Field(
@@ -173,6 +185,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.10",
         title="Administering Provider",
         description="NA | Item #00352",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_11: Optional[str] = Field(
@@ -185,6 +198,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.11",
         title="Administered-at Location",
         description="C | Item #00353",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_12: Optional[str] = Field(
@@ -197,6 +211,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.12",
         title="Administered Per (Time Unit)",
         description="C | Item #00354 | LEN:20",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rxa_1", "rxa_2", "rxa_6", mode='before')

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DSC import DSC
 from ..segments.DSP import DSP
@@ -29,7 +29,7 @@ _RPL_I02_PROVIDER = RPL_I02_PROVIDER
 _SFT = SFT
 
 
-class RPL_I02(HL7Model):
+class RPL_I02(HL7Message):
     """RQI/RPL - Request/receipt of patient selection display list (S11.3.2).
 
     Attributes:
@@ -41,6 +41,30 @@ class RPL_I02(HL7Model):
         DSP (Optional[List[DSP]]): Display Data, optional
         DSC (Optional[DSC]): Continuation Pointer, optional
     """
+
+    structure_id = 'RPL_I02'
+    version = '2.5.1'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('MSA', _MSA, 3, 1, 1, 'segment'),
+        Member('PROVIDER', _RPL_I02_PROVIDER, 4, 1, None, 'group'),
+        Member('NTE', _NTE, 5, 0, None, 'segment'),
+        Member('DSP', _DSP, 6, 0, None, 'segment'),
+        Member('DSC', _DSC, 7, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('MSA', _MSA, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, None, member=Member('PROVIDER', _RPL_I02_PROVIDER, 4, 1, None, 'group')),
+            Particle('member', (1, 5), 0, None, member=Member('NTE', _NTE, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('DSP', _DSP, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, 1, member=Member('DSC', _DSC, 7, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

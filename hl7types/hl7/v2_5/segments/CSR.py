@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CX import CX
@@ -18,7 +18,7 @@ from ..datatypes.TS import TS
 from ..datatypes.XCN import XCN
 
 
-class CSR(HL7Model):
+class CSR(HL7Segment):
     """Clinical Study Registration (S7.8.1).
 
     Attributes
@@ -72,6 +72,9 @@ class CSR(HL7Model):
         CSR.16 - Reason Ended Study (CE) C S7.8.1.16
     """
 
+    segment_id = 'CSR'
+    version = '2.5'
+
     csr_1: EI = Field(
         validation_alias=AliasChoices(
             "csr_1",
@@ -81,6 +84,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.1",
         title="Sponsor Study ID",
         description="R | Item #01011",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csr_2: Optional[EI] = Field(
@@ -93,6 +97,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.2",
         title="Alternate Study ID",
         description="O | Item #01036",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_3: Optional[CE] = Field(
@@ -105,6 +110,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.3",
         title="Institution Registering the Patient",
         description="O | Item #01037",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_4: CX = Field(
@@ -116,6 +122,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.4",
         title="Sponsor Patient ID",
         description="R | Item #01038",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CX', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csr_5: Optional[CX] = Field(
@@ -128,6 +135,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.5",
         title="Alternate Patient ID - CSR",
         description="O | Item #01039",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_6: TS = Field(
@@ -139,6 +147,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.6",
         title="Date/Time Of Patient Study Registration",
         description="R | Item #01040",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csr_7: Optional[List[XCN]] = Field(
@@ -151,6 +160,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.7",
         title="Person Performing Study Registration",
         description="O | Item #01041",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     csr_8: List[XCN] = Field(
@@ -163,6 +173,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.8",
         title="Study Authorizing Provider",
         description="R | Item #01042",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     csr_9: Optional[TS] = Field(
@@ -175,6 +186,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.9",
         title="Date/time Patient Study Consent Signed",
         description="C | Item #01043",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_10: Optional[CE] = Field(
@@ -187,6 +199,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.10",
         title="Patient Study Eligibility Status",
         description="C | Item #01044",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_11: Optional[List[TS]] = Field(
@@ -199,6 +212,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.11",
         title="Study Randomization Date/time",
         description="O | Item #01045",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     csr_12: Optional[List[CE]] = Field(
@@ -211,6 +225,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.12",
         title="Randomized Study Arm",
         description="O | Item #01046",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     csr_13: Optional[List[CE]] = Field(
@@ -223,6 +238,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.13",
         title="Stratum for Study Randomization",
         description="O | Item #01047",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     csr_14: Optional[CE] = Field(
@@ -235,6 +251,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.14",
         title="Patient Evaluability Status",
         description="C | Item #01048",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_15: Optional[TS] = Field(
@@ -247,6 +264,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.15",
         title="Date/time Ended Study",
         description="C | Item #01049",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_16: Optional[CE] = Field(
@@ -259,6 +277,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.16",
         title="Reason Ended Study",
         description="C | Item #01050",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

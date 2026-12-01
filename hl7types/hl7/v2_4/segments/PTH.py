@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.EI import EI
 from ..datatypes.TS import TS
 
 
-class PTH(HL7Model):
+class PTH(HL7Segment):
     """Pathway (S12.4.4).
 
     Attributes
@@ -40,6 +40,9 @@ class PTH(HL7Model):
         PTH.6 - Change Pathway Life Cycle Status Date/Time (TS) C S12.4.4.6
     """
 
+    segment_id = 'PTH'
+    version = '2.4'
+
     pth_1: str = Field(
         validation_alias=AliasChoices(
             "pth_1",
@@ -51,6 +54,7 @@ class PTH(HL7Model):
         description=(
             "R | Item #00816 | Table 0287 - Problem/goal action code | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pth_2: CE = Field(
@@ -62,6 +66,7 @@ class PTH(HL7Model):
         serialization_alias="PTH.2",
         title="Pathway ID",
         description="R | Item #01207",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pth_3: EI = Field(
@@ -73,6 +78,7 @@ class PTH(HL7Model):
         serialization_alias="PTH.3",
         title="Pathway Instance ID",
         description="R | Item #01208",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pth_4: TS = Field(
@@ -84,6 +90,7 @@ class PTH(HL7Model):
         serialization_alias="PTH.4",
         title="Pathway Established Date/Time",
         description="R | Item #01209",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pth_5: Optional[CE] = Field(
@@ -96,6 +103,7 @@ class PTH(HL7Model):
         serialization_alias="PTH.5",
         title="Pathway Life Cycle Status",
         description="O | Item #01210",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pth_6: Optional[TS] = Field(
@@ -108,6 +116,7 @@ class PTH(HL7Model):
         serialization_alias="PTH.6",
         title="Change Pathway Life Cycle Status Date/Time",
         description="C | Item #01211",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

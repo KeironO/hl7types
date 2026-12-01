@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.EI import EI
@@ -19,7 +19,7 @@ from ..datatypes.EI import EI
 _RE_SI = re.compile(r'\d*')
 
 
-class PSG(HL7Model):
+class PSG(HL7Segment):
     """Product/Service Group (S16.4.5).
 
     Attributes
@@ -43,6 +43,9 @@ class PSG(HL7Model):
         PSG.6 - Product/Service Group Description (ST) R S16.4.5.6
     """
 
+    segment_id = 'PSG'
+    version = '2.6'
+
     psg_1: EI = Field(
         validation_alias=AliasChoices(
             "psg_1",
@@ -52,6 +55,7 @@ class PSG(HL7Model):
         serialization_alias="PSG.1",
         title="Provider Product/Service Group Number",
         description="R | Item #01950",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psg_2: Optional[EI] = Field(
@@ -64,6 +68,7 @@ class PSG(HL7Model):
         serialization_alias="PSG.2",
         title="Payer Product/Service Group Number",
         description="O | Item #01951",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psg_3: str = Field(
@@ -75,6 +80,7 @@ class PSG(HL7Model):
         serialization_alias="PSG.3",
         title="Product/Service Group Sequence Number",
         description="R | Item #01952 | LEN:4",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psg_4: str = Field(
@@ -86,6 +92,7 @@ class PSG(HL7Model):
         serialization_alias="PSG.4",
         title="Adjudicate as Group",
         description="R | Item #01953 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psg_5: CP = Field(
@@ -97,6 +104,7 @@ class PSG(HL7Model):
         serialization_alias="PSG.5",
         title="Product/Service Group Billed Amount",
         description="R | Item #01954",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CP', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psg_6: str = Field(
@@ -108,6 +116,7 @@ class PSG(HL7Model):
         serialization_alias="PSG.6",
         title="Product/Service Group Description",
         description="R | Item #02044 | LEN:254",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("psg_3", mode='before')

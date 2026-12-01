@@ -8,7 +8,7 @@ Type: Message
 from __future__ import annotations
 
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 from ..segments.QRD import QRD
@@ -19,7 +19,7 @@ _QRD = QRD
 _QRF = QRF
 
 
-class QRY_R02(HL7Model):
+class QRY_R02(HL7Message):
     """QRY - Query for results of observation (S12).
 
     Attributes:
@@ -27,6 +27,22 @@ class QRY_R02(HL7Model):
         QRD (QRD): Original-Style Query Definition, required
         QRF (QRF): Original Style Query Filter, required
     """
+
+    structure_id = 'QRY_R02'
+    version = '2.4'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('QRD', _QRD, 2, 1, 1, 'segment'),
+        Member('QRF', _QRF, 3, 1, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('QRD', _QRD, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('QRF', _QRF, 3, 1, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -21,7 +21,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class SHP(HL7Model):
+class SHP(HL7Segment):
     """Shipment (S7.18.2).
 
     Attributes
@@ -60,6 +60,9 @@ class SHP(HL7Model):
         SHP.11 - Shipment Risk Code (CWE) O rep S7.18.2.11 | 0489 - Risk Codes
     """
 
+    segment_id = 'SHP'
+    version = '2.8.1'
+
     shp_1: EI = Field(
         validation_alias=AliasChoices(
             "shp_1",
@@ -69,6 +72,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.1",
         title="Shipment ID",
         description="R | Item #02317",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     shp_2: Optional[List[EI]] = Field(
@@ -81,6 +85,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.2",
         title="Internal Shipment ID",
         description="O | Item #02318",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     shp_3: Optional[CWE] = Field(
@@ -93,6 +98,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.3",
         title="Shipment Status",
         description="O | Item #02319 | Table 0905 - Shipment Status",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     shp_4: str = Field(
@@ -104,6 +110,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.4",
         title="Shipment Status Date/Time",
         description="R | Item #02320",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     shp_5: Optional[str] = Field(
@@ -116,6 +123,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.5",
         title="Shipment Status Reason",
         description="O | Item #02321",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     shp_6: Optional[CWE] = Field(
@@ -128,6 +136,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.6",
         title="Shipment Priority",
         description="O | Item #02322 | Table 0906 - ActPriority",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     shp_7: Optional[List[CWE]] = Field(
@@ -140,6 +149,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.7",
         title="Shipment Confidentiality",
         description="O | Item #02323 | Table 0907 - Confidentiality",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     shp_8: Optional[str] = Field(
@@ -152,6 +162,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.8",
         title="Number of Packages in Shipment",
         description="O | Item #02324",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     shp_9: Optional[List[CWE]] = Field(
@@ -164,6 +175,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.9",
         title="Shipment Condition",
         description="O | Item #02325 | Table 0544 - Container Condition",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     shp_10: Optional[List[CWE]] = Field(
@@ -176,6 +188,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.10",
         title="Shipment Handling Code",
         description="O | Item #02326 | Table 0376 - Special Handling Code",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     shp_11: Optional[List[CWE]] = Field(
@@ -188,6 +201,7 @@ class SHP(HL7Model):
         serialization_alias="SHP.11",
         title="Shipment Risk Code",
         description="O | Item #02327 | Table 0489 - Risk Codes",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("shp_4", mode='before')

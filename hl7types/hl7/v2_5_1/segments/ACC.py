@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
@@ -17,7 +17,7 @@ from ..datatypes.XAD import XAD
 from ..datatypes.XCN import XCN
 
 
-class ACC(HL7Model):
+class ACC(HL7Segment):
     """Accident (S6.5.9).
 
     Attributes
@@ -56,6 +56,9 @@ class ACC(HL7Model):
         ACC.11 - Accident Address (XAD) O S6.5.9.11
     """
 
+    segment_id = 'ACC'
+    version = '2.5.1'
+
     acc_1: Optional[TS] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -66,6 +69,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.1",
         title="Accident Date/Time",
         description="O | Item #00527",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_2: Optional[CE] = Field(
@@ -78,6 +82,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.2",
         title="Accident Code",
         description="O | Item #00528 | Table 0050 - Accident Code",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_3: Optional[str] = Field(
@@ -90,6 +95,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.3",
         title="Accident Location",
         description="O | Item #00529 | LEN:25",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_4: Optional[CE] = Field(
@@ -102,6 +108,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.4",
         title="Auto Accident State",
         description="O | Item #00812 | Table 0347 - State/province",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_5: Optional[str] = Field(
@@ -114,6 +121,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.5",
         title="Accident Job Related Indicator",
         description="O | Item #00813 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_6: Optional[str] = Field(
@@ -126,6 +134,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.6",
         title="Accident Death Indicator",
         description="O | Item #00814 | Table 0136 - Yes/no indicator | LEN:12",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_7: Optional[XCN] = Field(
@@ -138,6 +147,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.7",
         title="Entered By",
         description="O | Item #00224",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_8: Optional[str] = Field(
@@ -150,6 +160,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.8",
         title="Accident Description",
         description="O | Item #01503 | LEN:25",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_9: Optional[str] = Field(
@@ -162,6 +173,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.9",
         title="Brought In By",
         description="O | Item #01504 | LEN:80",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_10: Optional[str] = Field(
@@ -174,6 +186,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.10",
         title="Police Notified Indicator",
         description="O | Item #01505 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_11: Optional[XAD] = Field(
@@ -186,6 +199,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.11",
         title="Accident Address",
         description="O | Item #01853",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

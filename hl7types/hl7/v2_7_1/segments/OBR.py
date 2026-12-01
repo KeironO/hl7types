@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CQ import CQ
@@ -31,7 +31,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OBR(HL7Model):
+class OBR(HL7Segment):
     """Observation Request (S4.4.3).
 
     Attributes
@@ -184,6 +184,9 @@ class OBR(HL7Model):
         OBR.54 - Parent Order (EIP) O S4.4.1.8
     """
 
+    segment_id = 'OBR'
+    version = '2.7.1'
+
     obr_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -194,6 +197,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.1",
         title="Set ID - OBR",
         description="O | Item #00237 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_2: Optional[EI] = Field(
@@ -206,6 +210,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.2",
         title="Placer Order Number",
         description="C | Item #00216",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_3: Optional[EI] = Field(
@@ -218,6 +223,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.3",
         title="Filler Order Number",
         description="C | Item #00217",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_4: CWE = Field(
@@ -229,6 +235,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.4",
         title="Universal Service Identifier",
         description="R | Item #00238",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     obr_7: Optional[str] = Field(
@@ -241,6 +248,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.7",
         title="Observation Date/Time #",
         description="C | Item #00241",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_8: Optional[str] = Field(
@@ -253,6 +261,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.8",
         title="Observation End Date/Time #",
         description="O | Item #00242",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_9: Optional[CQ] = Field(
@@ -265,6 +274,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.9",
         title="Collection Volume *",
         description="O | Item #00243",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_10: Optional[List[XCN]] = Field(
@@ -277,6 +287,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.10",
         title="Collector Identifier *",
         description="O | Item #00244",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_11: Optional[str] = Field(
@@ -291,6 +302,7 @@ class OBR(HL7Model):
         description=(
             "O | Item #00245 | Table 0065 - Specimen Action Code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_12: Optional[CWE] = Field(
@@ -303,6 +315,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.12",
         title="Danger Code",
         description="O | Item #00246 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_13: Optional[List[CWE]] = Field(
@@ -317,6 +330,7 @@ class OBR(HL7Model):
         description=(
             "O | Item #00247 | Table 0916 - Relevant Clincial Information"
         ),
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_16: Optional[List[XCN]] = Field(
@@ -329,6 +343,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.16",
         title="Ordering Provider",
         description="O | Item #00226",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_17: Optional[List[XTN]] = Field(
@@ -341,6 +356,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.17",
         title="Order Callback Phone Number",
         description="O | Item #00250",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 2},
     )
 
     obr_18: Optional[str] = Field(
@@ -353,6 +369,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.18",
         title="Placer Field 1",
         description="O | Item #00251",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_19: Optional[str] = Field(
@@ -365,6 +382,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.19",
         title="Placer Field 2",
         description="O | Item #00252",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_20: Optional[str] = Field(
@@ -377,6 +395,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.20",
         title="Filler Field 1 +",
         description="O | Item #00253",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_21: Optional[str] = Field(
@@ -389,6 +408,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.21",
         title="Filler Field 2 +",
         description="O | Item #00254",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_22: Optional[str] = Field(
@@ -401,6 +421,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.22",
         title="Results Rpt/Status Chng - Date/Time +",
         description="C | Item #00255",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_23: Optional[MOC] = Field(
@@ -413,6 +434,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.23",
         title="Charge to Practice +",
         description="O | Item #00256",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'MOC', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_24: Optional[str] = Field(
@@ -427,6 +449,7 @@ class OBR(HL7Model):
         description=(
             "O | Item #00257 | Table 0074 - Diagnostic Service Section ID | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_25: Optional[str] = Field(
@@ -439,6 +462,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.25",
         title="Result Status +",
         description="C | Item #00258 | Table 0123 - Result Status | LEN:1",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_26: Optional[PRL] = Field(
@@ -451,6 +475,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.26",
         title="Parent Result +",
         description="O | Item #00259",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'PRL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_28: Optional[List[XCN]] = Field(
@@ -463,6 +488,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.28",
         title="Result Copies To",
         description="O | Item #00260",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_29: Optional[EIP] = Field(
@@ -475,6 +501,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.29",
         title="Parent Result Observation Identifier",
         description="O | Item #00261",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'EIP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_30: Optional[str] = Field(
@@ -489,6 +516,7 @@ class OBR(HL7Model):
         description=(
             "O | Item #00262 | Table 0124 - Transportation Mode | LEN:4"
         ),
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_31: Optional[List[CWE]] = Field(
@@ -501,6 +529,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.31",
         title="Reason for Study",
         description="O | Item #00263 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_32: Optional[NDL] = Field(
@@ -513,6 +542,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.32",
         title="Principal Result Interpreter +",
         description="O | Item #00264",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'NDL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_33: Optional[List[NDL]] = Field(
@@ -525,6 +555,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.33",
         title="Assistant Result Interpreter +",
         description="O | Item #00265",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'NDL', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_34: Optional[List[NDL]] = Field(
@@ -537,6 +568,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.34",
         title="Technician +",
         description="O | Item #00266",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'NDL', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_35: Optional[List[NDL]] = Field(
@@ -549,6 +581,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.35",
         title="Transcriptionist +",
         description="O | Item #00267",
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'NDL', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_36: Optional[str] = Field(
@@ -561,6 +594,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.36",
         title="Scheduled Date/Time +",
         description="O | Item #00268",
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_37: Optional[str] = Field(
@@ -573,6 +607,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.37",
         title="Number of Sample Containers *",
         description="O | Item #01028",
+        json_schema_extra={"hl7_position": 37, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_38: Optional[List[CWE]] = Field(
@@ -585,6 +620,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.38",
         title="Transport Logistics of Collected Sample *",
         description="O | Item #01029 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 38, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_39: Optional[List[CWE]] = Field(
@@ -597,6 +633,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.39",
         title="Collector's Comment *",
         description="O | Item #01030 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 39, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_40: Optional[CWE] = Field(
@@ -609,6 +646,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.40",
         title="Transport Arrangement Responsibility",
         description="O | Item #01031 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 40, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_41: Optional[str] = Field(
@@ -621,6 +659,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.41",
         title="Transport Arranged",
         description="O | Item #01032 | Table 0224 - Transport Arranged | LEN:1",
+        json_schema_extra={"hl7_position": 41, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_42: Optional[str] = Field(
@@ -633,6 +672,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.42",
         title="Escort Required",
         description="O | Item #01033 | Table 0225 - Escort Required | LEN:1",
+        json_schema_extra={"hl7_position": 42, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_43: Optional[List[CWE]] = Field(
@@ -645,6 +685,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.43",
         title="Planned Patient Transport Comment",
         description="O | Item #01034 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 43, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_44: Optional[CNE] = Field(
@@ -657,6 +698,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.44",
         title="Procedure Code",
         description="O | Item #00393 | Table 0088 - Procedure Code",
+        json_schema_extra={"hl7_position": 44, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_45: Optional[List[CNE]] = Field(
@@ -669,6 +711,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.45",
         title="Procedure Code Modifier",
         description="O | Item #01316 | Table 0340 - Procedure Code Modifier",
+        json_schema_extra={"hl7_position": 45, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_46: Optional[List[CWE]] = Field(
@@ -684,6 +727,7 @@ class OBR(HL7Model):
             "O | Item #01474 | Table 0411 - Supplemental Service Information "
             "Values"
         ),
+        json_schema_extra={"hl7_position": 46, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_47: Optional[List[CWE]] = Field(
@@ -699,6 +743,7 @@ class OBR(HL7Model):
             "O | Item #01475 | Table 0411 - Supplemental Service Information "
             "Values"
         ),
+        json_schema_extra={"hl7_position": 47, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_48: Optional[CWE] = Field(
@@ -714,6 +759,7 @@ class OBR(HL7Model):
             "C | Item #01646 | Table 0476 - Medically Necessary Duplicate "
             "Procedure Reason"
         ),
+        json_schema_extra={"hl7_position": 48, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_49: Optional[CWE] = Field(
@@ -728,6 +774,7 @@ class OBR(HL7Model):
         description=(
             "O | Item #01647 | Table 0507 - Observation Result Handling"
         ),
+        json_schema_extra={"hl7_position": 49, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_50: Optional[CWE] = Field(
@@ -740,6 +787,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.50",
         title="Parent Universal Service Identifier",
         description="O | Item #02286",
+        json_schema_extra={"hl7_position": 50, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_51: Optional[EI] = Field(
@@ -752,6 +800,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.51",
         title="Observation Group ID",
         description="O | Item #02307",
+        json_schema_extra={"hl7_position": 51, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_52: Optional[EI] = Field(
@@ -764,6 +813,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.52",
         title="Parent Observation Group ID",
         description="O | Item #02308",
+        json_schema_extra={"hl7_position": 52, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obr_53: Optional[List[CX]] = Field(
@@ -776,6 +826,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.53",
         title="Alternate Placer Order Number",
         description="O | Item #03303",
+        json_schema_extra={"hl7_position": 53, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obr_54: Optional[EIP] = Field(
@@ -788,6 +839,7 @@ class OBR(HL7Model):
         serialization_alias="OBR.54",
         title="Parent Order",
         description="O | Item #00222",
+        json_schema_extra={"hl7_position": 54, "hl7_datatype": 'EIP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("obr_1", mode='before')

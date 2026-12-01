@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class XPN(HL7Model):
+class XPN(HL7Composite):
     """Extended person name (S2.8.48).
 
     Attributes
@@ -42,6 +42,9 @@ class XPN(HL7Model):
         XPN.8 (opt) - Name Representation code (ID)
     """
 
+    datatype_id = 'XPN'
+    version = '2.3'
+
     xpn_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -51,6 +54,7 @@ class XPN(HL7Model):
         ),
         serialization_alias="XPN.1",
         title="family name",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xpn_2: Optional[str] = Field(
@@ -62,6 +66,7 @@ class XPN(HL7Model):
         ),
         serialization_alias="XPN.2",
         title="given name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xpn_3: Optional[str] = Field(
@@ -73,6 +78,7 @@ class XPN(HL7Model):
         ),
         serialization_alias="XPN.3",
         title="middle initial or name",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xpn_4: Optional[str] = Field(
@@ -84,6 +90,7 @@ class XPN(HL7Model):
         ),
         serialization_alias="XPN.4",
         title="suffix (e.g., JR or III)",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xpn_5: Optional[str] = Field(
@@ -95,6 +102,7 @@ class XPN(HL7Model):
         ),
         serialization_alias="XPN.5",
         title="prefix (e.g., DR)",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xpn_6: Optional[str] = Field(
@@ -106,6 +114,7 @@ class XPN(HL7Model):
         ),
         serialization_alias="XPN.6",
         title="degree (e.g., MD)",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xpn_7: Optional[str] = Field(
@@ -117,6 +126,7 @@ class XPN(HL7Model):
         ),
         serialization_alias="XPN.7",
         title="name type code",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xpn_8: Optional[str] = Field(
@@ -128,6 +138,7 @@ class XPN(HL7Model):
         ),
         serialization_alias="XPN.8",
         title="Name Representation code",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

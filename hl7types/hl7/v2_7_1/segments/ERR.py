@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.ERL import ERL
 from ..datatypes.XTN import XTN
 
 
-class ERR(HL7Model):
+class ERR(HL7Segment):
     """Error (S2.14.5).
 
     Attributes
@@ -55,6 +55,9 @@ class ERR(HL7Model):
         ERR.12 - Help Desk Contact Point (XTN) O rep S2.14.5.12
     """
 
+    segment_id = 'ERR'
+    version = '2.7.1'
+
     err_2: Optional[List[ERL]] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -65,6 +68,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.2",
         title="Error Location",
         description="O | Item #01812",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ERL', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     err_3: CWE = Field(
@@ -78,6 +82,7 @@ class ERR(HL7Model):
         description=(
             "R | Item #01813 | Table 0357 - Message Error Condition Codes"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     err_4: str = Field(
@@ -89,6 +94,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.4",
         title="Severity",
         description="R | Item #01814 | Table 0516 - Error Severity | LEN:1",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     err_5: Optional[CWE] = Field(
@@ -101,6 +107,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.5",
         title="Application Error Code",
         description="O | Item #01815 | Table 0533 - Application Error Code",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     err_6: Optional[List[str]] = Field(
@@ -113,6 +120,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.6",
         title="Application Error Parameter",
         description="O | Item #01816",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 10},
     )
 
     err_7: Optional[str] = Field(
@@ -125,6 +133,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.7",
         title="Diagnostic Information",
         description="O | Item #01817",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     err_8: Optional[str] = Field(
@@ -137,6 +146,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.8",
         title="User Message",
         description="O | Item #01818",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     err_9: Optional[List[CWE]] = Field(
@@ -149,6 +159,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.9",
         title="Inform Person Indicator",
         description="O | Item #01819 | Table 0517 - Inform Person Code",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     err_10: Optional[CWE] = Field(
@@ -161,6 +172,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.10",
         title="Override Type",
         description="O | Item #01820 | Table 0518 - Override Type",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     err_11: Optional[List[CWE]] = Field(
@@ -173,6 +185,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.11",
         title="Override Reason Code",
         description="O | Item #01821 | Table 0519 - Override Reason",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     err_12: Optional[List[XTN]] = Field(
@@ -185,6 +198,7 @@ class ERR(HL7Model):
         serialization_alias="ERR.12",
         title="Help Desk Contact Point",
         description="O | Item #01822",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

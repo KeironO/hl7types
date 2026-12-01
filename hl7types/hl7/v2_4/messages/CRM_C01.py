@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 
@@ -19,13 +19,27 @@ _CRM_C01_PATIENT = CRM_C01_PATIENT
 _MSH = MSH
 
 
-class CRM_C01(HL7Model):
+class CRM_C01(HL7Message):
     """CRM - Register a patient on a clinical trial (S7).
 
     Attributes:
         MSH (MSH): Message Header, required
         PATIENT (List[CRM_C01_PATIENT]): required
     """
+
+    structure_id = 'CRM_C01'
+    version = '2.4'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('PATIENT', _CRM_C01_PATIENT, 2, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, None, member=Member('PATIENT', _CRM_C01_PATIENT, 2, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

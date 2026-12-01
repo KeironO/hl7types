@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.CWE import CWE
@@ -25,7 +25,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class IVC(HL7Model):
+class IVC(HL7Segment):
     """Invoice Segment (S16.4.2).
 
     Attributes
@@ -121,6 +121,9 @@ class IVC(HL7Model):
         IVC.30 - Sales Tax ID (ST) O S16.4.2.30
     """
 
+    segment_id = 'IVC'
+    version = '2.8.1'
+
     ivc_1: EI = Field(
         validation_alias=AliasChoices(
             "ivc_1",
@@ -130,6 +133,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.1",
         title="Provider Invoice Number",
         description="R | Item #01914",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_2: Optional[EI] = Field(
@@ -142,6 +146,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.2",
         title="Payer Invoice Number",
         description="O | Item #01915",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_3: Optional[EI] = Field(
@@ -154,6 +159,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.3",
         title="Contract/Agreement Number",
         description="O | Item #01916",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_4: CWE = Field(
@@ -165,6 +171,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.4",
         title="Invoice Control",
         description="R | Item #01917 | Table 0553 - Invoice Control Code",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_5: CWE = Field(
@@ -176,6 +183,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.5",
         title="Invoice Reason",
         description="R | Item #01918 | Table 0554 - Invoice Reason Codes",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_6: CWE = Field(
@@ -187,6 +195,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.6",
         title="Invoice Type",
         description="R | Item #01919 | Table 0555 - Invoice Type",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_7: str = Field(
@@ -198,6 +207,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.7",
         title="Invoice Date/Time",
         description="R | Item #01920",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_8: CP = Field(
@@ -209,6 +219,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.8",
         title="Invoice Amount",
         description="R | Item #01921",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CP', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_9: Optional[str] = Field(
@@ -221,6 +232,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.9",
         title="Payment Terms",
         description="O | Item #01922",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_10: XON = Field(
@@ -232,6 +244,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.10",
         title="Provider Organization",
         description="R | Item #01923",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XON', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_11: XON = Field(
@@ -243,6 +256,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.11",
         title="Payer Organization",
         description="R | Item #01924",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XON', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_12: Optional[XCN] = Field(
@@ -255,6 +269,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.12",
         title="Attention",
         description="O | Item #01925",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_13: Optional[str] = Field(
@@ -267,6 +282,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.13",
         title="Last Invoice Indicator",
         description="O | Item #01926 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_14: Optional[str] = Field(
@@ -279,6 +295,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.14",
         title="Invoice Booking Period",
         description="O | Item #01927",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_15: Optional[str] = Field(
@@ -291,6 +308,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.15",
         title="Origin",
         description="O | Item #01928",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_16: Optional[CP] = Field(
@@ -303,6 +321,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.16",
         title="Invoice Fixed Amount",
         description="O | Item #01929",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_17: Optional[CP] = Field(
@@ -315,6 +334,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.17",
         title="Special Costs",
         description="O | Item #01930",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_18: Optional[CP] = Field(
@@ -327,6 +347,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.18",
         title="Amount for Doctors Treatment",
         description="O | Item #01931",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_19: Optional[XCN] = Field(
@@ -339,6 +360,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.19",
         title="Responsible Physician",
         description="O | Item #01932",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_20: Optional[CX] = Field(
@@ -351,6 +373,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.20",
         title="Cost Center",
         description="O | Item #01933",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_21: Optional[CP] = Field(
@@ -363,6 +386,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.21",
         title="Invoice Prepaid Amount",
         description="O | Item #01934",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_22: Optional[CP] = Field(
@@ -375,6 +399,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.22",
         title="Total Invoice Amount without Prepaid Amount",
         description="O | Item #01935",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_23: Optional[CP] = Field(
@@ -387,6 +412,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.23",
         title="Total-Amount of VAT",
         description="C | Item #01936",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_24: Optional[List[str]] = Field(
@@ -399,6 +425,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.24",
         title="VAT-Rates applied",
         description="O | Item #01937",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ivc_25: CWE = Field(
@@ -410,6 +437,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.25",
         title="Benefit Group",
         description="R | Item #01938 | Table 0556 - Benefit Group",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivc_26: Optional[str] = Field(
@@ -422,6 +450,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.26",
         title="Provider Tax ID",
         description="O | Item #02038",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_27: Optional[str] = Field(
@@ -434,6 +463,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.27",
         title="Payer Tax ID",
         description="O | Item #02039",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_28: Optional[CWE] = Field(
@@ -446,6 +476,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.28",
         title="Provider Tax Status",
         description="O | Item #02040 | Table 0572 - Tax status",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_29: Optional[CWE] = Field(
@@ -458,6 +489,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.29",
         title="Payer Tax Status",
         description="O | Item #02041 | Table 0572 - Tax status",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivc_30: Optional[str] = Field(
@@ -470,6 +502,7 @@ class IVC(HL7Model):
         serialization_alias="IVC.30",
         title="Sales Tax ID",
         description="O | Item #02042",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ivc_7", "ivc_14", mode='before')

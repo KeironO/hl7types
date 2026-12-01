@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -23,7 +23,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class TXA(HL7Model):
+class TXA(HL7Segment):
     """Transcription Document Header (S9.7.3).
 
     Attributes
@@ -107,6 +107,9 @@ class TXA(HL7Model):
         TXA.26 - Agreed Due Date/Time (DTM) O S9.7.3.26
     """
 
+    segment_id = 'TXA'
+    version = '2.8.1'
+
     txa_1: str = Field(
         validation_alias=AliasChoices(
             "txa_1",
@@ -116,6 +119,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.1",
         title="Set ID- TXA",
         description="R | Item #00914 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     txa_2: CWE = Field(
@@ -127,6 +131,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.2",
         title="Document Type",
         description="R | Item #00915 | Table 0270 - Document Type",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     txa_3: Optional[str] = Field(
@@ -139,6 +144,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.3",
         title="Document Content Presentation",
         description="C | Item #00916 | Table 0191 - Type of Referenced Data",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_4: Optional[str] = Field(
@@ -151,6 +157,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.4",
         title="Activity Date/Time",
         description="O | Item #00917",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_5: Optional[List[XCN]] = Field(
@@ -163,6 +170,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.5",
         title="Primary Activity Provider Code/Name",
         description="C | Item #00918",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_6: Optional[str] = Field(
@@ -175,6 +183,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.6",
         title="Origination Date/Time",
         description="O | Item #00919",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_7: Optional[str] = Field(
@@ -187,6 +196,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.7",
         title="Transcription Date/Time",
         description="C | Item #00920",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_8: Optional[List[str]] = Field(
@@ -199,6 +209,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.8",
         title="Edit Date/Time",
         description="O | Item #00921",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_9: Optional[List[XCN]] = Field(
@@ -211,6 +222,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.9",
         title="Originator Code/Name",
         description="O | Item #00922",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_10: Optional[List[XCN]] = Field(
@@ -223,6 +235,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.10",
         title="Assigned Document Authenticator",
         description="O | Item #00923",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_11: Optional[List[XCN]] = Field(
@@ -235,6 +248,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.11",
         title="Transcriptionist Code/Name",
         description="C | Item #00924",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_12: EI = Field(
@@ -246,6 +260,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.12",
         title="Unique Document Number",
         description="R | Item #00925",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     txa_13: Optional[EI] = Field(
@@ -258,6 +273,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.13",
         title="Parent Document Number",
         description="C | Item #00926",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_14: Optional[List[EI]] = Field(
@@ -270,6 +286,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.14",
         title="Placer Order Number",
         description="O | Item #00216",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_15: Optional[EI] = Field(
@@ -282,6 +299,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.15",
         title="Filler Order Number",
         description="O | Item #00217",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_16: Optional[str] = Field(
@@ -294,6 +312,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.16",
         title="Unique Document File Name",
         description="O | Item #00927",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_17: str = Field(
@@ -307,6 +326,7 @@ class TXA(HL7Model):
         description=(
             "R | Item #00928 | Table 0271 - Document Completion Status | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     txa_18: Optional[str] = Field(
@@ -322,6 +342,7 @@ class TXA(HL7Model):
             "O | Item #00929 | Table 0272 - Document Confidentiality Status | "
             "LEN:1"
         ),
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_19: Optional[str] = Field(
@@ -336,6 +357,7 @@ class TXA(HL7Model):
         description=(
             "O | Item #00930 | Table 0273 - Document Availability Status | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_20: Optional[str] = Field(
@@ -350,6 +372,7 @@ class TXA(HL7Model):
         description=(
             "O | Item #00932 | Table 0275 - Document Storage Status | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_21: Optional[str] = Field(
@@ -362,6 +385,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.21",
         title="Document Change Reason",
         description="O | Item #00933",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     txa_22: Optional[List[PPN]] = Field(
@@ -374,6 +398,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.22",
         title="Authentication Person, Time Stamp (set)",
         description="C | Item #00934",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'PPN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_23: Optional[List[XCN]] = Field(
@@ -386,6 +411,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.23",
         title="Distributed Copies (Code and Name of Recipient(s) )",
         description="O | Item #00935",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_24: Optional[List[CWE]] = Field(
@@ -398,6 +424,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.24",
         title="Folder Assignment",
         description="O | Item #02378",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_25: Optional[List[str]] = Field(
@@ -410,6 +437,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.25",
         title="Document Title",
         description="O | Item #03301",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     txa_26: Optional[str] = Field(
@@ -422,6 +450,7 @@ class TXA(HL7Model):
         serialization_alias="TXA.26",
         title="Agreed Due Date/Time",
         description="O | Item #03302",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("txa_1", mode='before')

@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CX import CX
 from ..datatypes.FC import FC
@@ -24,7 +24,7 @@ _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class PV1(HL7Model):
+class PV1(HL7Segment):
     """Patient visit (S3.3.3).
 
     Attributes
@@ -186,6 +186,9 @@ class PV1(HL7Model):
         PV1.52 - Other Healthcare Provider (XCN) O rep S3.3.3.52 | 0010 - Physician ID
     """
 
+    segment_id = 'PV1'
+    version = '2.3'
+
     pv1_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -196,6 +199,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.1",
         title="Set ID - Patient Visit",
         description="O | Item #00131 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_2: str = Field(
@@ -207,6 +211,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.2",
         title="Patient Class",
         description="R | Item #00132 | Table 0004 - Patient Class | LEN:1",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pv1_3: Optional[PL] = Field(
@@ -219,6 +224,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.3",
         title="Assigned Patient Location",
         description="O | Item #00133",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_4: Optional[str] = Field(
@@ -231,6 +237,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.4",
         title="Admission Type",
         description="O | Item #00134 | Table 0007 - Admission Type | LEN:2",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_5: Optional[CX] = Field(
@@ -243,6 +250,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.5",
         title="Preadmit Number",
         description="O | Item #00135",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_6: Optional[PL] = Field(
@@ -255,6 +263,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.6",
         title="Prior Patient Location",
         description="O | Item #00136",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_7: Optional[XCN] = Field(
@@ -267,6 +276,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.7",
         title="Attending Doctor",
         description="O | Item #00137 | Table 0010 - Physician ID",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_8: Optional[XCN] = Field(
@@ -279,6 +289,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.8",
         title="Referring Doctor",
         description="O | Item #00138 | Table 0010 - Physician ID",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_9: Optional[List[XCN]] = Field(
@@ -291,6 +302,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.9",
         title="Consulting Doctor",
         description="O | Item #00139 | Table 0010 - Physician ID",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pv1_10: Optional[str] = Field(
@@ -303,6 +315,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.10",
         title="Hospital Service",
         description="O | Item #00140 | Table 0069 - Hospital Service | LEN:3",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_11: Optional[PL] = Field(
@@ -315,6 +328,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.11",
         title="Temporary Location",
         description="O | Item #00141",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_12: Optional[str] = Field(
@@ -329,6 +343,7 @@ class PV1(HL7Model):
         description=(
             "O | Item #00142 | Table 0087 - Pre-admit Test Indicator | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_13: Optional[str] = Field(
@@ -343,6 +358,7 @@ class PV1(HL7Model):
         description=(
             "O | Item #00143 | Table 0092 - Re-admission Indicator | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_14: Optional[str] = Field(
@@ -355,6 +371,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.14",
         title="Admit Source",
         description="O | Item #00144 | Table 0023 - Admit Source | LEN:3",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_15: Optional[str] = Field(
@@ -367,6 +384,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.15",
         title="Ambulatory Status",
         description="O | Item #00145 | Table 0009 - Ambulatory Status | LEN:2",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_16: Optional[str] = Field(
@@ -379,6 +397,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.16",
         title="VIP Indicator",
         description="O | Item #00146 | Table 0099 - VIP Indicator | LEN:2",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_17: Optional[XCN] = Field(
@@ -391,6 +410,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.17",
         title="Admitting Doctor",
         description="O | Item #00147 | Table 0010 - Physician ID",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_18: Optional[str] = Field(
@@ -403,6 +423,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.18",
         title="Patient Type",
         description="O | Item #00148 | Table 0018 - Patient Type | LEN:2",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_19: Optional[CX] = Field(
@@ -415,6 +436,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.19",
         title="Visit Number",
         description="O | Item #00149",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_20: Optional[List[FC]] = Field(
@@ -427,6 +449,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.20",
         title="Financial Class",
         description="O | Item #00150 | Table 0064 - Financial Class",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'FC', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pv1_21: Optional[str] = Field(
@@ -441,6 +464,7 @@ class PV1(HL7Model):
         description=(
             "O | Item #00151 | Table 0032 - Charge/Price Indicator | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_22: Optional[str] = Field(
@@ -453,6 +477,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.22",
         title="Courtesy Code",
         description="O | Item #00152 | Table 0045 - Courtesy Code | LEN:2",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_23: Optional[str] = Field(
@@ -465,6 +490,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.23",
         title="Credit Rating",
         description="O | Item #00153 | Table 0046 - Credit Rating | LEN:2",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_24: Optional[List[str]] = Field(
@@ -477,6 +503,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.24",
         title="Contract Code",
         description="O | Item #00154 | Table 0044 - Contract Code | LEN:2",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pv1_25: Optional[List[str]] = Field(
@@ -489,6 +516,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.25",
         title="Contract Effective Date",
         description="O | Item #00155 | LEN:8",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pv1_26: Optional[List[str]] = Field(
@@ -501,6 +529,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.26",
         title="Contract Amount",
         description="O | Item #00156 | LEN:12",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pv1_27: Optional[List[str]] = Field(
@@ -513,6 +542,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.27",
         title="Contract Period",
         description="O | Item #00157 | LEN:3",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pv1_28: Optional[str] = Field(
@@ -525,6 +555,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.28",
         title="Interest Code",
         description="O | Item #00158 | Table 0073 - Interest Rate Code | LEN:2",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_29: Optional[str] = Field(
@@ -539,6 +570,7 @@ class PV1(HL7Model):
         description=(
             "O | Item #00159 | Table 0110 - Transfer to Bad Debt Code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_30: Optional[str] = Field(
@@ -551,6 +583,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.30",
         title="Transfer to Bad Debt Date",
         description="O | Item #00160 | LEN:8",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_31: Optional[str] = Field(
@@ -565,6 +598,7 @@ class PV1(HL7Model):
         description=(
             "O | Item #00161 | Table 0021 - Bad Dept Agency Code | LEN:10"
         ),
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_32: Optional[str] = Field(
@@ -577,6 +611,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.32",
         title="Bad Debt Transfer Amount",
         description="O | Item #00162 | LEN:12",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_33: Optional[str] = Field(
@@ -589,6 +624,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.33",
         title="Bad Debt Recovery Amount",
         description="O | Item #00163 | LEN:12",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_34: Optional[str] = Field(
@@ -603,6 +639,7 @@ class PV1(HL7Model):
         description=(
             "O | Item #00164 | Table 0111 - Delete Account Code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_35: Optional[str] = Field(
@@ -615,6 +652,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.35",
         title="Delete Account Date",
         description="O | Item #00165 | LEN:8",
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_36: Optional[str] = Field(
@@ -629,6 +667,7 @@ class PV1(HL7Model):
         description=(
             "O | Item #00166 | Table 0112 - Discharged Disposition | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_37: Optional[str] = Field(
@@ -641,6 +680,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.37",
         title="Discharged to Location",
         description="O | Item #00167 | Table 0113 - Discharged to Location",
+        json_schema_extra={"hl7_position": 37, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_38: Optional[str] = Field(
@@ -653,6 +693,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.38",
         title="Diet Type",
         description="O | Item #00168 | Table 0114 - Diet Type | LEN:2",
+        json_schema_extra={"hl7_position": 38, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_39: Optional[str] = Field(
@@ -665,6 +706,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.39",
         title="Servicing Facility",
         description="O | Item #00169 | Table 0115 - Servicing Facility | LEN:2",
+        json_schema_extra={"hl7_position": 39, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_40: Optional[str] = Field(
@@ -677,6 +719,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.40",
         title="Bed Status",
         description="O | Item #00170 | Table 0116 - Bed Status | LEN:1",
+        json_schema_extra={"hl7_position": 40, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_41: Optional[str] = Field(
@@ -689,6 +732,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.41",
         title="Account Status",
         description="O | Item #00171 | Table 0117 - Account Status | LEN:2",
+        json_schema_extra={"hl7_position": 41, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_42: Optional[PL] = Field(
@@ -701,6 +745,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.42",
         title="Pending Location",
         description="O | Item #00172",
+        json_schema_extra={"hl7_position": 42, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_43: Optional[PL] = Field(
@@ -713,6 +758,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.43",
         title="Prior Temporary Location",
         description="O | Item #00173",
+        json_schema_extra={"hl7_position": 43, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_44: Optional[TS] = Field(
@@ -725,6 +771,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.44",
         title="Admit Date/Time",
         description="O | Item #00174",
+        json_schema_extra={"hl7_position": 44, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_45: Optional[TS] = Field(
@@ -737,6 +784,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.45",
         title="Discharge Date/Time",
         description="O | Item #00175",
+        json_schema_extra={"hl7_position": 45, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_46: Optional[str] = Field(
@@ -749,6 +797,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.46",
         title="Current Patient Balance",
         description="O | Item #00176 | LEN:12",
+        json_schema_extra={"hl7_position": 46, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_47: Optional[str] = Field(
@@ -761,6 +810,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.47",
         title="Total Charges",
         description="O | Item #00177 | LEN:12",
+        json_schema_extra={"hl7_position": 47, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_48: Optional[str] = Field(
@@ -773,6 +823,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.48",
         title="Total Adjustments",
         description="O | Item #00178 | LEN:12",
+        json_schema_extra={"hl7_position": 48, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_49: Optional[str] = Field(
@@ -785,6 +836,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.49",
         title="Total Payments",
         description="O | Item #00179 | LEN:12",
+        json_schema_extra={"hl7_position": 49, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_50: Optional[CX] = Field(
@@ -797,6 +849,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.50",
         title="Alternate Visit ID",
         description="O | Item #00180 | Table 0192 - Visit ID Type",
+        json_schema_extra={"hl7_position": 50, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_51: Optional[str] = Field(
@@ -809,6 +862,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.51",
         title="Visit Indicator",
         description="O | Item #01226 | Table 0326 - Visit Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 51, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv1_52: Optional[List[XCN]] = Field(
@@ -821,6 +875,7 @@ class PV1(HL7Model):
         serialization_alias="PV1.52",
         title="Other Healthcare Provider",
         description="O | Item #01274 | Table 0010 - Physician ID",
+        json_schema_extra={"hl7_position": 52, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("pv1_1", mode='before')

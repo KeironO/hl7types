@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.GOL import GOL
 from ..segments.NTE import NTE
@@ -25,7 +25,7 @@ _PTR_PCF_GOAL_ROLE = PTR_PCF_GOAL_ROLE
 _VAR = VAR
 
 
-class PTR_PCF_GOAL(HL7Model):
+class PTR_PCF_GOAL(HL7Group):
     """HL7 v2 PTR_PCF.GOAL group.
 
     Attributes:
@@ -35,6 +35,26 @@ class PTR_PCF_GOAL(HL7Model):
         GOAL_ROLE (Optional[List[PTR_PCF_GOAL_ROLE]]): optional
         GOAL_OBSERVATION (Optional[List[PTR_PCF_GOAL_OBSERVATION]]): optional
     """
+
+    group_name = 'PTR_PCF.GOAL'
+    version = '2.7.1'
+    declared_members = (
+        Member('GOL', _GOL, 1, 1, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+        Member('VAR', _VAR, 3, 0, None, 'segment'),
+        Member('GOAL_ROLE', _PTR_PCF_GOAL_ROLE, 4, 0, None, 'group'),
+        Member('GOAL_OBSERVATION', _PTR_PCF_GOAL_OBSERVATION, 5, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('GOL', _GOL, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('VAR', _VAR, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('GOAL_ROLE', _PTR_PCF_GOAL_ROLE, 4, 0, None, 'group')),
+            Particle('member', (1, 5), 0, None, member=Member('GOAL_OBSERVATION', _PTR_PCF_GOAL_OBSERVATION, 5, 0, None, 'group')),
+        )),
+    )
 
     GOL: _GOL = Field(
         title="GOL",

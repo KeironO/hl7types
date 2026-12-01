@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -24,7 +24,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class RXA(HL7Model):
+class RXA(HL7Segment):
     """Pharmacy/Treatment Administration (S4.A.7).
 
     Attributes
@@ -114,6 +114,9 @@ class RXA(HL7Model):
         RXA.29 - Administered Tag Identifier (EI) O rep S4.A.7.29
     """
 
+    segment_id = 'RXA'
+    version = '2.8.2'
+
     rxa_1: str = Field(
         validation_alias=AliasChoices(
             "rxa_1",
@@ -123,6 +126,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.1",
         title="Give Sub-ID Counter",
         description="R | Item #00342",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_2: str = Field(
@@ -134,6 +138,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.2",
         title="Administration Sub-ID Counter",
         description="R | Item #00344",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_3: str = Field(
@@ -145,6 +150,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.3",
         title="Date/Time Start of Administration",
         description="R | Item #00345",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_4: str = Field(
@@ -156,6 +162,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.4",
         title="Date/Time End of Administration",
         description="R | Item #00346",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_5: CWE = Field(
@@ -170,6 +177,7 @@ class RXA(HL7Model):
             "R | Item #00347 | Table 0292 - Vaccines Administered (code = CVX) "
             "(parenteral, unless oral is noted)"
         ),
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_6: str = Field(
@@ -181,6 +189,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.6",
         title="Administered Amount",
         description="R | Item #00348",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxa_7: Optional[CWE] = Field(
@@ -193,6 +202,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.7",
         title="Administered Units",
         description="C | Item #00349 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_8: Optional[CWE] = Field(
@@ -205,6 +215,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.8",
         title="Administered Dosage Form",
         description="O | Item #00350 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_9: Optional[List[CWE]] = Field(
@@ -217,6 +228,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.9",
         title="Administration Notes",
         description="O | Item #00351 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxa_10: Optional[List[XCN]] = Field(
@@ -229,6 +241,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.10",
         title="Administering Provider",
         description="O | Item #00352",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxa_12: Optional[str] = Field(
@@ -241,6 +254,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.12",
         title="Administered Per (Time Unit)",
         description="C | Item #00354",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_13: Optional[str] = Field(
@@ -253,6 +267,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.13",
         title="Administered Strength",
         description="O | Item #01134",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_14: Optional[CWE] = Field(
@@ -265,6 +280,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.14",
         title="Administered Strength Units",
         description="O | Item #01135 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_15: Optional[List[str]] = Field(
@@ -277,6 +293,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.15",
         title="Substance Lot Number",
         description="O | Item #01129",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxa_16: Optional[List[str]] = Field(
@@ -289,6 +306,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.16",
         title="Substance Expiration Date",
         description="O | Item #01130",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxa_17: Optional[List[CWE]] = Field(
@@ -301,6 +319,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.17",
         title="Substance Manufacturer Name",
         description="O | Item #01131",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxa_18: Optional[List[CWE]] = Field(
@@ -313,6 +332,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.18",
         title="Substance/Treatment Refusal Reason",
         description="O | Item #01136 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxa_19: Optional[List[CWE]] = Field(
@@ -325,6 +345,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.19",
         title="Indication",
         description="O | Item #01123 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxa_20: Optional[str] = Field(
@@ -337,6 +358,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.20",
         title="Completion Status",
         description="O | Item #01223 | Table 0322 - Completion Status | LEN:2",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_21: Optional[str] = Field(
@@ -351,6 +373,7 @@ class RXA(HL7Model):
         description=(
             "O | Item #01224 | Table 0206 - Segment Action Code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_22: Optional[str] = Field(
@@ -363,6 +386,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.22",
         title="System Entry Date/Time",
         description="O | Item #01225",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_23: Optional[str] = Field(
@@ -375,6 +399,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.23",
         title="Administered Drug Strength Volume",
         description="O | Item #01696",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_24: Optional[CWE] = Field(
@@ -387,6 +412,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.24",
         title="Administered Drug Strength Volume Units",
         description="O | Item #01697 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_25: Optional[CWE] = Field(
@@ -399,6 +425,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.25",
         title="Administered Barcode Identifier",
         description="O | Item #01698 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_26: Optional[str] = Field(
@@ -413,6 +440,7 @@ class RXA(HL7Model):
         description=(
             "O | Item #01699 | Table 0480 - Pharmacy Order Types | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_27: Optional[PL] = Field(
@@ -425,6 +453,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.27",
         title="Administer-at",
         description="O | Item #02264",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_28: Optional[XAD] = Field(
@@ -437,6 +466,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.28",
         title="Administered-at Address",
         description="O | Item #02265",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxa_29: Optional[List[EI]] = Field(
@@ -449,6 +479,7 @@ class RXA(HL7Model):
         serialization_alias="RXA.29",
         title="Administered Tag Identifier",
         description="O | Item #03396",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("rxa_1", "rxa_2", "rxa_6", "rxa_13", "rxa_23", mode='before')

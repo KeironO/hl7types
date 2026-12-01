@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -25,7 +25,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class BTX(HL7Model):
+class BTX(HL7Segment):
     """Blood Product Transfusion/Disposition (S4.14.3).
 
     Attributes
@@ -88,6 +88,9 @@ class BTX(HL7Model):
         BTX.19 - BP Transfusion Interrupted Reason (CWE) O S4.14.3.19 | 0515 - Transfusion Interrupted Reason
     """
 
+    segment_id = 'BTX'
+    version = '2.7'
+
     btx_1: str = Field(
         validation_alias=AliasChoices(
             "btx_1",
@@ -97,6 +100,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.1",
         title="Set ID - BTX",
         description="R | Item #01735 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     btx_2: Optional[EI] = Field(
@@ -109,6 +113,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.2",
         title="BC Donation ID",
         description="C | Item #01736",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_3: Optional[CNE] = Field(
@@ -121,6 +126,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.3",
         title="BC Component",
         description="C | Item #01737 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_4: Optional[CNE] = Field(
@@ -133,6 +139,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.4",
         title="BC Blood Group",
         description="C | Item #01738 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_5: Optional[CWE] = Field(
@@ -145,6 +152,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.5",
         title="CP Commercial Product",
         description="C | Item #01739 | Table 0512 - Commercial Product",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_6: Optional[XON] = Field(
@@ -157,6 +165,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.6",
         title="CP Manufacturer",
         description="C | Item #01740",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_7: Optional[EI] = Field(
@@ -169,6 +178,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.7",
         title="CP Lot Number",
         description="C | Item #01741",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_8: str = Field(
@@ -180,6 +190,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.8",
         title="BP Quantity",
         description="R | Item #01742",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     btx_9: Optional[str] = Field(
@@ -192,6 +203,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.9",
         title="BP Amount",
         description="O | Item #01743",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_10: Optional[CWE] = Field(
@@ -204,6 +216,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.10",
         title="BP Units",
         description="O | Item #01744 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_11: CWE = Field(
@@ -218,6 +231,7 @@ class BTX(HL7Model):
             "R | Item #01745 | Table 0513 - Blood Product Transfusion/Disposition "
             "Status"
         ),
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     btx_12: str = Field(
@@ -232,6 +246,7 @@ class BTX(HL7Model):
             "R | Item #01746 | Table 0511 - BP Observation Status Codes "
             "Interpretation | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     btx_13: str = Field(
@@ -243,6 +258,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.13",
         title="BP Date/Time of Status",
         description="R | Item #01747",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     btx_14: Optional[XCN] = Field(
@@ -255,6 +271,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.14",
         title="BP Transfusion Administrator",
         description="O | Item #01748",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_15: Optional[XCN] = Field(
@@ -267,6 +284,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.15",
         title="BP Transfusion Verifier",
         description="O | Item #01749",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_16: Optional[str] = Field(
@@ -279,6 +297,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.16",
         title="BP Transfusion Start Date/Time of Status",
         description="O | Item #01750",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_17: Optional[str] = Field(
@@ -291,6 +310,7 @@ class BTX(HL7Model):
         serialization_alias="BTX.17",
         title="BP Transfusion End Date/Time of Status",
         description="O | Item #01751",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     btx_18: Optional[List[CWE]] = Field(
@@ -305,6 +325,7 @@ class BTX(HL7Model):
         description=(
             "O | Item #01752 | Table 0514 - Transfusion Adverse Reaction"
         ),
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     btx_19: Optional[CWE] = Field(
@@ -319,6 +340,7 @@ class BTX(HL7Model):
         description=(
             "O | Item #01753 | Table 0515 - Transfusion Interrupted Reason"
         ),
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("btx_1", mode='before')

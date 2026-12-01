@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CCP import CCP
 from .CSU import CSU
@@ -22,7 +22,7 @@ from .WVS import WVS
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CD(HL7Model):
+class CD(HL7Composite):
     """Channel definition (S2.A.1.5).
 
     Attributes
@@ -46,6 +46,9 @@ class CD(HL7Model):
         CD.6 (opt) - Minimum/Maximum Data Values (NR)
     """
 
+    datatype_id = 'CD'
+    version = '2.5.1'
+
     cd_1: Optional[WVI] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -55,6 +58,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.1",
         title="Channel Identifier",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'WVI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_2: Optional[WVS] = Field(
@@ -66,6 +70,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.2",
         title="Waveform Source",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'WVS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_3: Optional[CSU] = Field(
@@ -77,6 +82,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.3",
         title="Channel Sensitivity/Units",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CSU', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_4: Optional[CCP] = Field(
@@ -88,6 +94,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.4",
         title="Channel Calibration Parameters",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CCP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_5: Optional[str] = Field(
@@ -99,6 +106,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.5",
         title="Channel Sampling Frequency",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_6: Optional[NR] = Field(
@@ -110,6 +118,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.6",
         title="Minimum/Maximum Data Values",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cd_5", mode='before')

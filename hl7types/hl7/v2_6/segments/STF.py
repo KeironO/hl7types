@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.CX import CX
@@ -28,7 +28,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class STF(HL7Model):
+class STF(HL7Segment):
     """Staff Identification (S15.4.8).
 
     Attributes
@@ -151,6 +151,9 @@ class STF(HL7Model):
         STF.39 - Generic resource type or category (CWE) O rep S15.4.8.39 | 0771 - Resource Type or Category
     """
 
+    segment_id = 'STF'
+    version = '2.6'
+
     stf_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -161,6 +164,7 @@ class STF(HL7Model):
         serialization_alias="STF.1",
         title="Primary Key Value - STF",
         description="C | Item #00671 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_2: Optional[List[CX]] = Field(
@@ -173,6 +177,7 @@ class STF(HL7Model):
         serialization_alias="STF.2",
         title="Staff Identifier List",
         description="O | Item #00672 | Table 0061 - Check digit scheme",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_3: Optional[List[XPN]] = Field(
@@ -185,6 +190,7 @@ class STF(HL7Model):
         serialization_alias="STF.3",
         title="Staff Name",
         description="O | Item #00673",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XPN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_4: Optional[List[str]] = Field(
@@ -197,6 +203,7 @@ class STF(HL7Model):
         serialization_alias="STF.4",
         title="Staff Type",
         description="O | Item #00674 | Table 0182 - Staff type | LEN:2",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_5: Optional[str] = Field(
@@ -209,6 +216,7 @@ class STF(HL7Model):
         serialization_alias="STF.5",
         title="Administrative Sex",
         description="O | Item #00111 | Table 0001 - Administrative Sex | LEN:1",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_6: Optional[str] = Field(
@@ -221,6 +229,7 @@ class STF(HL7Model):
         serialization_alias="STF.6",
         title="Date/Time of Birth",
         description="O | Item #00110 | LEN:24",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_7: Optional[str] = Field(
@@ -233,6 +242,7 @@ class STF(HL7Model):
         serialization_alias="STF.7",
         title="Active/Inactive Flag",
         description="O | Item #00675 | Table 0183 - Active/Inactive | LEN:1",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_8: Optional[List[CWE]] = Field(
@@ -245,6 +255,7 @@ class STF(HL7Model):
         serialization_alias="STF.8",
         title="Department",
         description="O | Item #00676 | Table 0184 - Department",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_9: Optional[List[CWE]] = Field(
@@ -257,6 +268,7 @@ class STF(HL7Model):
         serialization_alias="STF.9",
         title="Hospital Service - STF",
         description="O | Item #00677 | Table 0069 - Hospital Service",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_10: Optional[List[XTN]] = Field(
@@ -269,6 +281,7 @@ class STF(HL7Model):
         serialization_alias="STF.10",
         title="Phone",
         description="O | Item #00678",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_11: Optional[List[XAD]] = Field(
@@ -281,6 +294,7 @@ class STF(HL7Model):
         serialization_alias="STF.11",
         title="Office/Home Address/Birthplace",
         description="O | Item #00679",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_12: Optional[List[DIN]] = Field(
@@ -293,6 +307,7 @@ class STF(HL7Model):
         serialization_alias="STF.12",
         title="Institution Activation Date",
         description="O | Item #00680 | Table 0537 - Institution",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'DIN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_13: Optional[List[DIN]] = Field(
@@ -305,6 +320,7 @@ class STF(HL7Model):
         serialization_alias="STF.13",
         title="Institution Inactivation Date",
         description="O | Item #00681 | Table 0537 - Institution",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DIN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_14: Optional[List[CWE]] = Field(
@@ -317,6 +333,7 @@ class STF(HL7Model):
         serialization_alias="STF.14",
         title="Backup Person ID",
         description="O | Item #00682",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_15: Optional[List[str]] = Field(
@@ -329,6 +346,7 @@ class STF(HL7Model):
         serialization_alias="STF.15",
         title="E-Mail Address",
         description="O | Item #00683 | LEN:40",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_16: Optional[CWE] = Field(
@@ -343,6 +361,7 @@ class STF(HL7Model):
         description=(
             "O | Item #00684 | Table 0185 - Preferred method of contact"
         ),
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_17: Optional[CWE] = Field(
@@ -355,6 +374,7 @@ class STF(HL7Model):
         serialization_alias="STF.17",
         title="Marital Status",
         description="O | Item #00119 | Table 0002 - Marital Status",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_18: Optional[str] = Field(
@@ -367,6 +387,7 @@ class STF(HL7Model):
         serialization_alias="STF.18",
         title="Job Title",
         description="O | Item #00785 | LEN:20",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_19: Optional[JCC] = Field(
@@ -379,6 +400,7 @@ class STF(HL7Model):
         serialization_alias="STF.19",
         title="Job Code/Class",
         description="O | Item #00786",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'JCC', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_20: Optional[CWE] = Field(
@@ -391,6 +413,7 @@ class STF(HL7Model):
         serialization_alias="STF.20",
         title="Employment Status Code",
         description="O | Item #01276 | Table 0066 - Employment Status",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_21: Optional[str] = Field(
@@ -403,6 +426,7 @@ class STF(HL7Model):
         serialization_alias="STF.21",
         title="Additional Insured on Auto",
         description="O | Item #01275 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_22: Optional[DLN] = Field(
@@ -415,6 +439,7 @@ class STF(HL7Model):
         serialization_alias="STF.22",
         title="Driver's License Number - Staff",
         description="O | Item #01302",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'DLN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_23: Optional[str] = Field(
@@ -427,6 +452,7 @@ class STF(HL7Model):
         serialization_alias="STF.23",
         title="Copy Auto Ins",
         description="O | Item #01229 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_24: Optional[str] = Field(
@@ -439,6 +465,7 @@ class STF(HL7Model):
         serialization_alias="STF.24",
         title="Auto Ins Expires",
         description="O | Item #01232 | LEN:8",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_25: Optional[str] = Field(
@@ -451,6 +478,7 @@ class STF(HL7Model):
         serialization_alias="STF.25",
         title="Date Last DMV Review",
         description="O | Item #01298 | LEN:8",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_26: Optional[str] = Field(
@@ -463,6 +491,7 @@ class STF(HL7Model):
         serialization_alias="STF.26",
         title="Date Next DMV Review",
         description="O | Item #01234 | LEN:8",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_27: Optional[CWE] = Field(
@@ -475,6 +504,7 @@ class STF(HL7Model):
         serialization_alias="STF.27",
         title="Race",
         description="O | Item #00113 | Table 0005 - Race",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_28: Optional[CWE] = Field(
@@ -487,6 +517,7 @@ class STF(HL7Model):
         serialization_alias="STF.28",
         title="Ethnic Group",
         description="O | Item #00125 | Table 0189 - Ethnic Group",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_29: Optional[str] = Field(
@@ -499,6 +530,7 @@ class STF(HL7Model):
         serialization_alias="STF.29",
         title="Re-activation Approval Indicator",
         description="O | Item #01596 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_30: Optional[List[CWE]] = Field(
@@ -511,6 +543,7 @@ class STF(HL7Model):
         serialization_alias="STF.30",
         title="Citizenship",
         description="O | Item #00129 | Table 0171 - Citizenship",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_31: Optional[str] = Field(
@@ -523,6 +556,7 @@ class STF(HL7Model):
         serialization_alias="STF.31",
         title="Date/Time of Death",
         description="O | Item #01886 | LEN:8",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_32: Optional[str] = Field(
@@ -535,6 +569,7 @@ class STF(HL7Model):
         serialization_alias="STF.32",
         title="Death Indicator",
         description="O | Item #01887 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_33: Optional[CWE] = Field(
@@ -549,6 +584,7 @@ class STF(HL7Model):
         description=(
             "O | Item #01888 | Table 0538 - Institution Relationship Type"
         ),
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_34: Optional[DR] = Field(
@@ -561,6 +597,7 @@ class STF(HL7Model):
         serialization_alias="STF.34",
         title="Institution Relationship Period",
         description="O | Item #01889",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_35: Optional[str] = Field(
@@ -573,6 +610,7 @@ class STF(HL7Model):
         serialization_alias="STF.35",
         title="Expected Return Date",
         description="O | Item #01890 | LEN:8",
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_36: Optional[List[CWE]] = Field(
@@ -585,6 +623,7 @@ class STF(HL7Model):
         serialization_alias="STF.36",
         title="Cost Center Code",
         description="O | Item #01891 | Table 0539 - Cost Center Code",
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_37: Optional[str] = Field(
@@ -597,6 +636,7 @@ class STF(HL7Model):
         serialization_alias="STF.37",
         title="Generic Classification Indicator",
         description="O | Item #01892 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 37, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_38: Optional[CWE] = Field(
@@ -609,6 +649,7 @@ class STF(HL7Model):
         serialization_alias="STF.38",
         title="Inactive Reason Code",
         description="O | Item #01893 | Table 0540 - Inactive Reason Code",
+        json_schema_extra={"hl7_position": 38, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_39: Optional[List[CWE]] = Field(
@@ -621,6 +662,7 @@ class STF(HL7Model):
         serialization_alias="STF.39",
         title="Generic resource type or category",
         description="O | Item #02184 | Table 0771 - Resource Type or Category",
+        json_schema_extra={"hl7_position": 39, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("stf_6", "stf_31", mode='before')

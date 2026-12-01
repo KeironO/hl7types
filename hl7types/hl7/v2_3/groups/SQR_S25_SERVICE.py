@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AIS import AIS
 from ..segments.NTE import NTE
@@ -18,13 +18,27 @@ _AIS = AIS
 _NTE = NTE
 
 
-class SQR_S25_SERVICE(HL7Model):
+class SQR_S25_SERVICE(HL7Group):
     """HL7 v2 SQR_S25.SERVICE group.
 
     Attributes:
         AIS (AIS): Appointment Information - Service, required
         NTE (Optional[List[NTE]]): Notes and comments segment, optional
     """
+
+    group_name = 'SQR_S25.SERVICE'
+    version = '2.3'
+    declared_members = (
+        Member('AIS', _AIS, 1, 1, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('AIS', _AIS, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+        )),
+    )
 
     AIS: _AIS = Field(
         title="AIS",

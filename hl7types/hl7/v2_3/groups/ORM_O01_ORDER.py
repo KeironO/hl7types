@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.BLG import BLG
 from ..segments.CTI import CTI
@@ -23,7 +23,7 @@ _ORC = ORC
 _ORM_O01_ORDER_DETAIL = ORM_O01_ORDER_DETAIL
 
 
-class ORM_O01_ORDER(HL7Model):
+class ORM_O01_ORDER(HL7Group):
     """HL7 v2 ORM_O01.ORDER group.
 
     Attributes:
@@ -32,6 +32,24 @@ class ORM_O01_ORDER(HL7Model):
         CTI (Optional[CTI]): Clinical Trial Identification, optional
         BLG (Optional[BLG]): Billing Segment, optional
     """
+
+    group_name = 'ORM_O01.ORDER'
+    version = '2.3'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('ORDER_DETAIL', _ORM_O01_ORDER_DETAIL, 2, 0, 1, 'group'),
+        Member('CTI', _CTI, 3, 0, 1, 'segment'),
+        Member('BLG', _BLG, 4, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('ORDER_DETAIL', _ORM_O01_ORDER_DETAIL, 2, 0, 1, 'group')),
+            Particle('member', (1, 3), 0, 1, member=Member('CTI', _CTI, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('BLG', _BLG, 4, 0, 1, 'segment')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

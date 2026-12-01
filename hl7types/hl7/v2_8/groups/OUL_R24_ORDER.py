@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTI import CTI
 from ..segments.NTE import NTE
@@ -31,7 +31,7 @@ _OUL_R24_TIMING_QTY = OUL_R24_TIMING_QTY
 _PRT = PRT
 
 
-class OUL_R24_ORDER(HL7Model):
+class OUL_R24_ORDER(HL7Group):
     """HL7 v2 OUL_R24.ORDER group.
 
     Attributes:
@@ -44,6 +44,32 @@ class OUL_R24_ORDER(HL7Model):
         RESULT (Optional[List[OUL_R24_RESULT]]): optional
         CTI (Optional[List[CTI]]): Clinical Trial Identification, optional
     """
+
+    group_name = 'OUL_R24.ORDER'
+    version = '2.8'
+    declared_members = (
+        Member('OBR', _OBR, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+        Member('COMMON_ORDER', _OUL_R24_COMMON_ORDER, 3, 0, 1, 'group'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+        Member('TIMING_QTY', _OUL_R24_TIMING_QTY, 5, 0, None, 'group'),
+        Member('SPECIMEN', _OUL_R24_SPECIMEN, 6, 0, None, 'group'),
+        Member('RESULT', _OUL_R24_RESULT, 7, 0, None, 'group'),
+        Member('CTI', _CTI, 8, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBR', _OBR, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('COMMON_ORDER', _OUL_R24_COMMON_ORDER, 3, 0, 1, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('TIMING_QTY', _OUL_R24_TIMING_QTY, 5, 0, None, 'group')),
+            Particle('member', (1, 6), 0, None, member=Member('SPECIMEN', _OUL_R24_SPECIMEN, 6, 0, None, 'group')),
+            Particle('member', (1, 7), 0, None, member=Member('RESULT', _OUL_R24_RESULT, 7, 0, None, 'group')),
+            Particle('member', (1, 8), 0, None, member=Member('CTI', _CTI, 8, 0, None, 'segment')),
+        )),
+    )
 
     OBR: _OBR = Field(
         title="OBR",

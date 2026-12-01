@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.ACC import ACC
 from ..segments.AL1 import AL1
@@ -53,7 +53,7 @@ _UB1 = UB1
 _UB2 = UB2
 
 
-class ADT_A06(HL7Model):
+class ADT_A06(HL7Message):
     """ADT/ACK -  Transfer an outpatient to inpatient.
 
     Attributes:
@@ -77,6 +77,55 @@ class ADT_A06(HL7Model):
         UB1 (Optional[UB1]): UB82  data, optional
         UB2 (Optional[UB2]): UB92 data, optional
     """
+
+    structure_id = 'ADT_A06'
+    version = '2.3'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('EVN', _EVN, 2, 1, 1, 'segment'),
+        Member('PID', _PID, 3, 1, 1, 'segment'),
+        Member('PD1', _PD1, 4, 0, 1, 'segment'),
+        Member('MRG', _MRG, 5, 0, 1, 'segment'),
+        Member('NK1', _NK1, 6, 0, None, 'segment'),
+        Member('PV1', _PV1, 7, 1, 1, 'segment'),
+        Member('PV2', _PV2, 8, 0, 1, 'segment'),
+        Member('DB1', _DB1, 9, 0, None, 'segment'),
+        Member('DRG', _DRG, 10, 0, 1, 'segment'),
+        Member('OBX', _OBX, 11, 0, None, 'segment'),
+        Member('AL1', _AL1, 12, 0, None, 'segment'),
+        Member('DG1', _DG1, 13, 0, None, 'segment'),
+        Member('PROCEDURE', _ADT_A06_PROCEDURE, 14, 0, None, 'group'),
+        Member('GT1', _GT1, 15, 0, None, 'segment'),
+        Member('INSURANCE', _ADT_A06_INSURANCE, 16, 0, None, 'group'),
+        Member('ACC', _ACC, 17, 0, 1, 'segment'),
+        Member('UB1', _UB1, 18, 0, 1, 'segment'),
+        Member('UB2', _UB2, 19, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('EVN', _EVN, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('PID', _PID, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('PD1', _PD1, 4, 0, 1, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('MRG', _MRG, 5, 0, 1, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('NK1', _NK1, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 1, 1, member=Member('PV1', _PV1, 7, 1, 1, 'segment')),
+            Particle('member', (1, 8), 0, 1, member=Member('PV2', _PV2, 8, 0, 1, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('DB1', _DB1, 9, 0, None, 'segment')),
+            Particle('member', (1, 10), 0, 1, member=Member('DRG', _DRG, 10, 0, 1, 'segment')),
+            Particle('member', (1, 11), 0, None, member=Member('OBX', _OBX, 11, 0, None, 'segment')),
+            Particle('member', (1, 12), 0, None, member=Member('AL1', _AL1, 12, 0, None, 'segment')),
+            Particle('member', (1, 13), 0, None, member=Member('DG1', _DG1, 13, 0, None, 'segment')),
+            Particle('member', (1, 14), 0, 1, member=Member('DRG', _DRG, 14, 0, 1, 'segment')),
+            Particle('member', (1, 15), 0, None, member=Member('PROCEDURE', _ADT_A06_PROCEDURE, 15, 0, None, 'group')),
+            Particle('member', (1, 16), 0, None, member=Member('GT1', _GT1, 16, 0, None, 'segment')),
+            Particle('member', (1, 17), 0, None, member=Member('INSURANCE', _ADT_A06_INSURANCE, 17, 0, None, 'group')),
+            Particle('member', (1, 18), 0, 1, member=Member('ACC', _ACC, 18, 0, 1, 'segment')),
+            Particle('member', (1, 19), 0, 1, member=Member('UB1', _UB1, 19, 0, 1, 'segment')),
+            Particle('member', (1, 20), 0, 1, member=Member('UB2', _UB2, 20, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

@@ -8,11 +8,14 @@ Type: Segment
 from __future__ import annotations
 
 from pydantic import ConfigDict
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class Zxx(HL7Model):
+class Zxx(HL7Segment):
     """any Z-Segment."""
+
+    segment_id = 'Zxx'
+    version = '2.7.1'
 
     pass
 

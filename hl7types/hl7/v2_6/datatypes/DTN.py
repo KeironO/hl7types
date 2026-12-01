@@ -10,12 +10,12 @@ from __future__ import annotations
 import re
 
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class DTN(HL7Model):
+class DTN(HL7Composite):
     """Day type and number (S2.A.23).
 
     Attributes
@@ -27,6 +27,9 @@ class DTN(HL7Model):
         DTN.2 (req) - Number of Days (NM)
     """
 
+    datatype_id = 'DTN'
+    version = '2.6'
+
     dtn_1: str = Field(
         max_length=2,
         validation_alias=AliasChoices(
@@ -36,6 +39,7 @@ class DTN(HL7Model):
         ),
         serialization_alias="DTN.1",
         title="Day Type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dtn_2: str = Field(
@@ -47,6 +51,7 @@ class DTN(HL7Model):
         ),
         serialization_alias="DTN.2",
         title="Number of Days",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("dtn_2", mode='before')

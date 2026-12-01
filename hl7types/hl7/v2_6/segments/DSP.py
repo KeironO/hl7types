@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_SI = re.compile(r'\d*')
 
 
-class DSP(HL7Model):
+class DSP(HL7Segment):
     """Display Data (S5.5.1).
 
     Attributes
@@ -37,6 +37,9 @@ class DSP(HL7Model):
         DSP.5 - Result ID (TX) O S5.5.1.5
     """
 
+    segment_id = 'DSP'
+    version = '2.6'
+
     dsp_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -47,6 +50,7 @@ class DSP(HL7Model):
         serialization_alias="DSP.1",
         title="Set ID - DSP",
         description="O | Item #00061 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dsp_2: Optional[str] = Field(
@@ -59,6 +63,7 @@ class DSP(HL7Model):
         serialization_alias="DSP.2",
         title="Display Level",
         description="O | Item #00062 | LEN:4",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dsp_3: str = Field(
@@ -70,6 +75,7 @@ class DSP(HL7Model):
         serialization_alias="DSP.3",
         title="Data Line",
         description="R | Item #00063",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TX', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dsp_4: Optional[str] = Field(
@@ -82,6 +88,7 @@ class DSP(HL7Model):
         serialization_alias="DSP.4",
         title="Logical Break Point",
         description="O | Item #00064 | LEN:2",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dsp_5: Optional[str] = Field(
@@ -94,6 +101,7 @@ class DSP(HL7Model):
         serialization_alias="DSP.5",
         title="Result ID",
         description="O | Item #00065",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("dsp_1", "dsp_2", mode='before')

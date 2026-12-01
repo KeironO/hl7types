@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CM_FILLER(HL7Model):
+class CM_FILLER(HL7Composite):
     """Bearbeitungsnummer der leistungsstelle.
 
     Attributes
@@ -24,6 +24,9 @@ class CM_FILLER(HL7Model):
         CM_FILLER.2 (opt) - filler application ID (ID)
     """
 
+    datatype_id = 'CM_FILLER'
+    version = '2.2'
+
     cm_filler_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -33,6 +36,7 @@ class CM_FILLER(HL7Model):
         ),
         serialization_alias="CM_FILLER.1",
         title="unique filler id",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_filler_2: Optional[str] = Field(
@@ -44,6 +48,7 @@ class CM_FILLER(HL7Model):
         ),
         serialization_alias="CM_FILLER.2",
         title="filler application ID",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

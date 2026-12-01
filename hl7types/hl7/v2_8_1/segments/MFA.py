@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.varies import varies
@@ -20,7 +20,7 @@ from ..datatypes.varies import varies
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class MFA(HL7Model):
+class MFA(HL7Segment):
     """Master File Acknowledgment (S8.5.3).
 
     Attributes
@@ -44,6 +44,9 @@ class MFA(HL7Model):
         MFA.6 - Primary Key Value Type - MFA (ID) R rep S8.5.3.6 | 0355 - Primary Key Value Type
     """
 
+    segment_id = 'MFA'
+    version = '2.8.1'
+
     mfa_1: str = Field(
         validation_alias=AliasChoices(
             "mfa_1",
@@ -55,6 +58,7 @@ class MFA(HL7Model):
         description=(
             "R | Item #00664 | Table 0180 - Record-level Event Code | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfa_2: Optional[str] = Field(
@@ -67,6 +71,7 @@ class MFA(HL7Model):
         serialization_alias="MFA.2",
         title="MFN Control ID",
         description="C | Item #00665",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfa_3: Optional[str] = Field(
@@ -79,6 +84,7 @@ class MFA(HL7Model):
         serialization_alias="MFA.3",
         title="Event Completion Date/Time",
         description="O | Item #00668",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfa_4: CWE = Field(
@@ -92,6 +98,7 @@ class MFA(HL7Model):
         description=(
             "R | Item #00669 | Table 0181 - MFN Record-level Error Return"
         ),
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfa_5: List[varies] = Field(
@@ -104,6 +111,7 @@ class MFA(HL7Model):
         serialization_alias="MFA.5",
         title="Primary Key Value - MFA",
         description="R | Item #01308 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'varies', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     mfa_6: List[str] = Field(
@@ -118,6 +126,7 @@ class MFA(HL7Model):
         description=(
             "R | Item #01320 | Table 0355 - Primary Key Value Type | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     @field_validator("mfa_3", mode='before')

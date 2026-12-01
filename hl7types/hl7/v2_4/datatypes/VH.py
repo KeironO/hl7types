@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_TM = re.compile(r'([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class VH(HL7Model):
+class VH(HL7Composite):
     """Visiting hours (S2.9.49).
 
     Attributes
@@ -34,6 +34,9 @@ class VH(HL7Model):
         VH.4 (opt) - end hour range (TM)
     """
 
+    datatype_id = 'VH'
+    version = '2.4'
+
     vh_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -43,6 +46,7 @@ class VH(HL7Model):
         ),
         serialization_alias="VH.1",
         title="start day range",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     vh_2: Optional[str] = Field(
@@ -54,6 +58,7 @@ class VH(HL7Model):
         ),
         serialization_alias="VH.2",
         title="end day range",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     vh_3: Optional[str] = Field(
@@ -65,6 +70,7 @@ class VH(HL7Model):
         ),
         serialization_alias="VH.3",
         title="start hour range",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     vh_4: Optional[str] = Field(
@@ -76,6 +82,7 @@ class VH(HL7Model):
         ),
         serialization_alias="VH.4",
         title="end hour range",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("vh_3", "vh_4", mode='before')

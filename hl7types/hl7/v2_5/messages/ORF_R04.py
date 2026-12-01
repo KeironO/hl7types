@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DSC import DSC
 from ..segments.ERR import ERR
@@ -33,7 +33,7 @@ _QRF = QRF
 _SFT = SFT
 
 
-class ORF_R04(HL7Model):
+class ORF_R04(HL7Message):
     """ORF - Response to query; transmission of requested observation (S7.3.3).
 
     Attributes:
@@ -47,6 +47,34 @@ class ORF_R04(HL7Model):
         QAK (Optional[QAK]): Query Acknowledgment, optional
         DSC (Optional[DSC]): Continuation Pointer, optional
     """
+
+    structure_id = 'ORF_R04'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('MSA', _MSA, 3, 1, 1, 'segment'),
+        Member('QRD', _QRD, 4, 1, 1, 'segment'),
+        Member('QRF', _QRF, 5, 0, 1, 'segment'),
+        Member('QUERY_RESPONSE', _ORF_R04_QUERY_RESPONSE, 6, 1, None, 'group'),
+        Member('ERR', _ERR, 7, 0, None, 'segment'),
+        Member('QAK', _QAK, 8, 0, 1, 'segment'),
+        Member('DSC', _DSC, 9, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('MSA', _MSA, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('QRD', _QRD, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('QRF', _QRF, 5, 0, 1, 'segment')),
+            Particle('member', (1, 6), 1, None, member=Member('QUERY_RESPONSE', _ORF_R04_QUERY_RESPONSE, 6, 1, None, 'group')),
+            Particle('member', (1, 7), 0, None, member=Member('ERR', _ERR, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, 1, member=Member('QAK', _QAK, 8, 0, 1, 'segment')),
+            Particle('member', (1, 9), 0, 1, member=Member('DSC', _DSC, 9, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

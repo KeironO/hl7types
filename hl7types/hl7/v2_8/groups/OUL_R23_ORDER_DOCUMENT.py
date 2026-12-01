@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.OBX import OBX
 from ..segments.PRT import PRT
@@ -20,7 +20,7 @@ _PRT = PRT
 _TXA = TXA
 
 
-class OUL_R23_ORDER_DOCUMENT(HL7Model):
+class OUL_R23_ORDER_DOCUMENT(HL7Group):
     """HL7 v2 OUL_R23.ORDER_DOCUMENT group.
 
     Attributes:
@@ -28,6 +28,22 @@ class OUL_R23_ORDER_DOCUMENT(HL7Model):
         PRT (Optional[List[PRT]]): Participation Information, optional
         TXA (TXA): Transcription Document Header, required
     """
+
+    group_name = 'OUL_R23.ORDER_DOCUMENT'
+    version = '2.8'
+    declared_members = (
+        Member('OBX', _OBX, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+        Member('TXA', _TXA, 3, 1, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBX', _OBX, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('TXA', _TXA, 3, 1, 1, 'segment')),
+        )),
+    )
 
     OBX: _OBX = Field(
         title="OBX",

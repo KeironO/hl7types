@@ -11,15 +11,15 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class CSS(HL7Model):
+class CSS(HL7Segment):
     """Clinical Study Data Schedule Segment (S7.8.3).
 
     Attributes
@@ -34,6 +34,9 @@ class CSS(HL7Model):
         CSS.3 - Study Quality Control Codes (CWE) O rep S7.8.3.3 | 9999 - no table for CE
     """
 
+    segment_id = 'CSS'
+    version = '2.7'
+
     css_1: CWE = Field(
         validation_alias=AliasChoices(
             "css_1",
@@ -43,6 +46,7 @@ class CSS(HL7Model):
         serialization_alias="CSS.1",
         title="Study Scheduled Time Point",
         description="R | Item #01055 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     css_2: Optional[str] = Field(
@@ -55,6 +59,7 @@ class CSS(HL7Model):
         serialization_alias="CSS.2",
         title="Study Scheduled Patient Time Point",
         description="O | Item #01056",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     css_3: Optional[List[CWE]] = Field(
@@ -67,6 +72,7 @@ class CSS(HL7Model):
         serialization_alias="CSS.3",
         title="Study Quality Control Codes",
         description="O | Item #01057 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 3},
     )
 
     @field_validator("css_2", mode='before')

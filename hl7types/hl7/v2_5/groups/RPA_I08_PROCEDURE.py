@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.PR1 import PR1
 
@@ -19,13 +19,27 @@ _PR1 = PR1
 _RPA_I08_AUTHORIZATION_2 = RPA_I08_AUTHORIZATION_2
 
 
-class RPA_I08_PROCEDURE(HL7Model):
+class RPA_I08_PROCEDURE(HL7Group):
     """HL7 v2 RPA_I08.PROCEDURE group.
 
     Attributes:
         PR1 (PR1): Procedures, required
         AUTHORIZATION_2 (Optional[RPA_I08_AUTHORIZATION_2]): optional
     """
+
+    group_name = 'RPA_I08.PROCEDURE'
+    version = '2.5'
+    declared_members = (
+        Member('PR1', _PR1, 1, 1, 1, 'segment'),
+        Member('AUTHORIZATION_2', _RPA_I08_AUTHORIZATION_2, 2, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PR1', _PR1, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('AUTHORIZATION_2', _RPA_I08_AUTHORIZATION_2, 2, 0, 1, 'group')),
+        )),
+    )
 
     PR1: _PR1 = Field(
         title="PR1",

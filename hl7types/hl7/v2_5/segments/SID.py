@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 
-class SID(HL7Model):
+class SID(HL7Segment):
     """Substance Identifier (S13.4.11).
 
     Attributes
@@ -32,6 +32,9 @@ class SID(HL7Model):
         SID.4 - Substance Manufacturer Identifier (CE) C S13.4.11.4 | 0385 - Manufacturer identifier
     """
 
+    segment_id = 'SID'
+    version = '2.5'
+
     sid_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -42,6 +45,7 @@ class SID(HL7Model):
         serialization_alias="SID.1",
         title="Application / Method Identifier",
         description="C | Item #01426",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sid_2: Optional[str] = Field(
@@ -54,6 +58,7 @@ class SID(HL7Model):
         serialization_alias="SID.2",
         title="Substance Lot Number",
         description="C | Item #01129 | LEN:20",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sid_3: Optional[str] = Field(
@@ -66,6 +71,7 @@ class SID(HL7Model):
         serialization_alias="SID.3",
         title="Substance Container Identifier",
         description="C | Item #01428 | LEN:200",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sid_4: Optional[CE] = Field(
@@ -78,6 +84,7 @@ class SID(HL7Model):
         serialization_alias="SID.4",
         title="Substance Manufacturer Identifier",
         description="C | Item #01429 | Table 0385 - Manufacturer identifier",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

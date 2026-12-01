@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.OBR import OBR
@@ -23,7 +23,7 @@ _OML_O21_OBSERVATION_PRIOR = OML_O21_OBSERVATION_PRIOR
 _ORC = ORC
 
 
-class OML_O21_ORDER_PRIOR(HL7Model):
+class OML_O21_ORDER_PRIOR(HL7Group):
     """HL7 v2 OML_O21.ORDER_PRIOR group.
 
     Attributes:
@@ -32,6 +32,24 @@ class OML_O21_ORDER_PRIOR(HL7Model):
         NTE (Optional[List[NTE]]): Notes and Comments, optional
         OBSERVATION_PRIOR (List[OML_O21_OBSERVATION_PRIOR]): required
     """
+
+    group_name = 'OML_O21.ORDER_PRIOR'
+    version = '2.4'
+    declared_members = (
+        Member('ORC', _ORC, 1, 0, 1, 'segment'),
+        Member('OBR', _OBR, 2, 1, 1, 'segment'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('OBSERVATION_PRIOR', _OML_O21_OBSERVATION_PRIOR, 4, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('ORC', _ORC, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('OBR', _OBR, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 1, None, member=Member('OBSERVATION_PRIOR', _OML_O21_OBSERVATION_PRIOR, 4, 1, None, 'group')),
+        )),
+    )
 
     ORC: Optional[_ORC] = Field(
         default=None,

@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -25,7 +25,7 @@ from ..datatypes.XTN import XTN
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class ROL(HL7Model):
+class ROL(HL7Segment):
     """Role (S15.4.7).
 
     Attributes
@@ -73,6 +73,9 @@ class ROL(HL7Model):
         ROL.14 - Organization (XON) O S15.4.7.14
     """
 
+    segment_id = 'ROL'
+    version = '2.7.1'
+
     rol_1: Optional[EI] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -83,6 +86,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.1",
         title="Role Instance ID",
         description="C | Item #01206",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_2: str = Field(
@@ -96,6 +100,7 @@ class ROL(HL7Model):
         description=(
             "R | Item #00816 | Table 0287 - Problem/Goal Action Code | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rol_3: CWE = Field(
@@ -107,6 +112,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.3",
         title="Role-ROL",
         description="R | Item #01197 | Table 0443 - Provider Role",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rol_4: List[XCN] = Field(
@@ -119,6 +125,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.4",
         title="Role Person",
         description="R | Item #01198",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     rol_5: Optional[str] = Field(
@@ -131,6 +138,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.5",
         title="Role Begin Date/Time",
         description="O | Item #01199",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_6: Optional[str] = Field(
@@ -143,6 +151,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.6",
         title="Role End Date/Time",
         description="O | Item #01200",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_7: Optional[CWE] = Field(
@@ -155,6 +164,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.7",
         title="Role Duration",
         description="O | Item #01201",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_8: Optional[CWE] = Field(
@@ -167,6 +177,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.8",
         title="Role Action Reason",
         description="O | Item #01205",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_9: Optional[List[CWE]] = Field(
@@ -179,6 +190,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.9",
         title="Provider Type",
         description="O | Item #01510",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rol_10: Optional[CWE] = Field(
@@ -191,6 +203,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.10",
         title="Organization Unit Type",
         description="O | Item #01461 | Table 0406 - Organization Unit Type",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_11: Optional[List[XAD]] = Field(
@@ -203,6 +216,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.11",
         title="Office/Home Address/Birthplace",
         description="O | Item #00679",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rol_12: Optional[List[XTN]] = Field(
@@ -215,6 +229,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.12",
         title="Phone",
         description="O | Item #00678",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rol_13: Optional[PL] = Field(
@@ -227,6 +242,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.13",
         title="Person's Location",
         description="O | Item #02183",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_14: Optional[XON] = Field(
@@ -239,6 +255,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.14",
         title="Organization",
         description="O | Item #02377",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rol_5", "rol_6", mode='before')

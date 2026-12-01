@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.PRB import PRB
 from ..segments.VAR import VAR
@@ -23,7 +23,7 @@ _PRB = PRB
 _VAR = VAR
 
 
-class CCI_I22_PROBLEM(HL7Model):
+class CCI_I22_PROBLEM(HL7Group):
     """HL7 v2 CCI_I22.PROBLEM group.
 
     Attributes:
@@ -32,6 +32,24 @@ class CCI_I22_PROBLEM(HL7Model):
         ROLE_PROBLEM (Optional[List[CCI_I22_ROLE_PROBLEM]]): optional
         PROBLEM_OBSERVATION (Optional[List[CCI_I22_PROBLEM_OBSERVATION]]): optional
     """
+
+    group_name = 'CCI_I22.PROBLEM'
+    version = '2.8'
+    declared_members = (
+        Member('PRB', _PRB, 1, 1, 1, 'segment'),
+        Member('VAR', _VAR, 2, 0, None, 'segment'),
+        Member('ROLE_PROBLEM', _CCI_I22_ROLE_PROBLEM, 3, 0, None, 'group'),
+        Member('PROBLEM_OBSERVATION', _CCI_I22_PROBLEM_OBSERVATION, 4, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PRB', _PRB, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('VAR', _VAR, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ROLE_PROBLEM', _CCI_I22_ROLE_PROBLEM, 3, 0, None, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('PROBLEM_OBSERVATION', _CCI_I22_PROBLEM_OBSERVATION, 4, 0, None, 'group')),
+        )),
+    )
 
     PRB: _PRB = Field(
         title="PRB",

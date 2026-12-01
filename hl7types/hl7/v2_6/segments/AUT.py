@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.CWE import CWE
@@ -22,7 +22,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class AUT(HL7Model):
+class AUT(HL7Segment):
     """Authorization Information (S11.6.2).
 
     Attributes
@@ -58,6 +58,9 @@ class AUT(HL7Model):
         AUT.10 - Process Date (DTM) O S11.6.1.9
     """
 
+    segment_id = 'AUT'
+    version = '2.6'
+
     aut_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -68,6 +71,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.1",
         title="Authorizing Payor, Plan ID",
         description="O | Item #01146 | Table 0072 - Insurance Plan ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_2: CWE = Field(
@@ -79,6 +83,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.2",
         title="Authorizing Payor, Company ID",
         description="R | Item #01147 | Table 0285 - Insurance company ID codes",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     aut_3: Optional[str] = Field(
@@ -91,6 +96,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.3",
         title="Authorizing Payor, Company Name",
         description="O | Item #01148 | LEN:45",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_4: Optional[str] = Field(
@@ -103,6 +109,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.4",
         title="Authorization Effective Date",
         description="O | Item #01149 | LEN:24",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_5: Optional[str] = Field(
@@ -115,6 +122,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.5",
         title="Authorization Expiration Date",
         description="O | Item #01150 | LEN:24",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_6: Optional[EI] = Field(
@@ -127,6 +135,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.6",
         title="Authorization Identifier",
         description="C | Item #01151",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_7: Optional[CP] = Field(
@@ -139,6 +148,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.7",
         title="Reimbursement Limit",
         description="O | Item #01152",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_8: Optional[str] = Field(
@@ -151,6 +161,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.8",
         title="Requested Number of Treatments",
         description="O | Item #01153 | LEN:2",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_9: Optional[str] = Field(
@@ -163,6 +174,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.9",
         title="Authorized Number of Treatments",
         description="O | Item #01154 | LEN:2",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_10: Optional[str] = Field(
@@ -175,6 +187,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.10",
         title="Process Date",
         description="O | Item #01145 | LEN:24",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("aut_4", "aut_5", "aut_10", mode='before')

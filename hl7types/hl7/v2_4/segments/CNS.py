@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
@@ -19,7 +19,7 @@ from ..datatypes.TS import TS
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CNS(HL7Model):
+class CNS(HL7Segment):
     """Clear Notification (S13.4.8).
 
     Attributes
@@ -43,6 +43,9 @@ class CNS(HL7Model):
         CNS.6 - Ending Notification Code (CE) O S13.4.8.6
     """
 
+    segment_id = 'CNS'
+    version = '2.4'
+
     cns_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -53,6 +56,7 @@ class CNS(HL7Model):
         serialization_alias="CNS.1",
         title="Starting Notification Reference Number",
         description="O | Item #01402 | LEN:20",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cns_2: Optional[str] = Field(
@@ -65,6 +69,7 @@ class CNS(HL7Model):
         serialization_alias="CNS.2",
         title="Ending Notification Reference Number",
         description="O | Item #01403 | LEN:20",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cns_3: Optional[TS] = Field(
@@ -77,6 +82,7 @@ class CNS(HL7Model):
         serialization_alias="CNS.3",
         title="Starting Notification Date/Time",
         description="O | Item #01404",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cns_4: Optional[TS] = Field(
@@ -89,6 +95,7 @@ class CNS(HL7Model):
         serialization_alias="CNS.4",
         title="Ending Notification Date/Time",
         description="O | Item #01405",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cns_5: Optional[CE] = Field(
@@ -101,6 +108,7 @@ class CNS(HL7Model):
         serialization_alias="CNS.5",
         title="Starting Notification Code",
         description="O | Item #01406",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cns_6: Optional[CE] = Field(
@@ -113,6 +121,7 @@ class CNS(HL7Model):
         serialization_alias="CNS.6",
         title="Ending Notification Code",
         description="O | Item #01407",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cns_1", "cns_2", mode='before')

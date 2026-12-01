@@ -9,20 +9,34 @@ from __future__ import annotations
 
 from typing import Optional, Any
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.OBR import OBR
 
 _OBR = OBR
 
 
-class PPR_PC1_CHOICE(HL7Model):
+class PPR_PC1_CHOICE(HL7Group):
     """HL7 v2 PPR_PC1.CHOICE group.
 
     Attributes:
         OBR (Optional[OBR]): Observation Request, optional
         anyhl7segment (Optional[Any]): optional
     """
+
+    group_name = 'PPR_PC1.CHOICE'
+    version = '2.8.1'
+    declared_members = (
+        Member('OBR', _OBR, 1, 0, 1, 'segment'),
+        Member('anyhl7segment', None, 2, 0, 1, 'wildcard'),
+    )
+
+    declared_structure = (
+        Particle('choice', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBR', _OBR, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('anyhl7segment', None, 2, 1, 1, 'wildcard')),
+        )),
+    )
 
     OBR: Optional[_OBR] = Field(
         default=None,

@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CQ import CQ
 from ..datatypes.CWE import CWE
@@ -22,7 +22,7 @@ from ..datatypes.XCN import XCN
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class QRD(HL7Model):
+class QRD(HL7Segment):
     """Original-Style Query Definition (S5.10.4.1).
 
     Attributes
@@ -64,6 +64,9 @@ class QRD(HL7Model):
         QRD.12 - Query Results Level (ID) O S5.10.4.1.12 | 0108 - Query results level
     """
 
+    segment_id = 'QRD'
+    version = '2.6'
+
     qrd_1: str = Field(
         validation_alias=AliasChoices(
             "qrd_1",
@@ -73,6 +76,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.1",
         title="Query Date/Time",
         description="R | Item #00025 | LEN:24",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     qrd_2: str = Field(
@@ -86,6 +90,7 @@ class QRD(HL7Model):
         description=(
             "R | Item #00026 | Table 0106 - Query/response format code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     qrd_3: str = Field(
@@ -97,6 +102,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.3",
         title="Query Priority",
         description="R | Item #00027 | Table 0091 - Query priority | LEN:1",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     qrd_4: str = Field(
@@ -108,6 +114,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.4",
         title="Query ID",
         description="R | Item #00028 | LEN:10",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     qrd_5: Optional[str] = Field(
@@ -122,6 +129,7 @@ class QRD(HL7Model):
         description=(
             "O | Item #00029 | Table 0107 - Deferred response type | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrd_6: Optional[str] = Field(
@@ -134,6 +142,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.6",
         title="Deferred Response Date/Time",
         description="O | Item #00030 | LEN:24",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrd_7: CQ = Field(
@@ -145,6 +154,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.7",
         title="Quantity Limited Request",
         description="R | Item #00031 | Table 0126 - Quantity limited request",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CQ', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     qrd_8: List[XCN] = Field(
@@ -157,6 +167,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.8",
         title="Who Subject Filter",
         description="R | Item #00032",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     qrd_9: List[CWE] = Field(
@@ -169,6 +180,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.9",
         title="What Subject Filter",
         description="R | Item #00033 | Table 0048 - What subject filter",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     qrd_10: List[CWE] = Field(
@@ -181,6 +193,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.10",
         title="What Department Data Code",
         description="R | Item #00034",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     qrd_11: Optional[List[VR]] = Field(
@@ -193,6 +206,7 @@ class QRD(HL7Model):
         serialization_alias="QRD.11",
         title="What Data Code Value Qual.",
         description="O | Item #00035",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'VR', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrd_12: Optional[str] = Field(
@@ -207,6 +221,7 @@ class QRD(HL7Model):
         description=(
             "O | Item #00036 | Table 0108 - Query results level | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("qrd_1", "qrd_6", mode='before')

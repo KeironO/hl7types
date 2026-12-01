@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CQ import CQ
@@ -26,7 +26,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class SCD(HL7Model):
+class SCD(HL7Segment):
     """Anti-Microbial Cycle Data (S17.7.4).
 
     Attributes
@@ -143,6 +143,9 @@ class SCD(HL7Model):
         SCD.37 - Inlet Temperature (CQ) O S17.7.4.37
     """
 
+    segment_id = 'SCD'
+    version = '2.6'
+
     scd_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -153,6 +156,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.1",
         title="Cycle Start Time",
         description="O | Item #02104 | LEN:16",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'TM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_2: Optional[str] = Field(
@@ -165,6 +169,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.2",
         title="Cycle Count",
         description="O | Item #02105 | LEN:16",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_3: Optional[CQ] = Field(
@@ -177,6 +182,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.3",
         title="Temp Max",
         description="O | Item #02106",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_4: Optional[CQ] = Field(
@@ -189,6 +195,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.4",
         title="Temp Min",
         description="O | Item #02107",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_5: Optional[str] = Field(
@@ -201,6 +208,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.5",
         title="Load Number",
         description="O | Item #02108 | LEN:16",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_6: Optional[CQ] = Field(
@@ -213,6 +221,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.6",
         title="Condition Time",
         description="O | Item #02109",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_7: Optional[CQ] = Field(
@@ -225,6 +234,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.7",
         title="Sterilize Time",
         description="O | Item #02110",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_8: Optional[CQ] = Field(
@@ -237,6 +247,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.8",
         title="Exhaust Time",
         description="O | Item #02111",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_9: Optional[CQ] = Field(
@@ -249,6 +260,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.9",
         title="Total Cycle Time",
         description="O | Item #02112",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_10: Optional[CWE] = Field(
@@ -261,6 +273,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.10",
         title="Device Status",
         description="O | Item #02113 | Table 0682 - Device Status",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_11: Optional[str] = Field(
@@ -273,6 +286,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.11",
         title="Cycle Start Date/Time",
         description="O | Item #02114 | LEN:24",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_12: Optional[CQ] = Field(
@@ -285,6 +299,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.12",
         title="Dry Time",
         description="O | Item #02115",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_13: Optional[CQ] = Field(
@@ -297,6 +312,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.13",
         title="Leak Rate",
         description="O | Item #02116",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_14: Optional[CQ] = Field(
@@ -309,6 +325,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.14",
         title="Control Temperature",
         description="O | Item #02117",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_15: Optional[CQ] = Field(
@@ -321,6 +338,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.15",
         title="Sterilizer Temperature",
         description="O | Item #02118",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_16: Optional[str] = Field(
@@ -333,6 +351,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.16",
         title="Cycle Complete Time",
         description="O | Item #02119 | LEN:16",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'TM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_17: Optional[CQ] = Field(
@@ -345,6 +364,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.17",
         title="Under Temperature",
         description="O | Item #02120",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_18: Optional[CQ] = Field(
@@ -357,6 +377,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.18",
         title="Over Temperature",
         description="O | Item #02121",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_19: Optional[CNE] = Field(
@@ -369,6 +390,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.19",
         title="Abort Cycle",
         description="O | Item #02122 | Table 0532 - Expanded yes/no indicator",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_20: Optional[CNE] = Field(
@@ -381,6 +403,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.20",
         title="Alarm",
         description="O | Item #02123 | Table 0532 - Expanded yes/no indicator",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_21: Optional[CNE] = Field(
@@ -393,6 +416,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.21",
         title="Long in Charge Phase",
         description="O | Item #02124 | Table 0532 - Expanded yes/no indicator",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_22: Optional[CNE] = Field(
@@ -405,6 +429,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.22",
         title="Long in Exhaust Phase",
         description="O | Item #02125 | Table 0532 - Expanded yes/no indicator",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_23: Optional[CNE] = Field(
@@ -417,6 +442,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.23",
         title="Long in Fast Exhaust Phase",
         description="O | Item #02126 | Table 0532 - Expanded yes/no indicator",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_24: Optional[CNE] = Field(
@@ -429,6 +455,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.24",
         title="Reset",
         description="O | Item #02127 | Table 0532 - Expanded yes/no indicator",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_25: Optional[XCN] = Field(
@@ -441,6 +468,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.25",
         title="Operator - Unload",
         description="O | Item #02128",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_26: Optional[CNE] = Field(
@@ -453,6 +481,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.26",
         title="Door Open",
         description="O | Item #02129 | Table 0532 - Expanded yes/no indicator",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_27: Optional[CNE] = Field(
@@ -465,6 +494,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.27",
         title="Reading Failure",
         description="O | Item #02130 | Table 0532 - Expanded yes/no indicator",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_28: Optional[CWE] = Field(
@@ -477,6 +507,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.28",
         title="Cycle Type",
         description="O | Item #02131 | Table 0702 - Cycle Type",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_29: Optional[CQ] = Field(
@@ -489,6 +520,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.29",
         title="Thermal Rinse Time",
         description="O | Item #02132",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_30: Optional[CQ] = Field(
@@ -501,6 +533,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.30",
         title="Wash Time",
         description="O | Item #02133",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_31: Optional[CQ] = Field(
@@ -513,6 +546,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.31",
         title="Injection Rate",
         description="O | Item #02134",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_32: Optional[CNE] = Field(
@@ -525,6 +559,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.32",
         title="Procedure Code",
         description="O | Item #00393 | Table 0088 - Procedure Code",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_33: Optional[List[CX]] = Field(
@@ -537,6 +572,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.33",
         title="Patient Identifier List",
         description="O | Item #00106",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     scd_34: Optional[XCN] = Field(
@@ -549,6 +585,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.34",
         title="Attending Doctor",
         description="O | Item #00137 | Table 0010 - Physician ID",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_35: Optional[SN] = Field(
@@ -561,6 +598,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.35",
         title="Dilution Factor",
         description="O | Item #01356",
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_36: Optional[CQ] = Field(
@@ -573,6 +611,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.36",
         title="Fill Time",
         description="O | Item #02139",
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scd_37: Optional[CQ] = Field(
@@ -585,6 +624,7 @@ class SCD(HL7Model):
         serialization_alias="SCD.37",
         title="Inlet Temperature",
         description="O | Item #02140",
+        json_schema_extra={"hl7_position": 37, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("scd_1", "scd_16", mode='before')

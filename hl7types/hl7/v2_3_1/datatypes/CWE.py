@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CWE(HL7Model):
+class CWE(HL7Composite):
     """Coded with exceptions (S2.8.11).
 
     Attributes
@@ -45,6 +45,9 @@ class CWE(HL7Model):
         CWE.9 (opt) - original text (ST)
     """
 
+    datatype_id = 'CWE'
+    version = '2.3.1'
+
     cwe_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -54,6 +57,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.1",
         title="identifier",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cwe_2: Optional[str] = Field(
@@ -65,6 +69,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.2",
         title="text",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cwe_3: Optional[str] = Field(
@@ -76,6 +81,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.3",
         title="name of coding system",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cwe_4: Optional[str] = Field(
@@ -87,6 +93,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.4",
         title="alternate identifier",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cwe_5: Optional[str] = Field(
@@ -98,6 +105,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.5",
         title="alternate text",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cwe_6: Optional[str] = Field(
@@ -109,6 +117,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.6",
         title="name of alternate coding system",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cwe_7: Optional[str] = Field(
@@ -120,6 +129,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.7",
         title="coding system version ID",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cwe_8: Optional[str] = Field(
@@ -131,6 +141,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.8",
         title="alternate coding system version ID",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cwe_9: Optional[str] = Field(
@@ -142,6 +153,7 @@ class CWE(HL7Model):
         ),
         serialization_alias="CWE.9",
         title="original text",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

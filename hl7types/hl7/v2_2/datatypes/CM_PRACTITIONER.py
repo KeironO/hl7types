@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CM_PRACTITIONER(HL7Model):
+class CM_PRACTITIONER(HL7Composite):
     """Maßnahme durchgeführt von.
 
     Attributes
@@ -24,6 +24,9 @@ class CM_PRACTITIONER(HL7Model):
         CM_PRACTITIONER.2 (opt) - procedure practitioner type (ID)
     """
 
+    datatype_id = 'CM_PRACTITIONER'
+    version = '2.2'
+
     cm_practitioner_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -33,6 +36,7 @@ class CM_PRACTITIONER(HL7Model):
         ),
         serialization_alias="CM_PRACTITIONER.1",
         title="Procedure Practitioner  ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_practitioner_2: Optional[str] = Field(
@@ -44,6 +48,7 @@ class CM_PRACTITIONER(HL7Model):
         ),
         serialization_alias="CM_PRACTITIONER.2",
         title="procedure practitioner type",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

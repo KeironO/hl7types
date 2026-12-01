@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.RDF import RDF
 from ..segments.RDT import RDT
@@ -18,13 +18,27 @@ _RDF = RDF
 _RDT = RDT
 
 
-class QBP_K13_ROW_DEFINITION(HL7Model):
+class QBP_K13_ROW_DEFINITION(HL7Group):
     """HL7 v2 QBP_K13.ROW_DEFINITION group.
 
     Attributes:
         RDF (RDF): Table Row Definition, required
         RDT (Optional[List[RDT]]): Table Row Data, optional
     """
+
+    group_name = 'QBP_K13.ROW_DEFINITION'
+    version = '2.5'
+    declared_members = (
+        Member('RDF', _RDF, 1, 1, 1, 'segment'),
+        Member('RDT', _RDT, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('RDF', _RDF, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('RDT', _RDT, 2, 0, None, 'segment')),
+        )),
+    )
 
     RDF: _RDF = Field(
         title="RDF",

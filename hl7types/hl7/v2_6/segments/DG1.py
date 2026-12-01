@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -22,7 +22,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class DG1(HL7Model):
+class DG1(HL7Segment):
     """Diagnosis (S6.5.2).
 
     Attributes
@@ -76,6 +76,9 @@ class DG1(HL7Model):
         DG1.26 - Present On Admission (POA) Indicator (IS) O S6.5.2.26 | 0895 - Present On Admission (POA) Indicator
     """
 
+    segment_id = 'DG1'
+    version = '2.6'
+
     dg1_1: str = Field(
         validation_alias=AliasChoices(
             "dg1_1",
@@ -85,6 +88,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.1",
         title="Set ID - DG1",
         description="R | Item #00375 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dg1_3: CWE = Field(
@@ -96,6 +100,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.3",
         title="Diagnosis Code - DG1",
         description="R | Item #00377 | Table 0051 - Diagnosis Code",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dg1_5: Optional[str] = Field(
@@ -108,6 +113,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.5",
         title="Diagnosis Date/Time",
         description="O | Item #00379 | LEN:24",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_6: str = Field(
@@ -119,6 +125,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.6",
         title="Diagnosis Type",
         description="R | Item #00380 | Table 0052 - Diagnosis Type | LEN:2",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dg1_15: Optional[str] = Field(
@@ -131,6 +138,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.15",
         title="Diagnosis Priority",
         description="O | Item #00389 | Table 0359 - Diagnosis Priority | LEN:2",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_16: Optional[List[XCN]] = Field(
@@ -143,6 +151,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.16",
         title="Diagnosing Clinician",
         description="O | Item #00390",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     dg1_17: Optional[str] = Field(
@@ -157,6 +166,7 @@ class DG1(HL7Model):
         description=(
             "O | Item #00766 | Table 0228 - Diagnosis Classification | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_18: Optional[str] = Field(
@@ -169,6 +179,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.18",
         title="Confidential Indicator",
         description="O | Item #00767 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_19: Optional[str] = Field(
@@ -181,6 +192,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.19",
         title="Attestation Date/Time",
         description="O | Item #00768 | LEN:24",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_20: Optional[EI] = Field(
@@ -193,6 +205,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.20",
         title="Diagnosis Identifier",
         description="C | Item #01850",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_21: Optional[str] = Field(
@@ -207,6 +220,7 @@ class DG1(HL7Model):
         description=(
             "C | Item #01894 | Table 0206 - Segment action code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_22: Optional[EI] = Field(
@@ -219,6 +233,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.22",
         title="Parent Diagnosis",
         description="C | Item #02152",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_23: Optional[CWE] = Field(
@@ -231,6 +246,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.23",
         title="DRG CCL Value Code",
         description="O | Item #02153 | Table 0728 - CCL Value",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_24: Optional[str] = Field(
@@ -243,6 +259,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.24",
         title="DRG Grouping Usage",
         description="O | Item #02154 | Table 0136 - Yes/no indicator | LEN:20",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_25: Optional[str] = Field(
@@ -258,6 +275,7 @@ class DG1(HL7Model):
             "O | Item #02155 | Table 0731 - DRG Diagnosis Determination Status | "
             "LEN:20"
         ),
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_26: Optional[str] = Field(
@@ -273,6 +291,7 @@ class DG1(HL7Model):
             "O | Item #02288 | Table 0895 - Present On Admission (POA) Indicator "
             "| LEN:1"
         ),
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("dg1_1", mode='before')

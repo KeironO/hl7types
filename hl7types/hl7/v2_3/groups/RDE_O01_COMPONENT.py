@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.RXC import RXC
@@ -18,13 +18,27 @@ _NTE = NTE
 _RXC = RXC
 
 
-class RDE_O01_COMPONENT(HL7Model):
+class RDE_O01_COMPONENT(HL7Group):
     """HL7 v2 RDE_O01.COMPONENT group.
 
     Attributes:
         RXC (List[RXC]): Pharmacy component order segment, required
         NTE (Optional[List[NTE]]): Notes and comments segment, optional
     """
+
+    group_name = 'RDE_O01.COMPONENT'
+    version = '2.3'
+    declared_members = (
+        Member('RXC', _RXC, 1, 1, None, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, None, member=Member('RXC', _RXC, 1, 1, None, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+        )),
+    )
 
     RXC: List[_RXC] = Field(
         min_length=1,

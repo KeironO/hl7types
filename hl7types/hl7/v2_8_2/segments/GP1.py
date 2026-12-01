@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.CWE import CWE
 
 
-class GP1(HL7Model):
+class GP1(HL7Segment):
     """Grouping/Reimbursement - Visit (S6.5.15).
 
     Attributes
@@ -36,6 +36,9 @@ class GP1(HL7Model):
         GP1.5 - Outlier Cost (CP) O S6.5.15.5
     """
 
+    segment_id = 'GP1'
+    version = '2.8.2'
+
     gp1_1: CWE = Field(
         validation_alias=AliasChoices(
             "gp1_1",
@@ -45,6 +48,7 @@ class GP1(HL7Model):
         serialization_alias="GP1.1",
         title="Type of Bill Code",
         description="R | Item #01599 | Table 0455 - Type of Bill Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     gp1_2: Optional[List[CWE]] = Field(
@@ -57,6 +61,7 @@ class GP1(HL7Model):
         serialization_alias="GP1.2",
         title="Revenue Code",
         description="O | Item #01600 | Table 0456 - Revenue code",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     gp1_3: Optional[CWE] = Field(
@@ -71,6 +76,7 @@ class GP1(HL7Model):
         description=(
             "O | Item #01601 | Table 0457 - Overall Claim Disposition Code"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp1_4: Optional[List[CWE]] = Field(
@@ -83,6 +89,7 @@ class GP1(HL7Model):
         serialization_alias="GP1.4",
         title="OCE Edits per Visit Code",
         description="O | Item #01602 | Table 0458 - OCE Edit Code",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     gp1_5: Optional[CP] = Field(
@@ -95,6 +102,7 @@ class GP1(HL7Model):
         serialization_alias="GP1.5",
         title="Outlier Cost",
         description="O | Item #00387",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

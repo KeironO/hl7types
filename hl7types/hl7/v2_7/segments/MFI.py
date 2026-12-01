@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.HD import HD
@@ -20,7 +20,7 @@ from ..datatypes.HD import HD
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class MFI(HL7Model):
+class MFI(HL7Segment):
     """Master File Identification (S8.5.1).
 
     Attributes
@@ -44,6 +44,9 @@ class MFI(HL7Model):
         MFI.6 - Response Level Code (ID) R S8.5.1.6 | 0179 - Response Level
     """
 
+    segment_id = 'MFI'
+    version = '2.7'
+
     mfi_1: CWE = Field(
         validation_alias=AliasChoices(
             "mfi_1",
@@ -55,6 +58,7 @@ class MFI(HL7Model):
         description=(
             "R | Item #00658 | Table 0175 - Master File Identifier Code"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfi_2: Optional[List[HD]] = Field(
@@ -67,6 +71,7 @@ class MFI(HL7Model):
         serialization_alias="MFI.2",
         title="Master File Application Identifier",
         description="O | Item #00659 | Table 0361 - Application",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     mfi_3: str = Field(
@@ -80,6 +85,7 @@ class MFI(HL7Model):
         description=(
             "R | Item #00660 | Table 0178 - File Level Event Code | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfi_4: Optional[str] = Field(
@@ -92,6 +98,7 @@ class MFI(HL7Model):
         serialization_alias="MFI.4",
         title="Entered Date/Time",
         description="O | Item #00661",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfi_5: Optional[str] = Field(
@@ -104,6 +111,7 @@ class MFI(HL7Model):
         serialization_alias="MFI.5",
         title="Effective Date/Time",
         description="O | Item #00662",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfi_6: str = Field(
@@ -115,6 +123,7 @@ class MFI(HL7Model):
         serialization_alias="MFI.6",
         title="Response Level Code",
         description="R | Item #00663 | Table 0179 - Response Level | LEN:2",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("mfi_4", "mfi_5", mode='before')

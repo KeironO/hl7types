@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NK1 import NK1
 from ..segments.PID import PID
@@ -21,7 +21,7 @@ _OPR_O38_SPECIMEN = OPR_O38_SPECIMEN
 _PID = PID
 
 
-class OPR_O38_ORDER(HL7Model):
+class OPR_O38_ORDER(HL7Group):
     """HL7 v2 OPR_O38.ORDER group.
 
     Attributes:
@@ -29,6 +29,22 @@ class OPR_O38_ORDER(HL7Model):
         PID (Optional[PID]): Patient Identification, optional
         SPECIMEN (Optional[List[OPR_O38_SPECIMEN]]): optional
     """
+
+    group_name = 'OPR_O38.ORDER'
+    version = '2.6'
+    declared_members = (
+        Member('NK1', _NK1, 1, 1, None, 'segment'),
+        Member('PID', _PID, 2, 0, 1, 'segment'),
+        Member('SPECIMEN', _OPR_O38_SPECIMEN, 3, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, None, member=Member('NK1', _NK1, 1, 1, None, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('PID', _PID, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('SPECIMEN', _OPR_O38_SPECIMEN, 3, 0, None, 'group')),
+        )),
+    )
 
     NK1: List[_NK1] = Field(
         min_length=1,

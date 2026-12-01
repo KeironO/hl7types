@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.RQ1 import RQ1
@@ -23,7 +23,7 @@ _RQ1 = RQ1
 _RQD = RQD
 
 
-class OMN_O01_ORDER_DETAIL(HL7Model):
+class OMN_O01_ORDER_DETAIL(HL7Group):
     """HL7 v2 OMN_O01.ORDER_DETAIL group.
 
     Attributes:
@@ -32,6 +32,24 @@ class OMN_O01_ORDER_DETAIL(HL7Model):
         NTE (Optional[List[NTE]]): NTE - notes and comments segment, optional
         OBSERVATION (Optional[List[OMN_O01_OBSERVATION]]): optional
     """
+
+    group_name = 'OMN_O01.ORDER_DETAIL'
+    version = '2.3.1'
+    declared_members = (
+        Member('RQD', _RQD, 1, 1, 1, 'segment'),
+        Member('RQ1', _RQ1, 2, 0, 1, 'segment'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('OBSERVATION', _OMN_O01_OBSERVATION, 4, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('RQD', _RQD, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('RQ1', _RQ1, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('OBSERVATION', _OMN_O01_OBSERVATION, 4, 0, None, 'group')),
+        )),
+    )
 
     RQD: _RQD = Field(
         title="RQD",

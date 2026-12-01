@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 
-class EQL(HL7Model):
+class EQL(HL7Segment):
     """Embedded Query Language (S5.10.5.1).
 
     Attributes
@@ -32,6 +32,9 @@ class EQL(HL7Model):
         EQL.4 - EQL Query Statement (ST) R S5.10.5.1.4
     """
 
+    segment_id = 'EQL'
+    version = '2.5'
+
     eql_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -42,6 +45,7 @@ class EQL(HL7Model):
         serialization_alias="EQL.1",
         title="Query Tag",
         description="O | Item #00696 | LEN:32",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     eql_2: str = Field(
@@ -55,6 +59,7 @@ class EQL(HL7Model):
         description=(
             "R | Item #00697 | Table 0106 - Query/response format code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     eql_3: CE = Field(
@@ -66,6 +71,7 @@ class EQL(HL7Model):
         serialization_alias="EQL.3",
         title="EQL Query Name",
         description="R | Item #00709",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     eql_4: str = Field(
@@ -77,6 +83,7 @@ class EQL(HL7Model):
         serialization_alias="EQL.4",
         title="EQL Query Statement",
         description="R | Item #00710 | LEN:4096",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

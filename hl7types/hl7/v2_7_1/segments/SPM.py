@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CQ import CQ
 from ..datatypes.CWE import CWE
@@ -26,7 +26,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class SPM(HL7Model):
+class SPM(HL7Segment):
     """Specimen (S7.4.3).
 
     Attributes
@@ -128,6 +128,9 @@ class SPM(HL7Model):
         SPM.32 - Shipment ID (EI) O S7.4.3.32
     """
 
+    segment_id = 'SPM'
+    version = '2.7.1'
+
     spm_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -138,6 +141,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.1",
         title="Set ID - SPM",
         description="O | Item #01754 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_2: Optional[EIP] = Field(
@@ -150,6 +154,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.2",
         title="Specimen ID",
         description="O | Item #01755",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EIP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_3: Optional[List[EIP]] = Field(
@@ -162,6 +167,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.3",
         title="Specimen Parent IDs",
         description="O | Item #01756",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EIP', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_4: CWE = Field(
@@ -173,6 +179,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.4",
         title="Specimen Type",
         description="R | Item #01900 | Table 0487 - Specimen Type",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     spm_5: Optional[List[CWE]] = Field(
@@ -185,6 +192,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.5",
         title="Specimen Type Modifier",
         description="O | Item #01757 | Table 0541 - Specimen Type Modifier",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_6: Optional[List[CWE]] = Field(
@@ -197,6 +205,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.6",
         title="Specimen Additives",
         description="O | Item #01758 | Table 0371 - Additive/Preservative",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_7: Optional[CWE] = Field(
@@ -209,6 +218,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.7",
         title="Specimen Collection Method",
         description="O | Item #01759 | Table 0488 - Specimen Collection Method",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_8: Optional[CWE] = Field(
@@ -221,6 +231,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.8",
         title="Specimen Source Site",
         description="O | Item #01901 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_9: Optional[List[CWE]] = Field(
@@ -235,6 +246,7 @@ class SPM(HL7Model):
         description=(
             "O | Item #01760 | Table 0542 - Specimen Source Type Modifier"
         ),
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_10: Optional[CWE] = Field(
@@ -247,6 +259,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.10",
         title="Specimen Collection Site",
         description="O | Item #01761 | Table 0543 - Specimen Collection Site",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_11: Optional[List[CWE]] = Field(
@@ -259,6 +272,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.11",
         title="Specimen Role",
         description="O | Item #01762 | Table 0369 - Specimen Role",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_12: Optional[CQ] = Field(
@@ -271,6 +285,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.12",
         title="Specimen Collection Amount",
         description="O | Item #01902",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_13: Optional[str] = Field(
@@ -283,6 +298,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.13",
         title="Grouped Specimen Count",
         description="C | Item #01763",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_14: Optional[List[str]] = Field(
@@ -295,6 +311,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.14",
         title="Specimen Description",
         description="O | Item #01764",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_15: Optional[List[CWE]] = Field(
@@ -307,6 +324,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.15",
         title="Specimen Handling Code",
         description="O | Item #01908 | Table 0376 - Special Handling Code",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_16: Optional[List[CWE]] = Field(
@@ -319,6 +337,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.16",
         title="Specimen Risk Code",
         description="O | Item #01903 | Table 0489 - Risk Codes",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_17: Optional[DR] = Field(
@@ -331,6 +350,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.17",
         title="Specimen Collection Date/Time",
         description="O | Item #01765",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_18: Optional[str] = Field(
@@ -343,6 +363,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.18",
         title="Specimen Received Date/Time",
         description="O | Item #00248",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_19: Optional[str] = Field(
@@ -355,6 +376,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.19",
         title="Specimen Expiration Date/Time",
         description="O | Item #01904",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_20: Optional[str] = Field(
@@ -367,6 +389,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.20",
         title="Specimen Availability",
         description="O | Item #01766 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_21: Optional[List[CWE]] = Field(
@@ -379,6 +402,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.21",
         title="Specimen Reject Reason",
         description="O | Item #01767 | Table 0490 - Specimen Reject Reason",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_22: Optional[CWE] = Field(
@@ -391,6 +415,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.22",
         title="Specimen Quality",
         description="O | Item #01768 | Table 0491 - Specimen Quality",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_23: Optional[CWE] = Field(
@@ -403,6 +428,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.23",
         title="Specimen Appropriateness",
         description="O | Item #01769 | Table 0492 - Specimen Appropriateness",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_24: Optional[List[CWE]] = Field(
@@ -415,6 +441,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.24",
         title="Specimen Condition",
         description="O | Item #01770 | Table 0493 - Specimen Condition",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_25: Optional[CQ] = Field(
@@ -427,6 +454,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.25",
         title="Specimen Current Quantity",
         description="O | Item #01771",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_26: Optional[str] = Field(
@@ -439,6 +467,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.26",
         title="Number of Specimen Containers",
         description="O | Item #01772",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_27: Optional[CWE] = Field(
@@ -451,6 +480,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.27",
         title="Container Type",
         description="O | Item #01773 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_28: Optional[CWE] = Field(
@@ -463,6 +493,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.28",
         title="Container Condition",
         description="O | Item #01774 | Table 0544 - Container Condition",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_29: Optional[CWE] = Field(
@@ -475,6 +506,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.29",
         title="Specimen Child Role",
         description="O | Item #01775 | Table 0494 - Specimen Child Role",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spm_30: Optional[List[CX]] = Field(
@@ -487,6 +519,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.30",
         title="Accession ID",
         description="O | Item #02314",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_31: Optional[List[CX]] = Field(
@@ -499,6 +532,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.31",
         title="Other Specimen ID",
         description="O | Item #02315",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     spm_32: Optional[EI] = Field(
@@ -511,6 +545,7 @@ class SPM(HL7Model):
         serialization_alias="SPM.32",
         title="Shipment ID",
         description="O | Item #02316",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("spm_1", mode='before')

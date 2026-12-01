@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.AD import AD
 from ..datatypes.CE import CE
@@ -17,7 +17,7 @@ from ..datatypes.PN import PN
 from ..datatypes.TS import TS
 
 
-class STF(HL7Model):
+class STF(HL7Segment):
     """staff identification segment (S9.1.1).
 
     Attributes
@@ -71,6 +71,9 @@ class STF(HL7Model):
         STF.16 - Preferred method of Contact (ID) NA S9.1.1.16 | 0185 - Preferred Method Of Contrct
     """
 
+    segment_id = 'STF'
+    version = '2.2'
+
     stf_1: CE = Field(
         validation_alias=AliasChoices(
             "stf_1",
@@ -80,6 +83,7 @@ class STF(HL7Model):
         serialization_alias="STF.1",
         title="STF - primary key value",
         description="R | Item #00671",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     stf_2: Optional[List[CE]] = Field(
@@ -92,6 +96,7 @@ class STF(HL7Model):
         serialization_alias="STF.2",
         title="Staff ID Code",
         description="NA | Item #00672",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_3: Optional[PN] = Field(
@@ -104,6 +109,7 @@ class STF(HL7Model):
         serialization_alias="STF.3",
         title="Staff Name",
         description="NA | Item #00673",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'PN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_4: Optional[List[str]] = Field(
@@ -116,6 +122,7 @@ class STF(HL7Model):
         serialization_alias="STF.4",
         title="Staff Type",
         description="NA | Item #00674 | Table 0182 - Staff Type | LEN:2",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_5: Optional[str] = Field(
@@ -128,6 +135,7 @@ class STF(HL7Model):
         serialization_alias="STF.5",
         title="Sex",
         description="NA | Item #00111 | Table 0001 - SEX | LEN:1",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_6: Optional[TS] = Field(
@@ -140,6 +148,7 @@ class STF(HL7Model):
         serialization_alias="STF.6",
         title="Date of Birth",
         description="NA | Item #00110",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_7: Optional[str] = Field(
@@ -152,6 +161,7 @@ class STF(HL7Model):
         serialization_alias="STF.7",
         title="Active / inactive",
         description="NA | Item #00675 | Table 0183 - Active/Inactive | LEN:1",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     stf_8: Optional[List[CE]] = Field(
@@ -164,6 +174,7 @@ class STF(HL7Model):
         serialization_alias="STF.8",
         title="Department",
         description="NA | Item #00676 | Table 0184 - Department",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_9: Optional[List[CE]] = Field(
@@ -176,6 +187,7 @@ class STF(HL7Model):
         serialization_alias="STF.9",
         title="Service",
         description="NA | Item #00677",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_10: Optional[List[str]] = Field(
@@ -188,6 +200,7 @@ class STF(HL7Model):
         serialization_alias="STF.10",
         title="Phone",
         description="NA | Item #00678 | LEN:40",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_11: Optional[List[AD]] = Field(
@@ -200,6 +213,7 @@ class STF(HL7Model):
         serialization_alias="STF.11",
         title="Office / home address",
         description="NA | Item #00679",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_12: Optional[List[str]] = Field(
@@ -212,6 +226,7 @@ class STF(HL7Model):
         serialization_alias="STF.12",
         title="Activation Date",
         description="NA | Item #00680",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_13: Optional[List[str]] = Field(
@@ -224,6 +239,7 @@ class STF(HL7Model):
         serialization_alias="STF.13",
         title="Inactivation Date",
         description="NA | Item #00681",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_14: Optional[List[CE]] = Field(
@@ -236,6 +252,7 @@ class STF(HL7Model):
         serialization_alias="STF.14",
         title="Backup Person ID",
         description="NA | Item #00682",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_15: Optional[List[str]] = Field(
@@ -248,6 +265,7 @@ class STF(HL7Model):
         serialization_alias="STF.15",
         title="E-mail Address",
         description="NA | Item #00683 | LEN:40",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     stf_16: Optional[str] = Field(
@@ -262,6 +280,7 @@ class STF(HL7Model):
         description=(
             "NA | Item #00684 | Table 0185 - Preferred Method Of Contrct | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

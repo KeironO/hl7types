@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -20,7 +20,7 @@ from ..datatypes.EI import EI
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class EQU(HL7Model):
+class EQU(HL7Segment):
     """Equipment Detail (S13.4.1).
 
     Attributes
@@ -41,6 +41,9 @@ class EQU(HL7Model):
         EQU.5 - Alert Level (CWE) O S13.4.1.5 | 0367 - Alert Level
     """
 
+    segment_id = 'EQU'
+    version = '2.8.2'
+
     equ_1: List[EI] = Field(
         min_length=1,
         validation_alias=AliasChoices(
@@ -51,6 +54,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.1",
         title="Equipment Instance Identifier",
         description="R | Item #01479",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     equ_2: str = Field(
@@ -62,6 +66,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.2",
         title="Event Date/Time",
         description="R | Item #01322",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     equ_3: Optional[CWE] = Field(
@@ -74,6 +79,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.3",
         title="Equipment State",
         description="C | Item #01323 | Table 0365 - Equipment State",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     equ_4: Optional[CWE] = Field(
@@ -86,6 +92,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.4",
         title="Local/Remote Control State",
         description="O | Item #01324 | Table 0366 - Local/Remote Control State",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     equ_5: Optional[CWE] = Field(
@@ -98,6 +105,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.5",
         title="Alert Level",
         description="O | Item #01325 | Table 0367 - Alert Level",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("equ_2", mode='before')

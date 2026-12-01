@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CP import CP
@@ -23,7 +23,7 @@ from ..datatypes.XON import XON
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class ITM(HL7Model):
+class ITM(HL7Segment):
     """Material Item (S17.4.2).
 
     Attributes
@@ -128,6 +128,9 @@ class ITM(HL7Model):
         ITM.33 - United Nations Standard Products and Services Code (UNSPSC) (CWE) O S17.4.2.33 | 0396 - Coding System
     """
 
+    segment_id = 'ITM'
+    version = '2.8'
+
     itm_1: EI = Field(
         validation_alias=AliasChoices(
             "itm_1",
@@ -137,6 +140,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.1",
         title="Item Identifier",
         description="R | Item #02186",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     itm_2: Optional[str] = Field(
@@ -149,6 +153,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.2",
         title="Item Description",
         description="O | Item #02274",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_3: Optional[CWE] = Field(
@@ -161,6 +166,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.3",
         title="Item Status",
         description="O | Item #02187 | Table 0776 - Item Status",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_4: Optional[CWE] = Field(
@@ -173,6 +179,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.4",
         title="Item Type",
         description="O | Item #02188 | Table 0778 - Item Type",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_5: Optional[CWE] = Field(
@@ -185,6 +192,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.5",
         title="Item Category",
         description="O | Item #02189",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_6: Optional[CNE] = Field(
@@ -197,6 +205,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.6",
         title="Subject to Expiration Indicator",
         description="O | Item #02190 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_7: Optional[EI] = Field(
@@ -209,6 +218,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.7",
         title="Manufacturer Identifier",
         description="O | Item #02191",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_8: Optional[str] = Field(
@@ -221,6 +231,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.8",
         title="Manufacturer Name",
         description="O | Item #02275",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_9: Optional[str] = Field(
@@ -233,6 +244,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.9",
         title="Manufacturer Catalog Number",
         description="O | Item #02192",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_10: Optional[CWE] = Field(
@@ -245,6 +257,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.10",
         title="Manufacturer Labeler Identification Code",
         description="O | Item #02193",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_11: Optional[CNE] = Field(
@@ -257,6 +270,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.11",
         title="Patient Chargeable Indicator",
         description="O | Item #02070 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_12: Optional[CWE] = Field(
@@ -269,6 +283,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.12",
         title="Transaction Code",
         description="O | Item #00361 | Table 0132 - Transaction Code",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_13: Optional[CP] = Field(
@@ -281,6 +296,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.13",
         title="Transaction amount - unit",
         description="O | Item #00366",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_14: Optional[CNE] = Field(
@@ -293,6 +309,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.14",
         title="Stocked Item Indicator",
         description="O | Item #02197 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_15: Optional[CWE] = Field(
@@ -305,6 +322,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.15",
         title="Supply Risk Codes",
         description="O | Item #02266 | Table 0871 - Supply Risk Codes",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_16: Optional[List[XON]] = Field(
@@ -319,6 +337,7 @@ class ITM(HL7Model):
         description=(
             "O | Item #02199 | Table 0790 - Approving Regulatory Agency"
         ),
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     itm_17: Optional[CNE] = Field(
@@ -331,6 +350,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.17",
         title="Latex Indicator",
         description="O | Item #02200 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_18: Optional[List[CWE]] = Field(
@@ -343,6 +363,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.18",
         title="Ruling Act",
         description="O | Item #02201 | Table 0793 - Ruling Act",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     itm_19: Optional[CWE] = Field(
@@ -355,6 +376,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.19",
         title="Item Natural Account Code",
         description="O | Item #00282 | Table 0320 - Item Natural Account Code",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_20: Optional[str] = Field(
@@ -367,6 +389,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.20",
         title="Approved To Buy Quantity",
         description="O | Item #02203",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_21: Optional[MO] = Field(
@@ -379,6 +402,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.21",
         title="Approved To Buy Price",
         description="O | Item #02204",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_22: Optional[CNE] = Field(
@@ -391,6 +415,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.22",
         title="Taxable Item Indicator",
         description="O | Item #02205 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_23: Optional[CNE] = Field(
@@ -403,6 +428,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.23",
         title="Freight Charge Indicator",
         description="O | Item #02206 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_24: Optional[CNE] = Field(
@@ -415,6 +441,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.24",
         title="Item Set Indicator",
         description="O | Item #02207 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_25: Optional[EI] = Field(
@@ -427,6 +454,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.25",
         title="Item Set Identifier",
         description="O | Item #02208",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_26: Optional[CNE] = Field(
@@ -439,6 +467,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.26",
         title="Track Department Usage Indicator",
         description="O | Item #02209 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_27: Optional[CNE] = Field(
@@ -451,6 +480,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.27",
         title="Procedure Code",
         description="O | Item #00393 | Table 0088 - Procedure Code",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_28: Optional[List[CNE]] = Field(
@@ -463,6 +493,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.28",
         title="Procedure Code Modifier",
         description="O | Item #01316 | Table 0340 - Procedure Code Modifier",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     itm_29: Optional[CWE] = Field(
@@ -475,6 +506,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.29",
         title="Special Handling Code",
         description="O | Item #01370 | Table 0376 - Special Handling Code",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_30: Optional[CNE] = Field(
@@ -487,6 +519,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.30",
         title="Hazardous Indicator",
         description="O | Item #03388 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_31: Optional[CNE] = Field(
@@ -499,6 +532,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.31",
         title="Sterile Indicator",
         description="O | Item #03304 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_32: Optional[EI] = Field(
@@ -511,6 +545,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.32",
         title="Material Data Safety Sheet Number",
         description="O | Item #03305",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     itm_33: Optional[CWE] = Field(
@@ -523,6 +558,7 @@ class ITM(HL7Model):
         serialization_alias="ITM.33",
         title="United Nations Standard Products and Services Code (UNSPSC)",
         description="O | Item #03306 | Table 0396 - Coding System",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("itm_20", mode='before')

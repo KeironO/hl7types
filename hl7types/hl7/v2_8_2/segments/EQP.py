@@ -11,15 +11,15 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class EQP(HL7Model):
+class EQP(HL7Segment):
     """Equipment/log Service (S13.4.12).
 
     Attributes
@@ -40,6 +40,9 @@ class EQP(HL7Model):
         EQP.5 - Transaction Data (FT) R S13.4.12.5
     """
 
+    segment_id = 'EQP'
+    version = '2.8.2'
+
     eqp_1: CWE = Field(
         validation_alias=AliasChoices(
             "eqp_1",
@@ -49,6 +52,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.1",
         title="Event type",
         description="R | Item #01430 | Table 0450 - Event Type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     eqp_2: Optional[str] = Field(
@@ -61,6 +65,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.2",
         title="File Name",
         description="O | Item #01431",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     eqp_3: str = Field(
@@ -72,6 +77,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.3",
         title="Start Date/Time",
         description="R | Item #01202",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     eqp_4: Optional[str] = Field(
@@ -84,6 +90,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.4",
         title="End Date/Time",
         description="O | Item #01432",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     eqp_5: str = Field(
@@ -95,6 +102,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.5",
         title="Transaction Data",
         description="R | Item #01433",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'FT', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("eqp_3", "eqp_4", mode='before')

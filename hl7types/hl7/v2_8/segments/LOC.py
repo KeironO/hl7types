@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.PL import PL
@@ -18,7 +18,7 @@ from ..datatypes.XON import XON
 from ..datatypes.XTN import XTN
 
 
-class LOC(HL7Model):
+class LOC(HL7Segment):
     """Location Identification (S8.9.2).
 
     Attributes
@@ -51,6 +51,9 @@ class LOC(HL7Model):
         LOC.9 - Location Service Code (CWE) O S8.9.2.9 | 0442 - Location Service Code
     """
 
+    segment_id = 'LOC'
+    version = '2.8'
+
     loc_1: PL = Field(
         validation_alias=AliasChoices(
             "loc_1",
@@ -60,6 +63,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.1",
         title="Primary Key Value - LOC",
         description="R | Item #01307",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'PL', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     loc_2: Optional[str] = Field(
@@ -72,6 +76,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.2",
         title="Location Description",
         description="O | Item #00944",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     loc_3: List[CWE] = Field(
@@ -84,6 +89,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.3",
         title="Location Type - LOC",
         description="R | Item #00945 | Table 0260 - Patient Location Type",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     loc_4: Optional[List[XON]] = Field(
@@ -96,6 +102,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.4",
         title="Organization Name - LOC",
         description="O | Item #00947",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     loc_5: Optional[List[XAD]] = Field(
@@ -108,6 +115,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.5",
         title="Location Address",
         description="O | Item #00948",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     loc_6: Optional[List[XTN]] = Field(
@@ -120,6 +128,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.6",
         title="Location Phone",
         description="O | Item #00949",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     loc_7: Optional[List[CWE]] = Field(
@@ -132,6 +141,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.7",
         title="License Number",
         description="O | Item #00951 | Table 0461 - License Number",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     loc_8: Optional[List[CWE]] = Field(
@@ -144,6 +154,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.8",
         title="Location Equipment",
         description="O | Item #00953 | Table 0261 - Location Equipment",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     loc_9: Optional[CWE] = Field(
@@ -156,6 +167,7 @@ class LOC(HL7Model):
         serialization_alias="LOC.9",
         title="Location Service Code",
         description="O | Item #01583 | Table 0442 - Location Service Code",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

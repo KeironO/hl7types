@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
@@ -20,7 +20,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class AIG(HL7Model):
+class AIG(HL7Segment):
     """Appointment Information - General Resource (S10.6.5).
 
     Attributes
@@ -68,6 +68,9 @@ class AIG(HL7Model):
         AIG.14 - Filler Status Code (CE) C S10.6.2.25 | 0278 - Filler status codes
     """
 
+    segment_id = 'AIG'
+    version = '2.5.1'
+
     aig_1: str = Field(
         validation_alias=AliasChoices(
             "aig_1",
@@ -77,6 +80,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.1",
         title="Set ID - AIG",
         description="R | Item #00896 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     aig_2: Optional[str] = Field(
@@ -91,6 +95,7 @@ class AIG(HL7Model):
         description=(
             "C | Item #00763 | Table 0206 - Segment action code | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_3: Optional[CE] = Field(
@@ -103,6 +108,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.3",
         title="Resource ID",
         description="C | Item #00897",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_4: CE = Field(
@@ -114,6 +120,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.4",
         title="Resource Type",
         description="R | Item #00898",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     aig_5: Optional[List[CE]] = Field(
@@ -126,6 +133,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.5",
         title="Resource Group",
         description="O | Item #00899",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     aig_6: Optional[str] = Field(
@@ -138,6 +146,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.6",
         title="Resource Quantity",
         description="O | Item #00900 | LEN:5",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_7: Optional[CE] = Field(
@@ -150,6 +159,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.7",
         title="Resource Quantity Units",
         description="O | Item #00901",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_8: Optional[TS] = Field(
@@ -162,6 +172,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.8",
         title="Start Date/Time",
         description="C | Item #01202",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_9: Optional[str] = Field(
@@ -174,6 +185,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.9",
         title="Start Date/Time Offset",
         description="C | Item #00891 | LEN:20",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_10: Optional[CE] = Field(
@@ -186,6 +198,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.10",
         title="Start Date/Time Offset Units",
         description="C | Item #00892",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_11: Optional[str] = Field(
@@ -198,6 +211,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.11",
         title="Duration",
         description="O | Item #00893 | LEN:20",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_12: Optional[CE] = Field(
@@ -210,6 +224,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.12",
         title="Duration Units",
         description="O | Item #00894",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_13: Optional[str] = Field(
@@ -224,6 +239,7 @@ class AIG(HL7Model):
         description=(
             "C | Item #00895 | Table 0279 - Allow Substitution Codes | LEN:10"
         ),
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aig_14: Optional[CE] = Field(
@@ -236,6 +252,7 @@ class AIG(HL7Model):
         serialization_alias="AIG.14",
         title="Filler Status Code",
         description="C | Item #00889 | Table 0278 - Filler status codes",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("aig_1", mode='before')

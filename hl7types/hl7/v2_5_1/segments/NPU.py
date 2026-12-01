@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.PL import PL
 
 
-class NPU(HL7Model):
+class NPU(HL7Segment):
     """Bed Status Update (S3.4.8).
 
     Attributes
@@ -26,6 +26,9 @@ class NPU(HL7Model):
         NPU.2 - Bed Status (IS) O S3.4.3.40 | 0116 - Bed Status
     """
 
+    segment_id = 'NPU'
+    version = '2.5.1'
+
     npu_1: PL = Field(
         validation_alias=AliasChoices(
             "npu_1",
@@ -35,6 +38,7 @@ class NPU(HL7Model):
         serialization_alias="NPU.1",
         title="Bed Location",
         description="R | Item #00209",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'PL', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     npu_2: Optional[str] = Field(
@@ -47,6 +51,7 @@ class NPU(HL7Model):
         serialization_alias="NPU.2",
         title="Bed Status",
         description="O | Item #00170 | Table 0116 - Bed Status | LEN:1",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

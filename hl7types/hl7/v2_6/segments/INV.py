@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CQ import CQ
 from ..datatypes.CWE import CWE
@@ -22,7 +22,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class INV(HL7Model):
+class INV(HL7Segment):
     """Inventory Detail (S13.4.4).
 
     Attributes
@@ -88,6 +88,9 @@ class INV(HL7Model):
         INV.20 - Target Value (CQ) O S13.4.4.20
     """
 
+    segment_id = 'INV'
+    version = '2.6'
+
     inv_1: CWE = Field(
         validation_alias=AliasChoices(
             "inv_1",
@@ -97,6 +100,7 @@ class INV(HL7Model):
         serialization_alias="INV.1",
         title="Substance Identifier",
         description="R | Item #01372 | Table 0451 - Substance identifier",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     inv_2: List[CWE] = Field(
@@ -109,6 +113,7 @@ class INV(HL7Model):
         serialization_alias="INV.2",
         title="Substance Status",
         description="R | Item #01373 | Table 0383 - Substance status",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     inv_3: Optional[CWE] = Field(
@@ -121,6 +126,7 @@ class INV(HL7Model):
         serialization_alias="INV.3",
         title="Substance Type",
         description="O | Item #01374 | Table 0384 - Substance type",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_4: Optional[CWE] = Field(
@@ -133,6 +139,7 @@ class INV(HL7Model):
         serialization_alias="INV.4",
         title="Inventory Container Identifier",
         description="O | Item #01532 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_5: Optional[CWE] = Field(
@@ -145,6 +152,7 @@ class INV(HL7Model):
         serialization_alias="INV.5",
         title="Container Carrier Identifier",
         description="O | Item #01376 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_6: Optional[CWE] = Field(
@@ -157,6 +165,7 @@ class INV(HL7Model):
         serialization_alias="INV.6",
         title="Position on Carrier",
         description="O | Item #01377 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_7: Optional[str] = Field(
@@ -169,6 +178,7 @@ class INV(HL7Model):
         serialization_alias="INV.7",
         title="Initial Quantity",
         description="O | Item #01378 | LEN:20",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_8: Optional[str] = Field(
@@ -181,6 +191,7 @@ class INV(HL7Model):
         serialization_alias="INV.8",
         title="Current Quantity",
         description="O | Item #01379 | LEN:20",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_9: Optional[str] = Field(
@@ -193,6 +204,7 @@ class INV(HL7Model):
         serialization_alias="INV.9",
         title="Available Quantity",
         description="O | Item #01380 | LEN:20",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_10: Optional[str] = Field(
@@ -205,6 +217,7 @@ class INV(HL7Model):
         serialization_alias="INV.10",
         title="Consumption Quantity",
         description="O | Item #01381 | LEN:20",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_11: Optional[CWE] = Field(
@@ -217,6 +230,7 @@ class INV(HL7Model):
         serialization_alias="INV.11",
         title="Quantity Units",
         description="O | Item #01382 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_12: Optional[str] = Field(
@@ -229,6 +243,7 @@ class INV(HL7Model):
         serialization_alias="INV.12",
         title="Expiration Date/Time",
         description="O | Item #01383 | LEN:24",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_13: Optional[str] = Field(
@@ -241,6 +256,7 @@ class INV(HL7Model):
         serialization_alias="INV.13",
         title="First Used Date/Time",
         description="O | Item #01384 | LEN:24",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_14: Optional[TQ] = Field(
@@ -253,6 +269,7 @@ class INV(HL7Model):
         serialization_alias="INV.14",
         title="On Board Stability Duration",
         description="O | Item #01385",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'TQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_15: Optional[List[CWE]] = Field(
@@ -265,6 +282,7 @@ class INV(HL7Model):
         serialization_alias="INV.15",
         title="Test/Fluid Identifier(s)",
         description="O | Item #01386 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     inv_16: Optional[str] = Field(
@@ -277,6 +295,7 @@ class INV(HL7Model):
         serialization_alias="INV.16",
         title="Manufacturer Lot Number",
         description="O | Item #01387 | LEN:200",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_17: Optional[CWE] = Field(
@@ -289,6 +308,7 @@ class INV(HL7Model):
         serialization_alias="INV.17",
         title="Manufacturer Identifier",
         description="O | Item #00286 | Table 0385 - Manufacturer identifier",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_18: Optional[CWE] = Field(
@@ -301,6 +321,7 @@ class INV(HL7Model):
         serialization_alias="INV.18",
         title="Supplier Identifier",
         description="O | Item #01389 | Table 0386 - Supplier identifier",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_19: Optional[CQ] = Field(
@@ -313,6 +334,7 @@ class INV(HL7Model):
         serialization_alias="INV.19",
         title="On Board Stability Time",
         description="O | Item #01626",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     inv_20: Optional[CQ] = Field(
@@ -325,6 +347,7 @@ class INV(HL7Model):
         serialization_alias="INV.20",
         title="Target Value",
         description="O | Item #01896",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("inv_7", "inv_8", "inv_9", "inv_10", mode='before')

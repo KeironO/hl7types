@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .MO import MO
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class DDI(HL7Model):
+class DDI(HL7Composite):
     """Daily deductible information (S2.A.15).
 
     Attributes
@@ -33,6 +33,9 @@ class DDI(HL7Model):
         DDI.3 (opt) - Number of Days (NM)
     """
 
+    datatype_id = 'DDI'
+    version = '2.8'
+
     ddi_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -42,6 +45,7 @@ class DDI(HL7Model):
         ),
         serialization_alias="DDI.1",
         title="Delay Days",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ddi_2: MO = Field(
@@ -52,6 +56,7 @@ class DDI(HL7Model):
         ),
         serialization_alias="DDI.2",
         title="Monetary Amount",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'MO', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ddi_3: Optional[str] = Field(
@@ -63,6 +68,7 @@ class DDI(HL7Model):
         ),
         serialization_alias="DDI.3",
         title="Number of Days",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ddi_1", "ddi_3", mode='before')

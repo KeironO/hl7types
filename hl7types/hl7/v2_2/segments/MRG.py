@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class MRG(HL7Model):
+class MRG(HL7Segment):
     """MERGE PATIENT INFORMATION (S3.3.8).
 
     Attributes
@@ -30,6 +30,9 @@ class MRG(HL7Model):
         MRG.4 - Prior Patient ID - External (CK) NA S3.3.8.4
     """
 
+    segment_id = 'MRG'
+    version = '2.2'
+
     mrg_1: str = Field(
         validation_alias=AliasChoices(
             "mrg_1",
@@ -39,6 +42,7 @@ class MRG(HL7Model):
         serialization_alias="MRG.1",
         title="Prior Patient ID - Internal",
         description="R | Item #00211",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mrg_2: Optional[str] = Field(
@@ -51,6 +55,7 @@ class MRG(HL7Model):
         serialization_alias="MRG.2",
         title="Prior Alternate Patient ID",
         description="NA | Item #00212",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mrg_3: Optional[str] = Field(
@@ -63,6 +68,7 @@ class MRG(HL7Model):
         serialization_alias="MRG.3",
         title="Prior Patient Account Number",
         description="NA | Item #00213 | LEN:20",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CK', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mrg_4: Optional[str] = Field(
@@ -75,6 +81,7 @@ class MRG(HL7Model):
         serialization_alias="MRG.4",
         title="Prior Patient ID - External",
         description="NA | Item #00214 | LEN:16",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CK', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

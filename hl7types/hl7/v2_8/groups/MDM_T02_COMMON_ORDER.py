@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.OBR import OBR
@@ -23,7 +23,7 @@ _OBR = OBR
 _ORC = ORC
 
 
-class MDM_T02_COMMON_ORDER(HL7Model):
+class MDM_T02_COMMON_ORDER(HL7Group):
     """HL7 v2 MDM_T02.COMMON_ORDER group.
 
     Attributes:
@@ -32,6 +32,24 @@ class MDM_T02_COMMON_ORDER(HL7Model):
         OBR (OBR): Observation Request, required
         NTE (Optional[List[NTE]]): Notes and Comments, optional
     """
+
+    group_name = 'MDM_T02.COMMON_ORDER'
+    version = '2.8'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _MDM_T02_TIMING, 2, 0, None, 'group'),
+        Member('OBR', _OBR, 3, 1, 1, 'segment'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _MDM_T02_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 1, 1, member=Member('OBR', _OBR, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

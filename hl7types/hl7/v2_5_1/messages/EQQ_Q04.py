@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DSC import DSC
 from ..segments.EQL import EQL
@@ -22,7 +22,7 @@ _MSH = MSH
 _SFT = SFT
 
 
-class EQQ_Q04(HL7Model):
+class EQQ_Q04(HL7Message):
     """HL7 v2 EQQ_Q04 message.
 
     Attributes:
@@ -31,6 +31,24 @@ class EQQ_Q04(HL7Model):
         EQL (EQL): Embedded Query Language, required
         DSC (Optional[DSC]): Continuation Pointer, optional
     """
+
+    structure_id = 'EQQ_Q04'
+    version = '2.5.1'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('EQL', _EQL, 3, 1, 1, 'segment'),
+        Member('DSC', _DSC, 4, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('EQL', _EQL, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('DSC', _DSC, 4, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

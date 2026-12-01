@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DSC import DSC
 from ..segments.ERR import ERR
@@ -35,7 +35,7 @@ _SFT = SFT
 _UAC = UAC
 
 
-class ADR_A19(HL7Model):
+class ADR_A19(HL7Message):
     """QRY/ADR -  Patient query (S3.3.19).
 
     Attributes:
@@ -50,6 +50,36 @@ class ADR_A19(HL7Model):
         QUERY_RESPONSE (List[ADR_A19_QUERY_RESPONSE]): required
         DSC (Optional[DSC]): Continuation Pointer, optional
     """
+
+    structure_id = 'ADR_A19'
+    version = '2.6'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('UAC', _UAC, 3, 0, 1, 'segment'),
+        Member('MSA', _MSA, 4, 1, 1, 'segment'),
+        Member('ERR', _ERR, 5, 0, 1, 'segment'),
+        Member('QAK', _QAK, 6, 0, 1, 'segment'),
+        Member('QRD', _QRD, 7, 1, 1, 'segment'),
+        Member('QRF', _QRF, 8, 0, 1, 'segment'),
+        Member('QUERY_RESPONSE', _ADR_A19_QUERY_RESPONSE, 9, 1, None, 'group'),
+        Member('DSC', _DSC, 10, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('UAC', _UAC, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('MSA', _MSA, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('ERR', _ERR, 5, 0, 1, 'segment')),
+            Particle('member', (1, 6), 0, 1, member=Member('QAK', _QAK, 6, 0, 1, 'segment')),
+            Particle('member', (1, 7), 1, 1, member=Member('QRD', _QRD, 7, 1, 1, 'segment')),
+            Particle('member', (1, 8), 0, 1, member=Member('QRF', _QRF, 8, 0, 1, 'segment')),
+            Particle('member', (1, 9), 1, None, member=Member('QUERY_RESPONSE', _ADR_A19_QUERY_RESPONSE, 9, 1, None, 'group')),
+            Particle('member', (1, 10), 0, 1, member=Member('DSC', _DSC, 10, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

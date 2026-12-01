@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AUT import AUT
 from ..segments.NTE import NTE
@@ -20,7 +20,7 @@ _NTE = NTE
 _PSL = PSL
 
 
-class EHC_E21_PSL_ITEM_INFO(HL7Model):
+class EHC_E21_PSL_ITEM_INFO(HL7Group):
     """HL7 v2 EHC_E21.PSL_ITEM_INFO group.
 
     Attributes:
@@ -28,6 +28,22 @@ class EHC_E21_PSL_ITEM_INFO(HL7Model):
         NTE (Optional[List[NTE]]): Notes and Comments, optional
         AUT (Optional[AUT]): Authorization Information, optional
     """
+
+    group_name = 'EHC_E21.PSL_ITEM_INFO'
+    version = '2.7'
+    declared_members = (
+        Member('PSL', _PSL, 1, 1, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+        Member('AUT', _AUT, 3, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PSL', _PSL, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('AUT', _AUT, 3, 0, 1, 'segment')),
+        )),
+    )
 
     PSL: _PSL = Field(
         title="PSL",

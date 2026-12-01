@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CQ_QUANTITY(HL7Model):
+class CQ_QUANTITY(HL7Composite):
     """Cq für mengenangaben.
 
     Attributes
@@ -24,6 +24,9 @@ class CQ_QUANTITY(HL7Model):
         CQ_QUANTITY.2 (opt) - units (ST)
     """
 
+    datatype_id = 'CQ_QUANTITY'
+    version = '2.2'
+
     cq_quantity_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -33,6 +36,7 @@ class CQ_QUANTITY(HL7Model):
         ),
         serialization_alias="CQ_QUANTITY.1",
         title="quantity",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cq_quantity_2: Optional[str] = Field(
@@ -44,6 +48,7 @@ class CQ_QUANTITY(HL7Model):
         ),
         serialization_alias="CQ_QUANTITY.2",
         title="units",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

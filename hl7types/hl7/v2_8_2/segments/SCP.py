@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -19,7 +19,7 @@ from ..datatypes.EI import EI
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class SCP(HL7Model):
+class SCP(HL7Segment):
     """Sterilizer Configuration (Anti-Microbial Devices) (S17.7.1).
 
     Attributes
@@ -49,6 +49,9 @@ class SCP(HL7Model):
         SCP.8 - Lot Control (CWE) O S17.7.1.8 | 0659 - Lot Control
     """
 
+    segment_id = 'SCP'
+    version = '2.8.2'
+
     scp_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -59,6 +62,7 @@ class SCP(HL7Model):
         serialization_alias="SCP.1",
         title="Number Of Decontamination/Sterilization Devices",
         description="O | Item #02087",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scp_2: Optional[CWE] = Field(
@@ -71,6 +75,7 @@ class SCP(HL7Model):
         serialization_alias="SCP.2",
         title="Labor Calculation Type",
         description="O | Item #02088 | Table 0651 - Labor Calculation Type",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scp_3: Optional[CWE] = Field(
@@ -83,6 +88,7 @@ class SCP(HL7Model):
         serialization_alias="SCP.3",
         title="Date Format",
         description="O | Item #02089 | Table 0653 - Date Format",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scp_4: Optional[EI] = Field(
@@ -95,6 +101,7 @@ class SCP(HL7Model):
         serialization_alias="SCP.4",
         title="Device Number",
         description="O | Item #02090",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scp_5: Optional[str] = Field(
@@ -107,6 +114,7 @@ class SCP(HL7Model):
         serialization_alias="SCP.5",
         title="Device Name",
         description="O | Item #02279",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scp_6: Optional[str] = Field(
@@ -119,6 +127,7 @@ class SCP(HL7Model):
         serialization_alias="SCP.6",
         title="Device Model Name",
         description="O | Item #02091",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scp_7: Optional[CWE] = Field(
@@ -131,6 +140,7 @@ class SCP(HL7Model):
         serialization_alias="SCP.7",
         title="Device Type",
         description="O | Item #02092 | Table 0657 - Device Type",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     scp_8: Optional[CWE] = Field(
@@ -143,6 +153,7 @@ class SCP(HL7Model):
         serialization_alias="SCP.8",
         title="Lot Control",
         description="O | Item #02093 | Table 0659 - Lot Control",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("scp_1", mode='before')

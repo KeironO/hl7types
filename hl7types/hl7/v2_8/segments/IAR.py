@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 
-class IAR(HL7Model):
+class IAR(HL7Segment):
     """allergy reaction (S3.4.8).
 
     Attributes
@@ -32,6 +32,9 @@ class IAR(HL7Model):
         IAR.4 - Management (ST) O S3.4.8.4
     """
 
+    segment_id = 'IAR'
+    version = '2.8'
+
     iar_1: CWE = Field(
         validation_alias=AliasChoices(
             "iar_1",
@@ -41,6 +44,7 @@ class IAR(HL7Model):
         serialization_alias="IAR.1",
         title="Allergy Reaction Code",
         description="R | Item #03296",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     iar_2: CWE = Field(
@@ -52,6 +56,7 @@ class IAR(HL7Model):
         serialization_alias="IAR.2",
         title="Allergy Severity Code",
         description="R | Item #03297 | Table 0128 - Allergy Severity",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     iar_3: Optional[CWE] = Field(
@@ -66,6 +71,7 @@ class IAR(HL7Model):
         description=(
             "O | Item #03298 | Table 0436 - Sensitivity to Causative Agent Code"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iar_4: Optional[str] = Field(
@@ -78,6 +84,7 @@ class IAR(HL7Model):
         serialization_alias="IAR.4",
         title="Management",
         description="O | Item #03299",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

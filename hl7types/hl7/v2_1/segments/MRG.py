@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class MRG(HL7Model):
+class MRG(HL7Segment):
     """MERGE PATIENT INFORMATION.
 
     Attributes
@@ -27,6 +27,9 @@ class MRG(HL7Model):
         MRG.3 - PRIOR PATIENT ACCOUNT NUMBER (CK) O | 0061 - CHECK DIGIT SCHEME
     """
 
+    segment_id = 'MRG'
+    version = '2.1'
+
     mrg_1: str = Field(
         validation_alias=AliasChoices(
             "mrg_1",
@@ -38,6 +41,7 @@ class MRG(HL7Model):
         description=(
             "R | Item #00576 | Table 0061 - CHECK DIGIT SCHEME | LEN:16"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CK', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mrg_2: Optional[str] = Field(
@@ -52,6 +56,7 @@ class MRG(HL7Model):
         description=(
             "O | Item #00577 | Table 0061 - CHECK DIGIT SCHEME | LEN:16"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CK', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mrg_3: Optional[str] = Field(
@@ -66,6 +71,7 @@ class MRG(HL7Model):
         description=(
             "O | Item #00578 | Table 0061 - CHECK DIGIT SCHEME | LEN:20"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CK', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

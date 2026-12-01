@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CQ import CQ
 from ..datatypes.CWE import CWE
@@ -24,7 +24,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class TQ1(HL7Model):
+class TQ1(HL7Segment):
     """Timing/Quantity (S4.5.4).
 
     Attributes
@@ -72,6 +72,9 @@ class TQ1(HL7Model):
         TQ1.14 - Total occurrences (NM) O S4.5.4.14
     """
 
+    segment_id = 'TQ1'
+    version = '2.8.2'
+
     tq1_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -82,6 +85,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.1",
         title="Set ID - TQ1",
         description="O | Item #01627 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_2: Optional[CQ] = Field(
@@ -94,6 +98,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.2",
         title="Quantity",
         description="O | Item #01628",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_3: Optional[List[RPT]] = Field(
@@ -106,6 +111,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.3",
         title="Repeat Pattern",
         description="O | Item #01629",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'RPT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     tq1_4: Optional[List[str]] = Field(
@@ -118,6 +124,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.4",
         title="Explicit Time",
         description="O | Item #01630",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     tq1_5: Optional[List[CQ]] = Field(
@@ -130,6 +137,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.5",
         title="Relative Time and Units",
         description="O | Item #01631",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     tq1_6: Optional[CQ] = Field(
@@ -142,6 +150,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.6",
         title="Service Duration",
         description="O | Item #01632",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_7: Optional[str] = Field(
@@ -154,6 +163,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.7",
         title="Start date/time",
         description="O | Item #01633",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_8: Optional[str] = Field(
@@ -166,6 +176,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.8",
         title="End date/time",
         description="O | Item #01634",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_9: Optional[List[CWE]] = Field(
@@ -178,6 +189,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.9",
         title="Priority",
         description="O | Item #01635 | Table 0485 - Extended Priority Codes",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     tq1_10: Optional[str] = Field(
@@ -190,6 +202,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.10",
         title="Condition text",
         description="O | Item #01636",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_11: Optional[str] = Field(
@@ -202,6 +215,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.11",
         title="Text instruction",
         description="O | Item #01637",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_12: Optional[str] = Field(
@@ -214,6 +228,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.12",
         title="Conjunction",
         description="C | Item #01638 | Table 0472 - TQ Conjunction ID | LEN:1",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_13: Optional[CQ] = Field(
@@ -226,6 +241,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.13",
         title="Occurrence duration",
         description="O | Item #01639",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq1_14: Optional[str] = Field(
@@ -238,6 +254,7 @@ class TQ1(HL7Model):
         serialization_alias="TQ1.14",
         title="Total occurrences",
         description="O | Item #01640",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("tq1_1", mode='before')

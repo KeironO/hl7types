@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.OM7 import OM7
 from ..segments.PRT import PRT
@@ -18,13 +18,27 @@ _OM7 = OM7
 _PRT = PRT
 
 
-class MFN_M12_MF_OBS_OTHER_ATTRIBUTES(HL7Model):
+class MFN_M12_MF_OBS_OTHER_ATTRIBUTES(HL7Group):
     """HL7 v2 MFN_M12.MF_OBS_OTHER_ATTRIBUTES group.
 
     Attributes:
         OM7 (OM7): Additional Basic Attributes, required
         PRT (Optional[List[PRT]]): Participation Information, optional
     """
+
+    group_name = 'MFN_M12.MF_OBS_OTHER_ATTRIBUTES'
+    version = '2.8.1'
+    declared_members = (
+        Member('OM7', _OM7, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OM7', _OM7, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+        )),
+    )
 
     OM7: _OM7 = Field(
         title="OM7",

@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 from .HD import HD
 
 
-class XON(HL7Model):
+class XON(HL7Composite):
     """Extended composite name and identification number for organizations (S2.A.89).
 
     Attributes
@@ -42,6 +42,9 @@ class XON(HL7Model):
         XON.10 (opt) - Organization Identifier (ST)
     """
 
+    datatype_id = 'XON'
+    version = '2.8.2'
+
     xon_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -51,6 +54,7 @@ class XON(HL7Model):
         ),
         serialization_alias="XON.1",
         title="Organization Name",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xon_2: Optional[CWE] = Field(
@@ -62,6 +66,7 @@ class XON(HL7Model):
         ),
         serialization_alias="XON.2",
         title="Organization Name Type Code",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xon_6: Optional[HD] = Field(
@@ -73,6 +78,7 @@ class XON(HL7Model):
         ),
         serialization_alias="XON.6",
         title="Assigning Authority",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xon_7: Optional[str] = Field(
@@ -85,6 +91,7 @@ class XON(HL7Model):
         ),
         serialization_alias="XON.7",
         title="Identifier Type Code",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xon_8: Optional[HD] = Field(
@@ -96,6 +103,7 @@ class XON(HL7Model):
         ),
         serialization_alias="XON.8",
         title="Assigning Facility",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xon_9: Optional[str] = Field(
@@ -108,6 +116,7 @@ class XON(HL7Model):
         ),
         serialization_alias="XON.9",
         title="Name Representation Code",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xon_10: Optional[str] = Field(
@@ -119,6 +128,7 @@ class XON(HL7Model):
         ),
         serialization_alias="XON.10",
         title="Organization Identifier",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class SPD(HL7Model):
+class SPD(HL7Composite):
     """Specialty description (S2.A.72).
 
     Attributes
@@ -34,6 +34,9 @@ class SPD(HL7Model):
         SPD.4 (opt) - Date of Certification (DT)
     """
 
+    datatype_id = 'SPD'
+    version = '2.7.1'
+
     spd_1: str = Field(
         validation_alias=AliasChoices(
             "spd_1",
@@ -42,6 +45,7 @@ class SPD(HL7Model):
         ),
         serialization_alias="SPD.1",
         title="Specialty Name",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     spd_2: Optional[str] = Field(
@@ -53,6 +57,7 @@ class SPD(HL7Model):
         ),
         serialization_alias="SPD.2",
         title="Governing Board",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spd_3: Optional[str] = Field(
@@ -65,6 +70,7 @@ class SPD(HL7Model):
         ),
         serialization_alias="SPD.3",
         title="Eligible or Certified",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spd_4: Optional[str] = Field(
@@ -76,6 +82,7 @@ class SPD(HL7Model):
         ),
         serialization_alias="SPD.4",
         title="Date of Certification",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("spd_4", mode='before')

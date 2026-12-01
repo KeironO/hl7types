@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .HD import HD
 
 
-class RP(HL7Model):
+class RP(HL7Composite):
     """Reference pointer (S2.A.66).
 
     Attributes
@@ -32,6 +32,9 @@ class RP(HL7Model):
         RP.4 (opt) - Subtype (ID)
     """
 
+    datatype_id = 'RP'
+    version = '2.8.2'
+
     rp_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -41,6 +44,7 @@ class RP(HL7Model):
         ),
         serialization_alias="RP.1",
         title="Pointer",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rp_2: Optional[HD] = Field(
@@ -52,6 +56,7 @@ class RP(HL7Model):
         ),
         serialization_alias="RP.2",
         title="Application ID",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rp_3: Optional[str] = Field(
@@ -64,6 +69,7 @@ class RP(HL7Model):
         ),
         serialization_alias="RP.3",
         title="Type of Data",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rp_4: Optional[str] = Field(
@@ -75,6 +81,7 @@ class RP(HL7Model):
         ),
         serialization_alias="RP.4",
         title="Subtype",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

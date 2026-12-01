@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTI import CTI
 from ..segments.ORC import ORC
@@ -23,7 +23,7 @@ _CTI = CTI
 _ORC = ORC
 
 
-class CCU_I20_CLINICAL_HISTORY(HL7Model):
+class CCU_I20_CLINICAL_HISTORY(HL7Group):
     """HL7 v2 CCU_I20.CLINICAL_HISTORY group.
 
     Attributes:
@@ -32,6 +32,24 @@ class CCU_I20_CLINICAL_HISTORY(HL7Model):
         ROLE_CLINICAL_HISTORY (Optional[List[CCU_I20_ROLE_CLINICAL_HISTORY]]): optional
         CTI (Optional[List[CTI]]): Clinical Trial Identification, optional
     """
+
+    group_name = 'CCU_I20.CLINICAL_HISTORY'
+    version = '2.7'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('CLINICAL_HISTORY_DETAIL', _CCU_I20_CLINICAL_HISTORY_DETAIL, 2, 0, None, 'group'),
+        Member('ROLE_CLINICAL_HISTORY', _CCU_I20_ROLE_CLINICAL_HISTORY, 3, 0, None, 'group'),
+        Member('CTI', _CTI, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('CLINICAL_HISTORY_DETAIL', _CCU_I20_CLINICAL_HISTORY_DETAIL, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, None, member=Member('ROLE_CLINICAL_HISTORY', _CCU_I20_ROLE_CLINICAL_HISTORY, 3, 0, None, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('CTI', _CTI, 4, 0, None, 'segment')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DG1 import DG1
 from ..segments.DRG import DRG
@@ -35,7 +35,7 @@ _SFT = SFT
 _UAC = UAC
 
 
-class BAR_P12(HL7Model):
+class BAR_P12(HL7Message):
     """BAR/ACK - Update Diagnosis/Procedure (S6.4.1).
 
     Attributes:
@@ -50,6 +50,36 @@ class BAR_P12(HL7Model):
         PROCEDURE (Optional[List[BAR_P12_PROCEDURE]]): optional
         OBX (Optional[OBX]): Observation/Result, optional
     """
+
+    structure_id = 'BAR_P12'
+    version = '2.7.1'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('UAC', _UAC, 3, 0, 1, 'segment'),
+        Member('EVN', _EVN, 4, 1, 1, 'segment'),
+        Member('PID', _PID, 5, 1, 1, 'segment'),
+        Member('PV1', _PV1, 6, 1, 1, 'segment'),
+        Member('DG1', _DG1, 7, 0, None, 'segment'),
+        Member('DRG', _DRG, 8, 0, 1, 'segment'),
+        Member('PROCEDURE', _BAR_P12_PROCEDURE, 9, 0, None, 'group'),
+        Member('OBX', _OBX, 10, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('UAC', _UAC, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('EVN', _EVN, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('PID', _PID, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 1, 1, member=Member('PV1', _PV1, 6, 1, 1, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('DG1', _DG1, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, 1, member=Member('DRG', _DRG, 8, 0, 1, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('PROCEDURE', _BAR_P12_PROCEDURE, 9, 0, None, 'group')),
+            Particle('member', (1, 10), 0, 1, member=Member('OBX', _OBX, 10, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.DR import DR
@@ -22,7 +22,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class EDU(HL7Model):
+class EDU(HL7Segment):
     """Educational Detail (S15.4.2).
 
     Attributes
@@ -52,6 +52,9 @@ class EDU(HL7Model):
         EDU.8 - School Address (XAD) O S15.4.2.8
     """
 
+    segment_id = 'EDU'
+    version = '2.4'
+
     edu_1: str = Field(
         validation_alias=AliasChoices(
             "edu_1",
@@ -61,6 +64,7 @@ class EDU(HL7Model):
         serialization_alias="EDU.1",
         title="Set ID - EDU",
         description="R | Item #01448 | LEN:60",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     edu_2: Optional[str] = Field(
@@ -73,6 +77,7 @@ class EDU(HL7Model):
         serialization_alias="EDU.2",
         title="Academic Degree",
         description="NA | Item #01449 | Table 0360 - Degree | LEN:10",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     edu_3: Optional[DR] = Field(
@@ -85,6 +90,7 @@ class EDU(HL7Model):
         serialization_alias="EDU.3",
         title="Academic Degree Program Date Range",
         description="O | Item #01597",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     edu_4: Optional[DR] = Field(
@@ -97,6 +103,7 @@ class EDU(HL7Model):
         serialization_alias="EDU.4",
         title="Academic Degree Program Participation Date Range",
         description="O | Item #01450",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     edu_5: Optional[str] = Field(
@@ -109,6 +116,7 @@ class EDU(HL7Model):
         serialization_alias="EDU.5",
         title="Academic Degree Granted Date",
         description="O | Item #01451 | LEN:8",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     edu_6: Optional[XON] = Field(
@@ -121,6 +129,7 @@ class EDU(HL7Model):
         serialization_alias="EDU.6",
         title="School",
         description="O | Item #01452",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     edu_7: Optional[CE] = Field(
@@ -133,6 +142,7 @@ class EDU(HL7Model):
         serialization_alias="EDU.7",
         title="School Type Code",
         description="O | Item #01453 | Table 0402 - School type",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     edu_8: Optional[XAD] = Field(
@@ -145,6 +155,7 @@ class EDU(HL7Model):
         serialization_alias="EDU.8",
         title="School Address",
         description="O | Item #01454",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("edu_1", mode='before')

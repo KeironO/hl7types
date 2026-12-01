@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ARV import ARV
 from ..segments.PID import PID
@@ -23,7 +23,7 @@ _PID = PID
 _PRT = PRT
 
 
-class ORB_O28_PATIENT(HL7Model):
+class ORB_O28_PATIENT(HL7Group):
     """HL7 v2 ORB_O28.PATIENT group.
 
     Attributes:
@@ -32,6 +32,24 @@ class ORB_O28_PATIENT(HL7Model):
         ARV (Optional[List[ARV]]): Access Restriction, optional
         ORDER (Optional[List[ORB_O28_ORDER]]): optional
     """
+
+    group_name = 'ORB_O28.PATIENT'
+    version = '2.8.2'
+    declared_members = (
+        Member('PID', _PID, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+        Member('ARV', _ARV, 3, 0, None, 'segment'),
+        Member('ORDER', _ORB_O28_ORDER, 4, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PID', _PID, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ARV', _ARV, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('ORDER', _ORB_O28_ORDER, 4, 0, None, 'group')),
+        )),
+    )
 
     PID: _PID = Field(
         title="PID",

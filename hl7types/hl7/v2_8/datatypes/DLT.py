@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .NR import NR
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class DLT(HL7Model):
+class DLT(HL7Composite):
     """Delta (S2.A.19).
 
     Attributes
@@ -36,6 +36,9 @@ class DLT(HL7Model):
         DLT.4 (opt) - Days Retained (NM)
     """
 
+    datatype_id = 'DLT'
+    version = '2.8'
+
     dlt_1: Optional[NR] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -45,6 +48,7 @@ class DLT(HL7Model):
         ),
         serialization_alias="DLT.1",
         title="Normal Range",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dlt_2: Optional[str] = Field(
@@ -56,6 +60,7 @@ class DLT(HL7Model):
         ),
         serialization_alias="DLT.2",
         title="Numeric Threshold",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dlt_3: Optional[str] = Field(
@@ -67,6 +72,7 @@ class DLT(HL7Model):
         ),
         serialization_alias="DLT.3",
         title="Change Computation",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dlt_4: Optional[str] = Field(
@@ -78,6 +84,7 @@ class DLT(HL7Model):
         ),
         serialization_alias="DLT.4",
         title="Days Retained",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("dlt_2", "dlt_4", mode='before')

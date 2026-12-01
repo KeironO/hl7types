@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.EI import EI
 from ..datatypes.XAD import XAD
@@ -23,7 +23,7 @@ _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CM0(HL7Model):
+class CM0(HL7Segment):
     """Clinical Study Master (S8.11.2).
 
     Attributes
@@ -62,6 +62,9 @@ class CM0(HL7Model):
         CM0.11 - Contact's Address (XAD) O rep S8.11.2.11
     """
 
+    segment_id = 'CM0'
+    version = '2.6'
+
     cm0_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -72,6 +75,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.1",
         title="Set ID - CM0",
         description="O | Item #01010 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm0_2: EI = Field(
@@ -83,6 +87,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.2",
         title="Sponsor Study ID",
         description="R | Item #01011",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cm0_3: Optional[List[EI]] = Field(
@@ -95,6 +100,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.3",
         title="Alternate Study ID",
         description="O | Item #01036",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 3},
     )
 
     cm0_4: str = Field(
@@ -106,6 +112,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.4",
         title="Title of Study",
         description="R | Item #01013 | LEN:300",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cm0_5: Optional[List[XCN]] = Field(
@@ -118,6 +125,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.5",
         title="Chairman of Study",
         description="O | Item #01014",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cm0_6: Optional[str] = Field(
@@ -130,6 +138,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.6",
         title="Last IRB Approval Date",
         description="O | Item #01015 | LEN:8",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm0_7: Optional[str] = Field(
@@ -142,6 +151,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.7",
         title="Total Accrual to Date",
         description="O | Item #01016 | LEN:8",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm0_8: Optional[str] = Field(
@@ -154,6 +164,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.8",
         title="Last Accrual Date",
         description="O | Item #01017 | LEN:8",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm0_9: Optional[List[XCN]] = Field(
@@ -166,6 +177,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.9",
         title="Contact for Study",
         description="O | Item #01018",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cm0_10: Optional[XTN] = Field(
@@ -178,6 +190,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.10",
         title="Contact's Telephone Number",
         description="O | Item #01019",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm0_11: Optional[List[XAD]] = Field(
@@ -190,6 +203,7 @@ class CM0(HL7Model):
         serialization_alias="CM0.11",
         title="Contact's Address",
         description="O | Item #01020",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("cm0_1", mode='before')

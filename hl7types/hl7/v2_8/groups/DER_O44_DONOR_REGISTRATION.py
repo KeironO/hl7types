@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.PV1 import PV1
@@ -18,13 +18,27 @@ _NTE = NTE
 _PV1 = PV1
 
 
-class DER_O44_DONOR_REGISTRATION(HL7Model):
+class DER_O44_DONOR_REGISTRATION(HL7Group):
     """HL7 v2 DER_O44.DONOR_REGISTRATION group.
 
     Attributes:
         PV1 (Optional[PV1]): Patient Visit, optional
         NTE (Optional[List[NTE]]): Notes and Comments, optional
     """
+
+    group_name = 'DER_O44.DONOR_REGISTRATION'
+    version = '2.8'
+    declared_members = (
+        Member('PV1', _PV1, 1, 0, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('PV1', _PV1, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+        )),
+    )
 
     PV1: Optional[_PV1] = Field(
         default=None,

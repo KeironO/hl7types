@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.OM3 import OM3
 from ..segments.OM4 import OM4
@@ -18,13 +18,27 @@ _OM3 = OM3
 _OM4 = OM4
 
 
-class MFN_M09_MF_TEST_CAT_DETAIL(HL7Model):
+class MFN_M09_MF_TEST_CAT_DETAIL(HL7Group):
     """HL7 v2 MFN_M09.MF_TEST_CAT_DETAIL group.
 
     Attributes:
         OM3 (OM3): Categorical Service/Test/Observation, required
         OM4 (Optional[List[OM4]]): Observations that Require Specimens, optional
     """
+
+    group_name = 'MFN_M09.MF_TEST_CAT_DETAIL'
+    version = '2.8.2'
+    declared_members = (
+        Member('OM3', _OM3, 1, 1, 1, 'segment'),
+        Member('OM4', _OM4, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OM3', _OM3, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('OM4', _OM4, 2, 0, None, 'segment')),
+        )),
+    )
 
     OM3: _OM3 = Field(
         title="OM3",

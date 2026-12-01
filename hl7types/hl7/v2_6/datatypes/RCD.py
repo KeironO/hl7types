@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RCD(HL7Model):
+class RCD(HL7Composite):
     """Row column definition (S2.A.61).
 
     Attributes
@@ -31,6 +31,9 @@ class RCD(HL7Model):
         RCD.3 (opt) - Maximum Column Width (NM)
     """
 
+    datatype_id = 'RCD'
+    version = '2.6'
+
     rcd_1: Optional[str] = Field(
         default=None,
         max_length=12,
@@ -41,6 +44,7 @@ class RCD(HL7Model):
         ),
         serialization_alias="RCD.1",
         title="Segment Field Name",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rcd_2: Optional[str] = Field(
@@ -53,6 +57,7 @@ class RCD(HL7Model):
         ),
         serialization_alias="RCD.2",
         title="HL7 Data Type",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rcd_3: Optional[str] = Field(
@@ -65,6 +70,7 @@ class RCD(HL7Model):
         ),
         serialization_alias="RCD.3",
         title="Maximum Column Width",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rcd_3", mode='before')

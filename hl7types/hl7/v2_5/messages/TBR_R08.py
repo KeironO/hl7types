@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DSC import DSC
 from ..segments.ERR import ERR
@@ -30,7 +30,7 @@ _RDT = RDT
 _SFT = SFT
 
 
-class TBR_R08(HL7Model):
+class TBR_R08(HL7Message):
     """HL7 v2 TBR_R08 message.
 
     Attributes:
@@ -43,6 +43,32 @@ class TBR_R08(HL7Model):
         RDT (List[RDT]): Table Row Data, required
         DSC (Optional[DSC]): Continuation Pointer, optional
     """
+
+    structure_id = 'TBR_R08'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('MSA', _MSA, 3, 1, 1, 'segment'),
+        Member('ERR', _ERR, 4, 0, 1, 'segment'),
+        Member('QAK', _QAK, 5, 1, 1, 'segment'),
+        Member('RDF', _RDF, 6, 1, 1, 'segment'),
+        Member('RDT', _RDT, 7, 1, None, 'segment'),
+        Member('DSC', _DSC, 8, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('MSA', _MSA, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('ERR', _ERR, 4, 0, 1, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('QAK', _QAK, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 1, 1, member=Member('RDF', _RDF, 6, 1, 1, 'segment')),
+            Particle('member', (1, 7), 1, None, member=Member('RDT', _RDT, 7, 1, None, 'segment')),
+            Particle('member', (1, 8), 0, 1, member=Member('DSC', _DSC, 8, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

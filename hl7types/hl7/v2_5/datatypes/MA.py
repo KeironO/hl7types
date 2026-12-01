@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class MA(HL7Model):
+class MA(HL7Composite):
     """Multiplexed array (S2.A.40).
 
     Attributes
@@ -40,6 +40,9 @@ class MA(HL7Model):
         MA.6 (opt) - Sample N From Channel N (NM)
     """
 
+    datatype_id = 'MA'
+    version = '2.5'
+
     ma_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -49,6 +52,7 @@ class MA(HL7Model):
         ),
         serialization_alias="MA.1",
         title="Sample 1 From Channel 1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ma_2: Optional[str] = Field(
@@ -60,6 +64,7 @@ class MA(HL7Model):
         ),
         serialization_alias="MA.2",
         title="Sample 1 From Channel 2",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ma_3: Optional[str] = Field(
@@ -71,6 +76,7 @@ class MA(HL7Model):
         ),
         serialization_alias="MA.3",
         title="Sample 1 From Channel N",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ma_4: Optional[str] = Field(
@@ -82,6 +88,7 @@ class MA(HL7Model):
         ),
         serialization_alias="MA.4",
         title="Sample 2 From Channel 1",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ma_5: Optional[str] = Field(
@@ -93,6 +100,7 @@ class MA(HL7Model):
         ),
         serialization_alias="MA.5",
         title="Sample 2 From Channel N",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ma_6: Optional[str] = Field(
@@ -104,6 +112,7 @@ class MA(HL7Model):
         ),
         serialization_alias="MA.6",
         title="Sample N From Channel N",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ma_1", "ma_2", "ma_3", "ma_4", "ma_5", "ma_6", mode='before')

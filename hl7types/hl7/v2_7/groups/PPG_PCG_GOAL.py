@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.GOL import GOL
 from ..segments.NTE import NTE
@@ -29,7 +29,7 @@ _PPG_PCG_PROBLEM = PPG_PCG_PROBLEM
 _VAR = VAR
 
 
-class PPG_PCG_GOAL(HL7Model):
+class PPG_PCG_GOAL(HL7Group):
     """HL7 v2 PPG_PCG.GOAL group.
 
     Attributes:
@@ -41,6 +41,30 @@ class PPG_PCG_GOAL(HL7Model):
         PROBLEM (Optional[List[PPG_PCG_PROBLEM]]): optional
         ORDER (Optional[List[PPG_PCG_ORDER]]): optional
     """
+
+    group_name = 'PPG_PCG.GOAL'
+    version = '2.7'
+    declared_members = (
+        Member('GOL', _GOL, 1, 1, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+        Member('VAR', _VAR, 3, 0, None, 'segment'),
+        Member('GOAL_ROLE', _PPG_PCG_GOAL_ROLE, 4, 0, None, 'group'),
+        Member('GOAL_OBSERVATION', _PPG_PCG_GOAL_OBSERVATION, 5, 0, None, 'group'),
+        Member('PROBLEM', _PPG_PCG_PROBLEM, 6, 0, None, 'group'),
+        Member('ORDER', _PPG_PCG_ORDER, 7, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('GOL', _GOL, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('VAR', _VAR, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('GOAL_ROLE', _PPG_PCG_GOAL_ROLE, 4, 0, None, 'group')),
+            Particle('member', (1, 5), 0, None, member=Member('GOAL_OBSERVATION', _PPG_PCG_GOAL_OBSERVATION, 5, 0, None, 'group')),
+            Particle('member', (1, 6), 0, None, member=Member('PROBLEM', _PPG_PCG_PROBLEM, 6, 0, None, 'group')),
+            Particle('member', (1, 7), 0, None, member=Member('ORDER', _PPG_PCG_ORDER, 7, 0, None, 'group')),
+        )),
+    )
 
     GOL: _GOL = Field(
         title="GOL",

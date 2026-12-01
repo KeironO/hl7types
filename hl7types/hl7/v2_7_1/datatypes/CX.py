@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 from .HD import HD
@@ -19,7 +19,7 @@ from .HD import HD
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class CX(HL7Model):
+class CX(HL7Composite):
     """Extended composite id with check digit (S2.A.14).
 
     Attributes
@@ -61,6 +61,9 @@ class CX(HL7Model):
         CX.12 (opt) - Security Check Scheme (ID)
     """
 
+    datatype_id = 'CX'
+    version = '2.7.1'
+
     cx_1: str = Field(
         validation_alias=AliasChoices(
             "cx_1",
@@ -69,6 +72,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.1",
         title="ID Number",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cx_2: Optional[str] = Field(
@@ -80,6 +84,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.2",
         title="Identifier Check Digit",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_3: Optional[str] = Field(
@@ -92,6 +97,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.3",
         title="Check Digit Scheme",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_4: Optional[HD] = Field(
@@ -103,6 +109,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.4",
         title="Assigning Authority",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_5: str = Field(
@@ -114,6 +121,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.5",
         title="Identifier Type Code",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cx_6: Optional[HD] = Field(
@@ -125,6 +133,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.6",
         title="Assigning Facility",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_7: Optional[str] = Field(
@@ -136,6 +145,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.7",
         title="Effective Date",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_8: Optional[str] = Field(
@@ -147,6 +157,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.8",
         title="Expiration Date",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_9: Optional[CWE] = Field(
@@ -158,6 +169,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.9",
         title="Assigning Jurisdiction",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_10: Optional[CWE] = Field(
@@ -169,6 +181,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.10",
         title="Assigning Agency or Department",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_11: Optional[str] = Field(
@@ -180,6 +193,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.11",
         title="Security Check",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_12: Optional[str] = Field(
@@ -192,6 +206,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.12",
         title="Security Check Scheme",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cx_7", "cx_8", mode='before')

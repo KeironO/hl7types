@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
 
-class QRF(HL7Model):
+class QRF(HL7Segment):
     """QUERY FILTER (S2.10.5).
 
     Attributes
@@ -44,6 +44,9 @@ class QRF(HL7Model):
         QRF.8 - Date / time selection qualifier (ID) NA rep S2.10.5.8 | 0158 - DATE/TIME SELECTION QUALIFIER
     """
 
+    segment_id = 'QRF'
+    version = '2.2'
+
     qrf_1: List[str] = Field(
         min_length=1,
         validation_alias=AliasChoices(
@@ -54,6 +57,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.1",
         title="Where Subject Filter",
         description="R | Item #00037 | LEN:20",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     qrf_2: Optional[TS] = Field(
@@ -66,6 +70,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.2",
         title="When data start date / time",
         description="NA | Item #00038",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrf_3: Optional[TS] = Field(
@@ -78,6 +83,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.3",
         title="When data end date / time",
         description="NA | Item #00039",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrf_4: Optional[List[str]] = Field(
@@ -90,6 +96,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.4",
         title="What User Qualifier",
         description="NA | Item #00040 | LEN:20",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_5: Optional[List[str]] = Field(
@@ -102,6 +109,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.5",
         title="Other QRY Subject Filter",
         description="NA | Item #00041 | LEN:20",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_6: Optional[List[str]] = Field(
@@ -116,6 +124,7 @@ class QRF(HL7Model):
         description=(
             "NA | Item #00042 | Table 0156 - DATE/TIME QUALIFIER | LEN:12"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_7: Optional[List[str]] = Field(
@@ -131,6 +140,7 @@ class QRF(HL7Model):
             "NA | Item #00043 | Table 0157 - WHIHC DATE/TIME STATUS QUALIFIER | "
             "LEN:12"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_8: Optional[List[str]] = Field(
@@ -146,6 +156,7 @@ class QRF(HL7Model):
             "NA | Item #00044 | Table 0158 - DATE/TIME SELECTION QUALIFIER | "
             "LEN:12"
         ),
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

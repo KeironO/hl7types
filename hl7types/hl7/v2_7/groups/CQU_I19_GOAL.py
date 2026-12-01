@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.GOL import GOL
 from ..segments.OBX import OBX
@@ -23,7 +23,7 @@ _OBX = OBX
 _VAR = VAR
 
 
-class CQU_I19_GOAL(HL7Model):
+class CQU_I19_GOAL(HL7Group):
     """HL7 v2 CQU_I19.GOAL group.
 
     Attributes:
@@ -32,6 +32,24 @@ class CQU_I19_GOAL(HL7Model):
         ROLE_GOAL (Optional[List[CQU_I19_ROLE_GOAL]]): optional
         OBX (Optional[List[OBX]]): Observation/Result, optional
     """
+
+    group_name = 'CQU_I19.GOAL'
+    version = '2.7'
+    declared_members = (
+        Member('GOL', _GOL, 1, 1, 1, 'segment'),
+        Member('VAR', _VAR, 2, 0, None, 'segment'),
+        Member('ROLE_GOAL', _CQU_I19_ROLE_GOAL, 3, 0, None, 'group'),
+        Member('OBX', _OBX, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('GOL', _GOL, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('VAR', _VAR, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ROLE_GOAL', _CQU_I19_ROLE_GOAL, 3, 0, None, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('OBX', _OBX, 4, 0, None, 'segment')),
+        )),
+    )
 
     GOL: _GOL = Field(
         title="GOL",

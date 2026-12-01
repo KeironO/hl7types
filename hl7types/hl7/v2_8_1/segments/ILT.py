@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.MO import MO
@@ -22,7 +22,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class ILT(HL7Model):
+class ILT(HL7Segment):
     """Material Lot (S17.4.8).
 
     Attributes
@@ -58,6 +58,9 @@ class ILT(HL7Model):
         ILT.10 - Inventory On Hand Quantity Unit (CWE) O S17.4.1.13
     """
 
+    segment_id = 'ILT'
+    version = '2.8.1'
+
     ilt_1: str = Field(
         validation_alias=AliasChoices(
             "ilt_1",
@@ -67,6 +70,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.1",
         title="Set Id - ILT",
         description="R | Item #02086 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ilt_2: str = Field(
@@ -78,6 +82,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.2",
         title="Inventory Lot Number",
         description="R | Item #01800",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ilt_3: Optional[str] = Field(
@@ -90,6 +95,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.3",
         title="Inventory Expiration Date",
         description="O | Item #01801",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ilt_4: Optional[str] = Field(
@@ -102,6 +108,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.4",
         title="Inventory Received Date",
         description="O | Item #01804",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ilt_5: Optional[str] = Field(
@@ -114,6 +121,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.5",
         title="Inventory Received Quantity",
         description="O | Item #01805",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ilt_6: Optional[CWE] = Field(
@@ -126,6 +134,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.6",
         title="Inventory Received Quantity Unit",
         description="O | Item #01806",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ilt_7: Optional[MO] = Field(
@@ -138,6 +147,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.7",
         title="Inventory Received Item Cost",
         description="O | Item #01807",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ilt_8: Optional[str] = Field(
@@ -150,6 +160,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.8",
         title="Inventory On Hand Date",
         description="O | Item #01808",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ilt_9: Optional[str] = Field(
@@ -162,6 +173,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.9",
         title="Inventory On Hand Quantity",
         description="O | Item #01809",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ilt_10: Optional[CWE] = Field(
@@ -174,6 +186,7 @@ class ILT(HL7Model):
         serialization_alias="ILT.10",
         title="Inventory On Hand Quantity Unit",
         description="O | Item #01810",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ilt_1", mode='before')

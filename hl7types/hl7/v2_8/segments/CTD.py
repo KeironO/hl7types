@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.PL import PL
@@ -19,7 +19,7 @@ from ..datatypes.XPN import XPN
 from ..datatypes.XTN import XTN
 
 
-class CTD(HL7Model):
+class CTD(HL7Segment):
     """Contact Data (S11.8.4).
 
     Attributes
@@ -46,6 +46,9 @@ class CTD(HL7Model):
         CTD.7 - Contact Identifiers (PLN) O rep S11.8.4.7 | 0338 - Practitioner ID Number Type
     """
 
+    segment_id = 'CTD'
+    version = '2.8'
+
     ctd_1: List[CWE] = Field(
         min_length=1,
         validation_alias=AliasChoices(
@@ -56,6 +59,7 @@ class CTD(HL7Model):
         serialization_alias="CTD.1",
         title="Contact Role",
         description="R | Item #00196 | Table 0131 - Contact Role",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     ctd_2: Optional[List[XPN]] = Field(
@@ -68,6 +72,7 @@ class CTD(HL7Model):
         serialization_alias="CTD.2",
         title="Contact Name",
         description="O | Item #01165",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'XPN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ctd_3: Optional[List[XAD]] = Field(
@@ -80,6 +85,7 @@ class CTD(HL7Model):
         serialization_alias="CTD.3",
         title="Contact Address",
         description="O | Item #01166",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ctd_4: Optional[PL] = Field(
@@ -92,6 +98,7 @@ class CTD(HL7Model):
         serialization_alias="CTD.4",
         title="Contact Location",
         description="O | Item #01167",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ctd_5: Optional[List[XTN]] = Field(
@@ -104,6 +111,7 @@ class CTD(HL7Model):
         serialization_alias="CTD.5",
         title="Contact Communication Information",
         description="O | Item #01168",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ctd_6: Optional[CWE] = Field(
@@ -118,6 +126,7 @@ class CTD(HL7Model):
         description=(
             "O | Item #00684 | Table 0185 - Preferred Method of Contact"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ctd_7: Optional[List[PLN]] = Field(
@@ -132,6 +141,7 @@ class CTD(HL7Model):
         description=(
             "O | Item #01171 | Table 0338 - Practitioner ID Number Type"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'PLN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

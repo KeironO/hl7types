@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 from .EI import EI
@@ -22,7 +22,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class XAD(HL7Model):
+class XAD(HL7Composite):
     """Extended address (S2.A.86).
 
     Attributes
@@ -94,6 +94,9 @@ class XAD(HL7Model):
         XAD.23 (opt) - Address Identifier (EI)
     """
 
+    datatype_id = 'XAD'
+    version = '2.7.1'
+
     xad_1: Optional[SAD] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -103,6 +106,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.1",
         title="Street Address",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_2: Optional[str] = Field(
@@ -114,6 +118,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.2",
         title="Other Designation",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_3: Optional[str] = Field(
@@ -125,6 +130,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.3",
         title="City",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_4: Optional[str] = Field(
@@ -136,6 +142,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.4",
         title="State or Province",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_5: Optional[str] = Field(
@@ -147,6 +154,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.5",
         title="Zip or Postal Code",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_6: Optional[str] = Field(
@@ -159,6 +167,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.6",
         title="Country",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_7: Optional[str] = Field(
@@ -171,6 +180,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.7",
         title="Address Type",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_8: Optional[str] = Field(
@@ -182,6 +192,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.8",
         title="Other Geographic Designation",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_9: Optional[CWE] = Field(
@@ -193,6 +204,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.9",
         title="County/Parish Code",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_10: Optional[CWE] = Field(
@@ -204,6 +216,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.10",
         title="Census Tract",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_11: Optional[str] = Field(
@@ -216,6 +229,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.11",
         title="Address Representation Code",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_13: Optional[str] = Field(
@@ -227,6 +241,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.13",
         title="Effective Date",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_14: Optional[str] = Field(
@@ -238,6 +253,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.14",
         title="Expiration Date",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_15: Optional[CWE] = Field(
@@ -249,6 +265,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.15",
         title="Expiration Reason",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_16: Optional[str] = Field(
@@ -261,6 +278,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.16",
         title="Temporary Indicator",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_17: Optional[str] = Field(
@@ -273,6 +291,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.17",
         title="Bad Address Indicator",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_18: Optional[str] = Field(
@@ -285,6 +304,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.18",
         title="Address Usage",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_19: Optional[str] = Field(
@@ -296,6 +316,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.19",
         title="Addressee",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_20: Optional[str] = Field(
@@ -307,6 +328,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.20",
         title="Comment",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_21: Optional[str] = Field(
@@ -318,6 +340,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.21",
         title="Preference Order",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_22: Optional[CWE] = Field(
@@ -329,6 +352,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.22",
         title="Protection Code",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_23: Optional[EI] = Field(
@@ -340,6 +364,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.23",
         title="Address Identifier",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("xad_13", "xad_14", mode='before')

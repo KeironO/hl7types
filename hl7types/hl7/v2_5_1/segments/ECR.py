@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 
 
-class ECR(HL7Model):
+class ECR(HL7Segment):
     """Equipment Command Response (S13.4.6).
 
     Attributes
@@ -30,6 +30,9 @@ class ECR(HL7Model):
         ECR.3 - Command Response Parameters (TX) O rep S13.4.6.3
     """
 
+    segment_id = 'ECR'
+    version = '2.5.1'
+
     ecr_1: CE = Field(
         validation_alias=AliasChoices(
             "ecr_1",
@@ -39,6 +42,7 @@ class ECR(HL7Model):
         serialization_alias="ECR.1",
         title="Command Response",
         description="R | Item #01395 | Table 0387 - Command response",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ecr_2: TS = Field(
@@ -50,6 +54,7 @@ class ECR(HL7Model):
         serialization_alias="ECR.2",
         title="Date/Time Completed",
         description="R | Item #01396",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ecr_3: Optional[List[str]] = Field(
@@ -62,6 +67,7 @@ class ECR(HL7Model):
         serialization_alias="ECR.3",
         title="Command Response Parameters",
         description="O | Item #01397",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

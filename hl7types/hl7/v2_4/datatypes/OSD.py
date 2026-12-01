@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OSD(HL7Model):
+class OSD(HL7Composite):
     """Order sequence (S4).
 
     Attributes
@@ -55,6 +55,9 @@ class OSD(HL7Model):
         OSD.11 (opt) - filler order number: universal ID type (ID)
     """
 
+    datatype_id = 'OSD'
+    version = '2.4'
+
     osd_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -64,6 +67,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.1",
         title="sequence/results flag",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_2: Optional[str] = Field(
@@ -75,6 +79,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.2",
         title="placer order number: entity identifier",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_3: Optional[str] = Field(
@@ -86,6 +91,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.3",
         title="placer order number: namespace ID",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_4: Optional[str] = Field(
@@ -97,6 +103,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.4",
         title="filler order number: entity identifier",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_5: Optional[str] = Field(
@@ -108,6 +115,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.5",
         title="filler order number: namespace ID",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_6: Optional[str] = Field(
@@ -119,6 +127,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.6",
         title="sequence condition value",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_7: Optional[str] = Field(
@@ -130,6 +139,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.7",
         title="maximum number of repeats",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_8: Optional[str] = Field(
@@ -141,6 +151,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.8",
         title="placer order number: universal ID",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_9: Optional[str] = Field(
@@ -152,6 +163,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.9",
         title="placer order number; universal ID type",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_10: Optional[str] = Field(
@@ -163,6 +175,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.10",
         title="filler order number: universal ID",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osd_11: Optional[str] = Field(
@@ -174,6 +187,7 @@ class OSD(HL7Model):
         ),
         serialization_alias="OSD.11",
         title="filler order number: universal ID type",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("osd_7", mode='before')

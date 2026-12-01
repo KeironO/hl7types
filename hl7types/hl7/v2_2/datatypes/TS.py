@@ -11,13 +11,13 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 _RE_TS_PRE25 = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d[0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class TS(HL7Model):
+class TS(HL7Composite):
     """Time stamp (S2.4.5.7).
 
     Attributes
@@ -29,6 +29,9 @@ class TS(HL7Model):
         TS.2 (opt) - degree of precision (ST)
     """
 
+    datatype_id = 'TS'
+    version = '2.2'
+
     ts_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -38,6 +41,7 @@ class TS(HL7Model):
         ),
         serialization_alias="TS.1",
         title="time of an event",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ts_2: Optional[str] = Field(
@@ -49,6 +53,7 @@ class TS(HL7Model):
         ),
         serialization_alias="TS.2",
         title="degree of precision",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ts_1", mode='before')

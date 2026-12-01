@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -20,7 +20,7 @@ from ..datatypes.DR import DR
 _RE_SI = re.compile(r'\d*')
 
 
-class ARV(HL7Model):
+class ARV(HL7Segment):
     """Access Restriction (S3.4.14).
 
     Attributes
@@ -44,6 +44,9 @@ class ARV(HL7Model):
         ARV.6 - Access Restriction Date Range (DR) O S3.4.14.6
     """
 
+    segment_id = 'ARV'
+    version = '2.7.1'
+
     arv_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -54,6 +57,7 @@ class ARV(HL7Model):
         serialization_alias="ARV.1",
         title="Set ID",
         description="O | Item #02143 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     arv_2: CNE = Field(
@@ -65,6 +69,7 @@ class ARV(HL7Model):
         serialization_alias="ARV.2",
         title="Access Restriction Action Code",
         description="R | Item #02144 | Table 0206 - Segment action code",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     arv_3: CWE = Field(
@@ -76,6 +81,7 @@ class ARV(HL7Model):
         serialization_alias="ARV.3",
         title="Access Restriction Value",
         description="R | Item #02145 | Table 0717 - Access Restriction Value",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     arv_4: Optional[List[CWE]] = Field(
@@ -90,6 +96,7 @@ class ARV(HL7Model):
         description=(
             "O | Item #02146 | Table 0719 - Access Restriction Reason Code"
         ),
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     arv_5: Optional[List[str]] = Field(
@@ -102,6 +109,7 @@ class ARV(HL7Model):
         serialization_alias="ARV.5",
         title="Special Access Restriction Instructions",
         description="O | Item #02147",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     arv_6: Optional[DR] = Field(
@@ -114,6 +122,7 @@ class ARV(HL7Model):
         serialization_alias="ARV.6",
         title="Access Restriction Date Range",
         description="O | Item #02148",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("arv_1", mode='before')

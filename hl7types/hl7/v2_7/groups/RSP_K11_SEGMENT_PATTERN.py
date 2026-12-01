@@ -9,15 +9,27 @@ from __future__ import annotations
 
 from typing import Any
 from pydantic import ConfigDict
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 
-class RSP_K11_SEGMENT_PATTERN(HL7Model):
+class RSP_K11_SEGMENT_PATTERN(HL7Group):
     """HL7 v2 RSP_K11.SEGMENT_PATTERN group.
 
     Attributes:
         anyhl7segment (Any): required
     """
+
+    group_name = 'RSP_K11.SEGMENT_PATTERN'
+    version = '2.7'
+    declared_members = (
+        Member('anyhl7segment', None, 1, 1, 1, 'wildcard'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('anyhl7segment', None, 1, 1, 1, 'wildcard')),
+        )),
+    )
 
     anyhl7segment: Any
 

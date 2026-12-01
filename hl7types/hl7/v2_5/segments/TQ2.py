@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CQ import CQ
 from ..datatypes.EI import EI
@@ -20,7 +20,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class TQ2(HL7Model):
+class TQ2(HL7Segment):
     """Timing/Quantity Relationship (S4.5.5).
 
     Attributes
@@ -56,6 +56,9 @@ class TQ2(HL7Model):
         TQ2.10 - Special Service Request Relationship (ID) C S4.5.5.10 | 0506 - Service Request Relationship
     """
 
+    segment_id = 'TQ2'
+    version = '2.5'
+
     tq2_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -66,6 +69,7 @@ class TQ2(HL7Model):
         serialization_alias="TQ2.1",
         title="Set ID - TQ2",
         description="O | Item #01648 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq2_2: Optional[str] = Field(
@@ -80,6 +84,7 @@ class TQ2(HL7Model):
         description=(
             "O | Item #01649 | Table 0503 - Sequence/Results Flag | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq2_3: Optional[List[EI]] = Field(
@@ -92,6 +97,7 @@ class TQ2(HL7Model):
         serialization_alias="TQ2.3",
         title="Related Placer Number",
         description="C | Item #01650",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     tq2_4: Optional[List[EI]] = Field(
@@ -104,6 +110,7 @@ class TQ2(HL7Model):
         serialization_alias="TQ2.4",
         title="Related Filler Number",
         description="C | Item #01651",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     tq2_5: Optional[List[EI]] = Field(
@@ -116,6 +123,7 @@ class TQ2(HL7Model):
         serialization_alias="TQ2.5",
         title="Related Placer Group Number",
         description="C | Item #01652",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     tq2_6: Optional[str] = Field(
@@ -130,6 +138,7 @@ class TQ2(HL7Model):
         description=(
             "C | Item #01653 | Table 0504 - Sequence Condition Code | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq2_7: Optional[str] = Field(
@@ -144,6 +153,7 @@ class TQ2(HL7Model):
         description=(
             "C | Item #01654 | Table 0505 - Cyclic Entry/Exit Indicator | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq2_8: Optional[CQ] = Field(
@@ -156,6 +166,7 @@ class TQ2(HL7Model):
         serialization_alias="TQ2.8",
         title="Sequence Condition Time Interval",
         description="O | Item #01655",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq2_9: Optional[str] = Field(
@@ -168,6 +179,7 @@ class TQ2(HL7Model):
         serialization_alias="TQ2.9",
         title="Cyclic Group Maximum Number of Repeats",
         description="O | Item #01656 | LEN:10",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tq2_10: Optional[str] = Field(
@@ -182,6 +194,7 @@ class TQ2(HL7Model):
         description=(
             "C | Item #01657 | Table 0506 - Service Request Relationship | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("tq2_1", mode='before')

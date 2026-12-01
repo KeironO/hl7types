@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.RGS import RGS
 
@@ -25,7 +25,7 @@ _SQM_S25_PERSONNEL_RESOURCE = SQM_S25_PERSONNEL_RESOURCE
 _SQM_S25_SERVICE = SQM_S25_SERVICE
 
 
-class SQM_S25_RESOURCES(HL7Model):
+class SQM_S25_RESOURCES(HL7Group):
     """HL7 v2 SQM_S25.RESOURCES group.
 
     Attributes:
@@ -35,6 +35,26 @@ class SQM_S25_RESOURCES(HL7Model):
         PERSONNEL_RESOURCE (Optional[List[SQM_S25_PERSONNEL_RESOURCE]]): optional
         LOCATION_RESOURCE (Optional[List[SQM_S25_LOCATION_RESOURCE]]): optional
     """
+
+    group_name = 'SQM_S25.RESOURCES'
+    version = '2.3.1'
+    declared_members = (
+        Member('RGS', _RGS, 1, 1, 1, 'segment'),
+        Member('SERVICE', _SQM_S25_SERVICE, 2, 0, None, 'group'),
+        Member('GENERAL_RESOURCE', _SQM_S25_GENERAL_RESOURCE, 3, 0, None, 'group'),
+        Member('PERSONNEL_RESOURCE', _SQM_S25_PERSONNEL_RESOURCE, 4, 0, None, 'group'),
+        Member('LOCATION_RESOURCE', _SQM_S25_LOCATION_RESOURCE, 5, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('RGS', _RGS, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SERVICE', _SQM_S25_SERVICE, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, None, member=Member('GENERAL_RESOURCE', _SQM_S25_GENERAL_RESOURCE, 3, 0, None, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('PERSONNEL_RESOURCE', _SQM_S25_PERSONNEL_RESOURCE, 4, 0, None, 'group')),
+            Particle('member', (1, 5), 0, None, member=Member('LOCATION_RESOURCE', _SQM_S25_LOCATION_RESOURCE, 5, 0, None, 'group')),
+        )),
+    )
 
     RGS: _RGS = Field(
         title="RGS",

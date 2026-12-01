@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 from ..datatypes.XCN import XCN
 
 
-class URD(HL7Model):
+class URD(HL7Segment):
     """Results/update Definition (S5.10.5.6).
 
     Attributes
@@ -43,6 +43,9 @@ class URD(HL7Model):
         URD.7 - R/U Results Level (ID) O S5.10.5.6.7 | 0108 - Query results level
     """
 
+    segment_id = 'URD'
+    version = '2.5'
+
     urd_1: Optional[TS] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -53,6 +56,7 @@ class URD(HL7Model):
         serialization_alias="URD.1",
         title="R/U Date/Time",
         description="O | Item #00045",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     urd_2: Optional[str] = Field(
@@ -65,6 +69,7 @@ class URD(HL7Model):
         serialization_alias="URD.2",
         title="Report Priority",
         description="O | Item #00046 | Table 0109 - Report priority | LEN:1",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     urd_3: List[XCN] = Field(
@@ -77,6 +82,7 @@ class URD(HL7Model):
         serialization_alias="URD.3",
         title="R/U Who Subject Definition",
         description="R | Item #00047",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     urd_4: Optional[List[CE]] = Field(
@@ -89,6 +95,7 @@ class URD(HL7Model):
         serialization_alias="URD.4",
         title="R/U What Subject Definition",
         description="O | Item #00048 | Table 0048 - What subject filter",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     urd_5: Optional[List[CE]] = Field(
@@ -101,6 +108,7 @@ class URD(HL7Model):
         serialization_alias="URD.5",
         title="R/U What Department Code",
         description="O | Item #00049",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     urd_6: Optional[List[str]] = Field(
@@ -113,6 +121,7 @@ class URD(HL7Model):
         serialization_alias="URD.6",
         title="R/U Display/Print Locations",
         description="O | Item #00050 | LEN:20",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     urd_7: Optional[str] = Field(
@@ -127,6 +136,7 @@ class URD(HL7Model):
         description=(
             "O | Item #00051 | Table 0108 - Query results level | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

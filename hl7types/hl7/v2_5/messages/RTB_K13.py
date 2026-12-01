@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DSC import DSC
 from ..segments.ERR import ERR
@@ -31,7 +31,7 @@ _RTB_K13_ROW_DEFINITION = RTB_K13_ROW_DEFINITION
 _SFT = SFT
 
 
-class RTB_K13(HL7Model):
+class RTB_K13(HL7Message):
     """RTB - Tabular response in response to QBP^Q13 (S4.6.2).
 
     Attributes:
@@ -44,6 +44,32 @@ class RTB_K13(HL7Model):
         ROW_DEFINITION (Optional[RTB_K13_ROW_DEFINITION]): optional
         DSC (Optional[DSC]): Continuation Pointer, optional
     """
+
+    structure_id = 'RTB_K13'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('MSA', _MSA, 3, 1, 1, 'segment'),
+        Member('ERR', _ERR, 4, 0, 1, 'segment'),
+        Member('QAK', _QAK, 5, 1, 1, 'segment'),
+        Member('QPD', _QPD, 6, 1, 1, 'segment'),
+        Member('ROW_DEFINITION', _RTB_K13_ROW_DEFINITION, 7, 0, 1, 'group'),
+        Member('DSC', _DSC, 8, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('MSA', _MSA, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('ERR', _ERR, 4, 0, 1, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('QAK', _QAK, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 1, 1, member=Member('QPD', _QPD, 6, 1, 1, 'segment')),
+            Particle('member', (1, 7), 0, 1, member=Member('ROW_DEFINITION', _RTB_K13_ROW_DEFINITION, 7, 0, 1, 'group')),
+            Particle('member', (1, 8), 0, 1, member=Member('DSC', _DSC, 8, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

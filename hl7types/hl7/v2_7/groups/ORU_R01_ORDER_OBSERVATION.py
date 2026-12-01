@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTD import CTD
 from ..segments.CTI import CTI
@@ -35,7 +35,7 @@ _ORU_R01_TIMING_QTY = ORU_R01_TIMING_QTY
 _PRT = PRT
 
 
-class ORU_R01_ORDER_OBSERVATION(HL7Model):
+class ORU_R01_ORDER_OBSERVATION(HL7Group):
     """HL7 v2 ORU_R01.ORDER_OBSERVATION group.
 
     Attributes:
@@ -50,6 +50,36 @@ class ORU_R01_ORDER_OBSERVATION(HL7Model):
         CTI (Optional[List[CTI]]): Clinical Trial Identification, optional
         SPECIMEN (Optional[List[ORU_R01_SPECIMEN]]): optional
     """
+
+    group_name = 'ORU_R01.ORDER_OBSERVATION'
+    version = '2.7'
+    declared_members = (
+        Member('ORC', _ORC, 1, 0, 1, 'segment'),
+        Member('OBR', _OBR, 2, 1, 1, 'segment'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('PRT', _PRT, 4, 0, None, 'segment'),
+        Member('TIMING_QTY', _ORU_R01_TIMING_QTY, 5, 0, None, 'group'),
+        Member('CTD', _CTD, 6, 0, 1, 'segment'),
+        Member('OBSERVATION', _ORU_R01_OBSERVATION, 7, 0, None, 'group'),
+        Member('FT1', _FT1, 8, 0, None, 'segment'),
+        Member('CTI', _CTI, 9, 0, None, 'segment'),
+        Member('SPECIMEN', _ORU_R01_SPECIMEN, 10, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('ORC', _ORC, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('OBR', _OBR, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('PRT', _PRT, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('TIMING_QTY', _ORU_R01_TIMING_QTY, 5, 0, None, 'group')),
+            Particle('member', (1, 6), 0, 1, member=Member('CTD', _CTD, 6, 0, 1, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('OBSERVATION', _ORU_R01_OBSERVATION, 7, 0, None, 'group')),
+            Particle('member', (1, 8), 0, None, member=Member('FT1', _FT1, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('CTI', _CTI, 9, 0, None, 'segment')),
+            Particle('member', (1, 10), 0, None, member=Member('SPECIMEN', _ORU_R01_SPECIMEN, 10, 0, None, 'group')),
+        )),
+    )
 
     ORC: Optional[_ORC] = Field(
         default=None,

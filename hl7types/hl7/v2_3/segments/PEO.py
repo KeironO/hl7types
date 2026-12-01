@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
@@ -18,7 +18,7 @@ from ..datatypes.XPN import XPN
 from ..datatypes.XTN import XTN
 
 
-class PEO(HL7Model):
+class PEO(HL7Segment):
     """Product Experience Observation (S7.11.2).
 
     Attributes
@@ -99,6 +99,9 @@ class PEO(HL7Model):
         PEO.25 - Primary Observer’s Identity May Be Divulged (ID) O S7.11.2.25 | 0243 - Identity may be Divulged
     """
 
+    segment_id = 'PEO'
+    version = '2.3'
+
     peo_1: Optional[List[CE]] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -109,6 +112,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.1",
         title="Event Identifiers Used",
         description="O | Item #01073",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_2: Optional[List[CE]] = Field(
@@ -121,6 +125,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.2",
         title="Event Symptom/Diagnosis Code",
         description="O | Item #01074",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_3: TS = Field(
@@ -132,6 +137,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.3",
         title="Event Onset Date/Time",
         description="R | Item #01075",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     peo_4: Optional[TS] = Field(
@@ -144,6 +150,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.4",
         title="Event Exacerbation Date/Time",
         description="O | Item #01076",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_5: Optional[TS] = Field(
@@ -156,6 +163,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.5",
         title="Event Improved Date/Time",
         description="O | Item #01077",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_6: Optional[TS] = Field(
@@ -168,6 +176,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.6",
         title="Event Ended Data/Time",
         description="O | Item #01078",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_7: Optional[XAD] = Field(
@@ -180,6 +189,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.7",
         title="Event Location Occurred Address",
         description="O | Item #01079",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_8: Optional[List[str]] = Field(
@@ -194,6 +204,7 @@ class PEO(HL7Model):
         description=(
             "O | Item #01080 | Table 0237 - Event Qualification | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_9: Optional[str] = Field(
@@ -206,6 +217,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.9",
         title="Event Serious",
         description="O | Item #01081 | Table 0238 - Event Seriousness | LEN:1",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_10: Optional[str] = Field(
@@ -218,6 +230,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.10",
         title="Event Expected",
         description="O | Item #01082 | Table 0239 - Event Expected | LEN:1",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_11: Optional[List[str]] = Field(
@@ -230,6 +243,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.11",
         title="Event Outcome",
         description="O | Item #01083 | Table 0240 - Event Consequence | LEN:1",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_12: Optional[str] = Field(
@@ -242,6 +256,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.12",
         title="Patient Outcome",
         description="O | Item #01084 | Table 0241 - Patient Outcome | LEN:1",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_13: Optional[List[str]] = Field(
@@ -254,6 +269,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.13",
         title="Event Description From Others",
         description="O | Item #01085",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_14: Optional[List[str]] = Field(
@@ -266,6 +282,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.14",
         title="Event From Original Reporter",
         description="O | Item #01086",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_15: Optional[List[str]] = Field(
@@ -278,6 +295,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.15",
         title="Event Description From Patient",
         description="O | Item #01087",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_16: Optional[List[str]] = Field(
@@ -290,6 +308,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.16",
         title="Event Description From Practitioner",
         description="O | Item #01088",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_17: Optional[List[str]] = Field(
@@ -302,6 +321,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.17",
         title="Event Description From Autopsy",
         description="O | Item #01089",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_18: Optional[List[CE]] = Field(
@@ -314,6 +334,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.18",
         title="Cause Of Death",
         description="O | Item #01090",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_19: Optional[XPN] = Field(
@@ -326,6 +347,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.19",
         title="Primary Observer Name",
         description="O | Item #01091",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'XPN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_20: Optional[List[XAD]] = Field(
@@ -338,6 +360,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.20",
         title="Primary Observer Address",
         description="O | Item #01092",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_21: Optional[List[XTN]] = Field(
@@ -350,6 +373,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.21",
         title="Primary Observer Telephone",
         description="O | Item #01093",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     peo_22: Optional[str] = Field(
@@ -365,6 +389,7 @@ class PEO(HL7Model):
             "O | Item #01094 | Table 0242 - Primary Observer's Qualification | "
             "LEN:1"
         ),
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_23: Optional[str] = Field(
@@ -380,6 +405,7 @@ class PEO(HL7Model):
             "O | Item #01095 | Table 0242 - Primary Observer's Qualification | "
             "LEN:1"
         ),
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_24: Optional[TS] = Field(
@@ -392,6 +418,7 @@ class PEO(HL7Model):
         serialization_alias="PEO.24",
         title="Primary Observer Aware Date/Time",
         description="O | Item #01096",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     peo_25: Optional[str] = Field(
@@ -406,6 +433,7 @@ class PEO(HL7Model):
         description=(
             "O | Item #01097 | Table 0243 - Identity may be Divulged | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

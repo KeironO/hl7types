@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DSC import DSC
 from ..segments.ERR import ERR
@@ -27,7 +27,7 @@ _QAK = QAK
 _SQR_S25_SCHEDULE = SQR_S25_SCHEDULE
 
 
-class SQR_S25(HL7Model):
+class SQR_S25(HL7Message):
     """SQM/SQR - Schedule query message and response (S10.5.3).
 
     Attributes:
@@ -38,6 +38,28 @@ class SQR_S25(HL7Model):
         SCHEDULE (Optional[List[SQR_S25_SCHEDULE]]): optional
         DSC (Optional[DSC]): Continuation Pointer, optional
     """
+
+    structure_id = 'SQR_S25'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('MSA', _MSA, 2, 1, 1, 'segment'),
+        Member('ERR', _ERR, 3, 0, None, 'segment'),
+        Member('QAK', _QAK, 4, 1, 1, 'segment'),
+        Member('SCHEDULE', _SQR_S25_SCHEDULE, 5, 0, None, 'group'),
+        Member('DSC', _DSC, 6, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('MSA', _MSA, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ERR', _ERR, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('QAK', _QAK, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('SCHEDULE', _SQR_S25_SCHEDULE, 5, 0, None, 'group')),
+            Particle('member', (1, 6), 0, 1, member=Member('DSC', _DSC, 6, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

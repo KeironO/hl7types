@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
 
-class URS(HL7Model):
+class URS(HL7Segment):
     """UNSOLICITED SELECTION (S2.10.7).
 
     Attributes
@@ -44,6 +44,9 @@ class URS(HL7Model):
         URS.8 - R/U date / time selection qualifier (ID) NA rep S2.10.7.8 | 0158 - DATE/TIME SELECTION QUALIFIER
     """
 
+    segment_id = 'URS'
+    version = '2.2'
+
     urs_1: List[str] = Field(
         min_length=1,
         validation_alias=AliasChoices(
@@ -54,6 +57,7 @@ class URS(HL7Model):
         serialization_alias="URS.1",
         title="R/U Where Subject Definition",
         description="R | Item #00052 | LEN:20",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     urs_2: Optional[TS] = Field(
@@ -66,6 +70,7 @@ class URS(HL7Model):
         serialization_alias="URS.2",
         title="R/U when data start date / time",
         description="NA | Item #00053",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     urs_3: Optional[TS] = Field(
@@ -78,6 +83,7 @@ class URS(HL7Model):
         serialization_alias="URS.3",
         title="R/U when data end date / time",
         description="NA | Item #00054",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     urs_4: Optional[List[str]] = Field(
@@ -90,6 +96,7 @@ class URS(HL7Model):
         serialization_alias="URS.4",
         title="R/U What User Qualifier",
         description="NA | Item #00055 | LEN:20",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     urs_5: Optional[List[str]] = Field(
@@ -102,6 +109,7 @@ class URS(HL7Model):
         serialization_alias="URS.5",
         title="R/U Other Results Subject Definition",
         description="NA | Item #00056 | LEN:20",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     urs_6: Optional[List[str]] = Field(
@@ -116,6 +124,7 @@ class URS(HL7Model):
         description=(
             "NA | Item #00057 | Table 0156 - DATE/TIME QUALIFIER | LEN:12"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     urs_7: Optional[List[str]] = Field(
@@ -131,6 +140,7 @@ class URS(HL7Model):
             "NA | Item #00058 | Table 0157 - WHIHC DATE/TIME STATUS QUALIFIER | "
             "LEN:12"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     urs_8: Optional[List[str]] = Field(
@@ -146,6 +156,7 @@ class URS(HL7Model):
             "NA | Item #00059 | Table 0158 - DATE/TIME SELECTION QUALIFIER | "
             "LEN:12"
         ),
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

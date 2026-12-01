@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class QAK(HL7Model):
+class QAK(HL7Segment):
     """Query Acknowledgment (S5.5.2).
 
     Attributes
@@ -42,6 +42,9 @@ class QAK(HL7Model):
         QAK.6 - Hits remaining (NM) O S5.5.2.6
     """
 
+    segment_id = 'QAK'
+    version = '2.8'
+
     qak_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -52,6 +55,7 @@ class QAK(HL7Model):
         serialization_alias="QAK.1",
         title="Query Tag",
         description="C | Item #00696",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qak_2: Optional[str] = Field(
@@ -66,6 +70,7 @@ class QAK(HL7Model):
         description=(
             "O | Item #00708 | Table 0208 - Query Response Status | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qak_3: Optional[CWE] = Field(
@@ -78,6 +83,7 @@ class QAK(HL7Model):
         serialization_alias="QAK.3",
         title="Message Query Name",
         description="O | Item #01375 | Table 0471 - Query Name",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qak_4: Optional[str] = Field(
@@ -90,6 +96,7 @@ class QAK(HL7Model):
         serialization_alias="QAK.4",
         title="Hit Count Total",
         description="O | Item #01434",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qak_5: Optional[str] = Field(
@@ -102,6 +109,7 @@ class QAK(HL7Model):
         serialization_alias="QAK.5",
         title="This payload",
         description="O | Item #01622",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qak_6: Optional[str] = Field(
@@ -114,6 +122,7 @@ class QAK(HL7Model):
         serialization_alias="QAK.6",
         title="Hits remaining",
         description="O | Item #01623",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("qak_4", "qak_5", "qak_6", mode='before')

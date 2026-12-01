@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 from .CNN import CNN
 from .HD import HD
@@ -20,7 +20,7 @@ from .HD import HD
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class NDL(HL7Model):
+class NDL(HL7Composite):
     """Name with date and location (S2.A.46).
 
     Attributes
@@ -59,6 +59,9 @@ class NDL(HL7Model):
         NDL.11 (opt) - Floor (IS)
     """
 
+    datatype_id = 'NDL'
+    version = '2.6'
+
     ndl_1: Optional[CNN] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -68,6 +71,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.1",
         title="Name",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CNN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_2: Optional[str] = Field(
@@ -80,6 +84,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.2",
         title="Start Date/time",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_3: Optional[str] = Field(
@@ -92,6 +97,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.3",
         title="End Date/time",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_4: Optional[str] = Field(
@@ -104,6 +110,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.4",
         title="Point of Care",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_5: Optional[str] = Field(
@@ -116,6 +123,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.5",
         title="Room",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_6: Optional[str] = Field(
@@ -128,6 +136,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.6",
         title="Bed",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_7: Optional[HD] = Field(
@@ -139,6 +148,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.7",
         title="Facility",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_8: Optional[str] = Field(
@@ -151,6 +161,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.8",
         title="Location Status",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_9: Optional[str] = Field(
@@ -163,6 +174,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.9",
         title="Patient Location Type",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_10: Optional[str] = Field(
@@ -175,6 +187,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.10",
         title="Building",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ndl_11: Optional[str] = Field(
@@ -187,6 +200,7 @@ class NDL(HL7Model):
         ),
         serialization_alias="NDL.11",
         title="Floor",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ndl_2", "ndl_3", mode='before')

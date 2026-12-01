@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 from .TS import TS
 
 
-class CM_DIN(HL7Model):
+class CM_DIN(HL7Composite):
     """Activation date.
 
     Attributes
@@ -27,6 +27,9 @@ class CM_DIN(HL7Model):
         CM_DIN.2 (opt) - institution name (CE)
     """
 
+    datatype_id = 'CM_DIN'
+    version = '2.2'
+
     cm_din_1: Optional[TS] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -36,6 +39,7 @@ class CM_DIN(HL7Model):
         ),
         serialization_alias="CM_DIN.1",
         title="Date",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_din_2: Optional[CE] = Field(
@@ -47,6 +51,7 @@ class CM_DIN(HL7Model):
         ),
         serialization_alias="CM_DIN.2",
         title="institution name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.BLG import BLG
 from ..segments.BPO import BPO
@@ -33,7 +33,7 @@ _ORC = ORC
 _SPM = SPM
 
 
-class OMB_O27_ORDER(HL7Model):
+class OMB_O27_ORDER(HL7Group):
     """HL7 v2 OMB_O27.ORDER group.
 
     Attributes:
@@ -47,6 +47,34 @@ class OMB_O27_ORDER(HL7Model):
         FT1 (Optional[List[FT1]]): Financial Transaction, optional
         BLG (Optional[BLG]): Billing, optional
     """
+
+    group_name = 'OMB_O27.ORDER'
+    version = '2.6'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _OMB_O27_TIMING, 2, 0, None, 'group'),
+        Member('BPO', _BPO, 3, 1, 1, 'segment'),
+        Member('SPM', _SPM, 4, 0, 1, 'segment'),
+        Member('NTE', _NTE, 5, 0, None, 'segment'),
+        Member('DG1', _DG1, 6, 0, None, 'segment'),
+        Member('OBSERVATION', _OMB_O27_OBSERVATION, 7, 0, None, 'group'),
+        Member('FT1', _FT1, 8, 0, None, 'segment'),
+        Member('BLG', _BLG, 9, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _OMB_O27_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 1, 1, member=Member('BPO', _BPO, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('SPM', _SPM, 4, 0, 1, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('NTE', _NTE, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('DG1', _DG1, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('OBSERVATION', _OMB_O27_OBSERVATION, 7, 0, None, 'group')),
+            Particle('member', (1, 8), 0, None, member=Member('FT1', _FT1, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, 1, member=Member('BLG', _BLG, 9, 0, 1, 'segment')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTD import CTD
 from ..segments.NTE import NTE
@@ -22,7 +22,7 @@ _OBR = OBR
 _OBX = OBX
 
 
-class EHC_E12_REQUEST(HL7Model):
+class EHC_E12_REQUEST(HL7Group):
     """HL7 v2 EHC_E12.REQUEST group.
 
     Attributes:
@@ -31,6 +31,24 @@ class EHC_E12_REQUEST(HL7Model):
         NTE (Optional[NTE]): Notes and Comments, optional
         OBX (Optional[List[OBX]]): Observation/Result, optional
     """
+
+    group_name = 'EHC_E12.REQUEST'
+    version = '2.8'
+    declared_members = (
+        Member('CTD', _CTD, 1, 0, 1, 'segment'),
+        Member('OBR', _OBR, 2, 1, 1, 'segment'),
+        Member('NTE', _NTE, 3, 0, 1, 'segment'),
+        Member('OBX', _OBX, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('CTD', _CTD, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('OBR', _OBR, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('NTE', _NTE, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('OBX', _OBX, 4, 0, None, 'segment')),
+        )),
+    )
 
     CTD: Optional[_CTD] = Field(
         default=None,

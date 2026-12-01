@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CWE import CWE
@@ -21,7 +21,7 @@ from ..datatypes.TS import TS
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class IIM(HL7Model):
+class IIM(HL7Segment):
     """Inventory Item Master (S8.12.2).
 
     Attributes
@@ -72,6 +72,9 @@ class IIM(HL7Model):
         IIM.15 - Procedure Code Modifier (CE) O rep S4.5.3.45 | 0340 - Procedure Code Modifier
     """
 
+    segment_id = 'IIM'
+    version = '2.5'
+
     iim_1: CWE = Field(
         validation_alias=AliasChoices(
             "iim_1",
@@ -81,6 +84,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.1",
         title="Primary Key Value - IIM",
         description="R | Item #01897",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     iim_2: CWE = Field(
@@ -92,6 +96,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.2",
         title="Service Item Code",
         description="R | Item #01799",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     iim_3: Optional[str] = Field(
@@ -104,6 +109,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.3",
         title="Inventory Lot Number",
         description="O | Item #01800 | LEN:250",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_4: Optional[TS] = Field(
@@ -116,6 +122,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.4",
         title="Inventory Expiration Date",
         description="O | Item #01801",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_5: Optional[CWE] = Field(
@@ -128,6 +135,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.5",
         title="Inventory Manufacturer Name",
         description="O | Item #01802",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_6: Optional[CWE] = Field(
@@ -140,6 +148,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.6",
         title="Inventory Location",
         description="O | Item #01803",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_7: Optional[TS] = Field(
@@ -152,6 +161,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.7",
         title="Inventory Received Date",
         description="O | Item #01804",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_8: Optional[str] = Field(
@@ -164,6 +174,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.8",
         title="Inventory Received Quantity",
         description="O | Item #01805 | LEN:12",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_9: Optional[CWE] = Field(
@@ -176,6 +187,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.9",
         title="Inventory Received Quantity Unit",
         description="O | Item #01806",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_10: Optional[MO] = Field(
@@ -188,6 +200,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.10",
         title="Inventory Received Item Cost",
         description="O | Item #01807",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_11: Optional[TS] = Field(
@@ -200,6 +213,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.11",
         title="Inventory On Hand Date",
         description="O | Item #01808",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_12: Optional[str] = Field(
@@ -212,6 +226,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.12",
         title="Inventory On Hand Quantity",
         description="O | Item #01809 | LEN:12",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_13: Optional[CWE] = Field(
@@ -224,6 +239,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.13",
         title="Inventory On Hand Quantity Unit",
         description="O | Item #01810",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_14: Optional[CE] = Field(
@@ -236,6 +252,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.14",
         title="Procedure Code",
         description="O | Item #00393 | Table 0088 - Procedure Code",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     iim_15: Optional[List[CE]] = Field(
@@ -248,6 +265,7 @@ class IIM(HL7Model):
         serialization_alias="IIM.15",
         title="Procedure Code Modifier",
         description="O | Item #01316 | Table 0340 - Procedure Code Modifier",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("iim_8", "iim_12", mode='before')

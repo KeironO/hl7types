@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .TS import TS
 
 
-class PCF(HL7Model):
+class PCF(HL7Composite):
     """Pre-certification required (S6.4.8.20).
 
     Attributes
@@ -29,6 +29,9 @@ class PCF(HL7Model):
         PCF.3 (opt) - pre-certification window (TS)
     """
 
+    datatype_id = 'PCF'
+    version = '2.4'
+
     pcf_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -38,6 +41,7 @@ class PCF(HL7Model):
         ),
         serialization_alias="PCF.1",
         title="pre-certification patient type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcf_2: Optional[str] = Field(
@@ -49,6 +53,7 @@ class PCF(HL7Model):
         ),
         serialization_alias="PCF.2",
         title="pre-certification required",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcf_3: Optional[TS] = Field(
@@ -60,6 +65,7 @@ class PCF(HL7Model):
         ),
         serialization_alias="PCF.3",
         title="pre-certification window",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

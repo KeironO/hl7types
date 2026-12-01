@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CQ import CQ
@@ -22,7 +22,7 @@ from ..datatypes.XCN import XCN
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RXD(HL7Model):
+class RXD(HL7Segment):
     """RXD - pharmacy/treatment dispense segment (S4.8.10).
 
     Attributes
@@ -100,6 +100,9 @@ class RXD(HL7Model):
         RXD.24 - Dispense Package Method (ID) O S4.8.10.24 | 0321 - Dispense method
     """
 
+    segment_id = 'RXD'
+    version = '2.3.1'
+
     rxd_1: str = Field(
         validation_alias=AliasChoices(
             "rxd_1",
@@ -109,6 +112,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.1",
         title="Dispense Sub-ID Counter",
         description="R | Item #00334 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxd_2: CE = Field(
@@ -120,6 +124,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.2",
         title="Dispense/Give Code",
         description="R | Item #00335 | Table 0292 - Vaccines administered",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxd_3: TS = Field(
@@ -131,6 +136,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.3",
         title="Date/Time Dispensed",
         description="R | Item #00336",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxd_4: str = Field(
@@ -142,6 +148,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.4",
         title="Actual Dispense Amount",
         description="R | Item #00337 | LEN:20",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxd_5: Optional[CE] = Field(
@@ -154,6 +161,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.5",
         title="Actual Dispense Units",
         description="C | Item #00338",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_6: Optional[CE] = Field(
@@ -166,6 +174,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.6",
         title="Actual Dosage Form",
         description="O | Item #00339",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_7: str = Field(
@@ -177,6 +186,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.7",
         title="Prescription Number",
         description="R | Item #00325 | LEN:20",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxd_8: Optional[str] = Field(
@@ -189,6 +199,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.8",
         title="Number of Refills Remaining",
         description="C | Item #00326 | LEN:20",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_9: Optional[List[str]] = Field(
@@ -201,6 +212,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.9",
         title="Dispense Notes",
         description="O | Item #00340 | LEN:200",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxd_10: Optional[List[XCN]] = Field(
@@ -213,6 +225,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.10",
         title="Dispensing Provider",
         description="O | Item #00341",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxd_11: Optional[str] = Field(
@@ -227,6 +240,7 @@ class RXD(HL7Model):
         description=(
             "O | Item #00322 | Table 0167 - Substitution status | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_12: Optional[CQ] = Field(
@@ -239,6 +253,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.12",
         title="Total Daily Dose",
         description="O | Item #00329",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_13: Optional[LA2] = Field(
@@ -251,6 +266,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.13",
         title="Dispense-To Location",
         description="C | Item #01303",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'LA2', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_14: Optional[str] = Field(
@@ -263,6 +279,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.14",
         title="Needs Human Review",
         description="O | Item #00307 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_15: Optional[List[CE]] = Field(
@@ -275,6 +292,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.15",
         title="Pharmacy/Treatment Supplier’s Special Dispensing Instructions",
         description="O | Item #00330",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxd_16: Optional[str] = Field(
@@ -287,6 +305,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.16",
         title="Actual Strength",
         description="O | Item #01132 | LEN:20",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_17: Optional[CE] = Field(
@@ -299,6 +318,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.17",
         title="Actual Strength Unit",
         description="O | Item #01133",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_18: Optional[List[str]] = Field(
@@ -311,6 +331,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.18",
         title="Substance Lot Number",
         description="O | Item #01129 | LEN:20",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxd_19: Optional[List[TS]] = Field(
@@ -323,6 +344,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.19",
         title="Substance Expiration Date",
         description="O | Item #01130",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxd_20: Optional[List[CE]] = Field(
@@ -337,6 +359,7 @@ class RXD(HL7Model):
         description=(
             "O | Item #01131 | Table 0227 - Manufacturers of vaccines (code=MVX)"
         ),
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxd_21: Optional[List[CE]] = Field(
@@ -349,6 +372,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.21",
         title="Indication",
         description="O | Item #01123",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxd_22: Optional[str] = Field(
@@ -361,6 +385,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.22",
         title="Dispense Package Size",
         description="O | Item #01220 | LEN:20",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_23: Optional[CE] = Field(
@@ -373,6 +398,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.23",
         title="Dispense Package Size Unit",
         description="O | Item #01221",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxd_24: Optional[str] = Field(
@@ -385,6 +411,7 @@ class RXD(HL7Model):
         serialization_alias="RXD.24",
         title="Dispense Package Method",
         description="O | Item #01222 | Table 0321 - Dispense method | LEN:2",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rxd_1", "rxd_4", "rxd_8", "rxd_16", "rxd_22", mode='before')

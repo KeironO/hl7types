@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AFF import AFF
 from ..segments.CER import CER
@@ -32,7 +32,7 @@ _PRA = PRA
 _STF = STF
 
 
-class MFN_M02_MF_STAFF(HL7Model):
+class MFN_M02_MF_STAFF(HL7Group):
     """HL7 v2 MFN_M02.MF_STAFF group.
 
     Attributes:
@@ -46,6 +46,34 @@ class MFN_M02_MF_STAFF(HL7Model):
         CER (Optional[List[CER]]): Certificate Detail, optional
         NTE (Optional[List[NTE]]): Notes and Comments, optional
     """
+
+    group_name = 'MFN_M02.MF_STAFF'
+    version = '2.8.1'
+    declared_members = (
+        Member('MFE', _MFE, 1, 1, 1, 'segment'),
+        Member('STF', _STF, 2, 1, 1, 'segment'),
+        Member('PRA', _PRA, 3, 0, None, 'segment'),
+        Member('ORG', _ORG, 4, 0, None, 'segment'),
+        Member('AFF', _AFF, 5, 0, None, 'segment'),
+        Member('LAN', _LAN, 6, 0, None, 'segment'),
+        Member('EDU', _EDU, 7, 0, None, 'segment'),
+        Member('CER', _CER, 8, 0, None, 'segment'),
+        Member('NTE', _NTE, 9, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MFE', _MFE, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('STF', _STF, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('PRA', _PRA, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('ORG', _ORG, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('AFF', _AFF, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('LAN', _LAN, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('EDU', _EDU, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('CER', _CER, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('NTE', _NTE, 9, 0, None, 'segment')),
+        )),
+    )
 
     MFE: _MFE = Field(
         title="MFE",

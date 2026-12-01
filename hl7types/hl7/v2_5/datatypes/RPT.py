@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RPT(HL7Model):
+class RPT(HL7Composite):
     """Repeat pattern (S2.A.66).
 
     Attributes
@@ -57,6 +57,9 @@ class RPT(HL7Model):
         RPT.11 (opt) - General Timing Specification (GTS)
     """
 
+    datatype_id = 'RPT'
+    version = '2.5'
+
     rpt_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -66,6 +69,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.1",
         title="Repeat Pattern Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_2: Optional[str] = Field(
@@ -77,6 +81,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.2",
         title="Calendar Alignment",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_3: Optional[str] = Field(
@@ -88,6 +93,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.3",
         title="Phase Range Begin Value",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_4: Optional[str] = Field(
@@ -99,6 +105,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.4",
         title="Phase Range End Value",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_5: Optional[str] = Field(
@@ -110,6 +117,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.5",
         title="Period Quantity",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_6: Optional[str] = Field(
@@ -121,6 +129,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.6",
         title="Period Units",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_7: Optional[str] = Field(
@@ -132,6 +141,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.7",
         title="Institution Specified Time",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_8: Optional[str] = Field(
@@ -143,6 +153,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.8",
         title="Event",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_9: Optional[str] = Field(
@@ -154,6 +165,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.9",
         title="Event Offset Quantity",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_10: Optional[str] = Field(
@@ -165,6 +177,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.10",
         title="Event Offset Units",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rpt_11: Optional[str] = Field(
@@ -176,6 +189,7 @@ class RPT(HL7Model):
         ),
         serialization_alias="RPT.11",
         title="General Timing Specification",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'GTS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rpt_3", "rpt_4", "rpt_5", "rpt_9", mode='before')

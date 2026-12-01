@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AUT import AUT
 from ..segments.CTD import CTD
@@ -31,7 +31,7 @@ _PYE = PYE
 _ROL = ROL
 
 
-class EHC_E01_INVOICE_INFORMATION_SUBMIT(HL7Model):
+class EHC_E01_INVOICE_INFORMATION_SUBMIT(HL7Group):
     """HL7 v2 EHC_E01.INVOICE_INFORMATION_SUBMIT group.
 
     Attributes:
@@ -44,6 +44,32 @@ class EHC_E01_INVOICE_INFORMATION_SUBMIT(HL7Model):
         ROL (Optional[List[ROL]]): Role, optional
         PRODUCT_SERVICE_SECTION (Optional[List[EHC_E01_PRODUCT_SERVICE_SECTION]]): optional
     """
+
+    group_name = 'EHC_E01.INVOICE_INFORMATION_SUBMIT'
+    version = '2.8.1'
+    declared_members = (
+        Member('IVC', _IVC, 1, 0, 1, 'segment'),
+        Member('PYE', _PYE, 2, 0, 1, 'segment'),
+        Member('CTD', _CTD, 3, 0, None, 'segment'),
+        Member('AUT', _AUT, 4, 0, 1, 'segment'),
+        Member('LOC', _LOC, 5, 0, None, 'segment'),
+        Member('PRT', _PRT, 6, 0, None, 'segment'),
+        Member('ROL', _ROL, 7, 0, None, 'segment'),
+        Member('PRODUCT_SERVICE_SECTION', _EHC_E01_PRODUCT_SERVICE_SECTION, 8, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('choice', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('IVC', _IVC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('PYE', _PYE, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('CTD', _CTD, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('AUT', _AUT, 4, 0, 1, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('LOC', _LOC, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('PRT', _PRT, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('ROL', _ROL, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 1, None, member=Member('PRODUCT_SERVICE_SECTION', _EHC_E01_PRODUCT_SERVICE_SECTION, 8, 1, None, 'group')),
+        )),
+    )
 
     IVC: Optional[_IVC] = Field(
         default=None,

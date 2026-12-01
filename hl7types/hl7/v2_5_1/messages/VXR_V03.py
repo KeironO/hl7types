@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.GT1 import GT1
 from ..segments.MSA import MSA
@@ -39,7 +39,7 @@ _VXR_V03_ORDER = VXR_V03_ORDER
 _VXR_V03_PATIENT_VISIT = VXR_V03_PATIENT_VISIT
 
 
-class VXR_V03(HL7Model):
+class VXR_V03(HL7Message):
     """VXR - Vaccination record response (S4.17.5).
 
     Attributes:
@@ -56,6 +56,40 @@ class VXR_V03(HL7Model):
         INSURANCE (Optional[List[VXR_V03_INSURANCE]]): optional
         ORDER (Optional[List[VXR_V03_ORDER]]): optional
     """
+
+    structure_id = 'VXR_V03'
+    version = '2.5.1'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('MSA', _MSA, 2, 1, 1, 'segment'),
+        Member('SFT', _SFT, 3, 0, None, 'segment'),
+        Member('QRD', _QRD, 4, 1, 1, 'segment'),
+        Member('QRF', _QRF, 5, 0, 1, 'segment'),
+        Member('PID', _PID, 6, 1, 1, 'segment'),
+        Member('PD1', _PD1, 7, 0, 1, 'segment'),
+        Member('NK1', _NK1, 8, 0, None, 'segment'),
+        Member('PATIENT_VISIT', _VXR_V03_PATIENT_VISIT, 9, 0, 1, 'group'),
+        Member('GT1', _GT1, 10, 0, None, 'segment'),
+        Member('INSURANCE', _VXR_V03_INSURANCE, 11, 0, None, 'group'),
+        Member('ORDER', _VXR_V03_ORDER, 12, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('MSA', _MSA, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('SFT', _SFT, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('QRD', _QRD, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('QRF', _QRF, 5, 0, 1, 'segment')),
+            Particle('member', (1, 6), 1, 1, member=Member('PID', _PID, 6, 1, 1, 'segment')),
+            Particle('member', (1, 7), 0, 1, member=Member('PD1', _PD1, 7, 0, 1, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('NK1', _NK1, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, 1, member=Member('PATIENT_VISIT', _VXR_V03_PATIENT_VISIT, 9, 0, 1, 'group')),
+            Particle('member', (1, 10), 0, None, member=Member('GT1', _GT1, 10, 0, None, 'segment')),
+            Particle('member', (1, 11), 0, None, member=Member('INSURANCE', _VXR_V03_INSURANCE, 11, 0, None, 'group')),
+            Particle('member', (1, 12), 0, None, member=Member('ORDER', _VXR_V03_ORDER, 12, 0, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

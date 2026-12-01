@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DSC import DSC
 from ..segments.MSA import MSA
@@ -27,7 +27,7 @@ _QRD = QRD
 _QRF = QRF
 
 
-class ORF_R04(HL7Model):
+class ORF_R04(HL7Message):
     """ORF - Response to query; transmission of requested observation.
 
     Attributes:
@@ -38,6 +38,28 @@ class ORF_R04(HL7Model):
         QUERY_RESPONSE (List[ORF_R04_QUERY_RESPONSE]): required
         DSC (Optional[DSC]): Continuation pointer segment, optional
     """
+
+    structure_id = 'ORF_R04'
+    version = '2.3'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('MSA', _MSA, 2, 1, 1, 'segment'),
+        Member('QRD', _QRD, 3, 1, 1, 'segment'),
+        Member('QRF', _QRF, 4, 0, 1, 'segment'),
+        Member('QUERY_RESPONSE', _ORF_R04_QUERY_RESPONSE, 5, 1, None, 'group'),
+        Member('DSC', _DSC, 6, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('MSA', _MSA, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('QRD', _QRD, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('QRF', _QRF, 4, 0, 1, 'segment')),
+            Particle('member', (1, 5), 1, None, member=Member('QUERY_RESPONSE', _ORF_R04_QUERY_RESPONSE, 5, 1, None, 'group')),
+            Particle('member', (1, 6), 0, 1, member=Member('DSC', _DSC, 6, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

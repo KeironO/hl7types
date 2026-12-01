@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.OBX import OBX
 from ..segments.SPM import SPM
@@ -21,7 +21,7 @@ _OUL_R24_CONTAINER = OUL_R24_CONTAINER
 _SPM = SPM
 
 
-class OUL_R24_SPECIMEN(HL7Model):
+class OUL_R24_SPECIMEN(HL7Group):
     """HL7 v2 OUL_R24.SPECIMEN group.
 
     Attributes:
@@ -29,6 +29,22 @@ class OUL_R24_SPECIMEN(HL7Model):
         OBX (Optional[List[OBX]]): Observation/Result, optional
         CONTAINER (Optional[List[OUL_R24_CONTAINER]]): optional
     """
+
+    group_name = 'OUL_R24.SPECIMEN'
+    version = '2.5'
+    declared_members = (
+        Member('SPM', _SPM, 1, 1, 1, 'segment'),
+        Member('OBX', _OBX, 2, 0, None, 'segment'),
+        Member('CONTAINER', _OUL_R24_CONTAINER, 3, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('SPM', _SPM, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('OBX', _OBX, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('CONTAINER', _OUL_R24_CONTAINER, 3, 0, None, 'group')),
+        )),
+    )
 
     SPM: _SPM = Field(
         title="SPM",

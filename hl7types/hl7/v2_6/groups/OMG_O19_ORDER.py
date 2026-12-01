@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.BLG import BLG
 from ..segments.CTD import CTD
@@ -41,7 +41,7 @@ _ORC = ORC
 _ROL = ROL
 
 
-class OMG_O19_ORDER(HL7Model):
+class OMG_O19_ORDER(HL7Group):
     """HL7 v2 OMG_O19.ORDER group.
 
     Attributes:
@@ -59,6 +59,42 @@ class OMG_O19_ORDER(HL7Model):
         CTI (Optional[List[CTI]]): Clinical Trial Identification, optional
         BLG (Optional[BLG]): Billing, optional
     """
+
+    group_name = 'OMG_O19.ORDER'
+    version = '2.6'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _OMG_O19_TIMING, 2, 0, None, 'group'),
+        Member('OBR', _OBR, 3, 1, 1, 'segment'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+        Member('ROL', _ROL, 5, 0, None, 'segment'),
+        Member('CTD', _CTD, 6, 0, 1, 'segment'),
+        Member('DG1', _DG1, 7, 0, None, 'segment'),
+        Member('OBSERVATION', _OMG_O19_OBSERVATION, 8, 0, None, 'group'),
+        Member('SPECIMEN', _OMG_O19_SPECIMEN, 9, 0, None, 'group'),
+        Member('PRIOR_RESULT', _OMG_O19_PRIOR_RESULT, 10, 0, None, 'group'),
+        Member('FT1', _FT1, 11, 0, None, 'segment'),
+        Member('CTI', _CTI, 12, 0, None, 'segment'),
+        Member('BLG', _BLG, 13, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _OMG_O19_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 1, 1, member=Member('OBR', _OBR, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('ROL', _ROL, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, 1, member=Member('CTD', _CTD, 6, 0, 1, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('DG1', _DG1, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('OBSERVATION', _OMG_O19_OBSERVATION, 8, 0, None, 'group')),
+            Particle('member', (1, 9), 0, None, member=Member('SPECIMEN', _OMG_O19_SPECIMEN, 9, 0, None, 'group')),
+            Particle('member', (1, 10), 0, None, member=Member('PRIOR_RESULT', _OMG_O19_PRIOR_RESULT, 10, 0, None, 'group')),
+            Particle('member', (1, 11), 0, None, member=Member('FT1', _FT1, 11, 0, None, 'segment')),
+            Particle('member', (1, 12), 0, None, member=Member('CTI', _CTI, 12, 0, None, 'segment')),
+            Particle('member', (1, 13), 0, 1, member=Member('BLG', _BLG, 13, 0, 1, 'segment')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

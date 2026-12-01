@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.PL import PL
@@ -21,7 +21,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class AIL(HL7Model):
+class AIL(HL7Segment):
     """AIL - appointment information - location resource segment (S10.5.6).
 
     Attributes
@@ -63,6 +63,9 @@ class AIL(HL7Model):
         AIL.12 - Filler Status Code (CE) C S10.5.7.12 | 0278 - Filler status codes
     """
 
+    segment_id = 'AIL'
+    version = '2.3.1'
+
     ail_1: str = Field(
         validation_alias=AliasChoices(
             "ail_1",
@@ -72,6 +75,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.1",
         title="Set ID - AIL",
         description="R | Item #00902 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ail_2: Optional[str] = Field(
@@ -86,6 +90,7 @@ class AIL(HL7Model):
         description=(
             "C | Item #00763 | Table 0206 - Segment action code | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_3: Optional[PL] = Field(
@@ -98,6 +103,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.3",
         title="Location Resource ID",
         description="C | Item #00903",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_4: CE = Field(
@@ -109,6 +115,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.4",
         title="Location Type-AIL",
         description="R | Item #00904",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ail_5: Optional[CE] = Field(
@@ -121,6 +128,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.5",
         title="Location Group",
         description="O | Item #00905",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_6: Optional[TS] = Field(
@@ -133,6 +141,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.6",
         title="Start Date/Time",
         description="C | Item #01202",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_7: Optional[str] = Field(
@@ -145,6 +154,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.7",
         title="Start Date/Time Offset",
         description="C | Item #00891 | LEN:20",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_8: Optional[CE] = Field(
@@ -157,6 +167,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.8",
         title="Start Date/Time Offset Units",
         description="C | Item #00892",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_9: Optional[str] = Field(
@@ -169,6 +180,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.9",
         title="Duration",
         description="O | Item #00893 | LEN:20",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_10: Optional[CE] = Field(
@@ -181,6 +193,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.10",
         title="Duration Units",
         description="O | Item #00894",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_11: Optional[str] = Field(
@@ -195,6 +208,7 @@ class AIL(HL7Model):
         description=(
             "C | Item #00895 | Table 0279 - Allow substitution codes | LEN:10"
         ),
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ail_12: Optional[CE] = Field(
@@ -207,6 +221,7 @@ class AIL(HL7Model):
         serialization_alias="AIL.12",
         title="Filler Status Code",
         description="C | Item #00889 | Table 0278 - Filler status codes",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ail_1", mode='before')

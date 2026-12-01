@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.DR import DR
@@ -25,7 +25,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class REL(HL7Model):
+class REL(HL7Segment):
     """Clinical Relationship Segment (S12.4.5).
 
     Attributes
@@ -79,6 +79,9 @@ class REL(HL7Model):
         REL.16 - Separability Indicator (ID) O S12.4.5.16 | 0136 - Yes/no Indicator
     """
 
+    segment_id = 'REL'
+    version = '2.8.2'
+
     rel_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -89,6 +92,7 @@ class REL(HL7Model):
         serialization_alias="REL.1",
         title="Set ID -REL",
         description="C | Item #02240 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_2: CWE = Field(
@@ -100,6 +104,7 @@ class REL(HL7Model):
         serialization_alias="REL.2",
         title="Relationship Type",
         description="R | Item #02241",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rel_3: EI = Field(
@@ -111,6 +116,7 @@ class REL(HL7Model):
         serialization_alias="REL.3",
         title="This Relationship Instance Identifier",
         description="R | Item #02242",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rel_4: EI = Field(
@@ -122,6 +128,7 @@ class REL(HL7Model):
         serialization_alias="REL.4",
         title="Source Information Instance Identifier",
         description="R | Item #02243",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rel_5: EI = Field(
@@ -133,6 +140,7 @@ class REL(HL7Model):
         serialization_alias="REL.5",
         title="Target Information Instance Identifier",
         description="R | Item #02244",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rel_6: Optional[EI] = Field(
@@ -145,6 +153,7 @@ class REL(HL7Model):
         serialization_alias="REL.6",
         title="Asserting Entity Instance ID",
         description="O | Item #02245",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_7: Optional[XCN] = Field(
@@ -157,6 +166,7 @@ class REL(HL7Model):
         serialization_alias="REL.7",
         title="Asserting Person",
         description="O | Item #02246",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_8: Optional[XON] = Field(
@@ -169,6 +179,7 @@ class REL(HL7Model):
         serialization_alias="REL.8",
         title="Asserting Organization",
         description="O | Item #02247",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_9: Optional[XAD] = Field(
@@ -181,6 +192,7 @@ class REL(HL7Model):
         serialization_alias="REL.9",
         title="Assertor Address",
         description="O | Item #02248",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_10: Optional[XTN] = Field(
@@ -193,6 +205,7 @@ class REL(HL7Model):
         serialization_alias="REL.10",
         title="Assertor Contact",
         description="O | Item #02249",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_11: Optional[DR] = Field(
@@ -205,6 +218,7 @@ class REL(HL7Model):
         serialization_alias="REL.11",
         title="Assertion Date Range",
         description="O | Item #02250",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_12: Optional[str] = Field(
@@ -217,6 +231,7 @@ class REL(HL7Model):
         serialization_alias="REL.12",
         title="Negation Indicator",
         description="O | Item #02251 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_13: Optional[CWE] = Field(
@@ -229,6 +244,7 @@ class REL(HL7Model):
         serialization_alias="REL.13",
         title="Certainty of Relationship",
         description="O | Item #02252",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_14: Optional[str] = Field(
@@ -241,6 +257,7 @@ class REL(HL7Model):
         serialization_alias="REL.14",
         title="Priority No",
         description="O | Item #02253",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_15: Optional[str] = Field(
@@ -253,6 +270,7 @@ class REL(HL7Model):
         serialization_alias="REL.15",
         title="Priority  Sequence No (rel preference for consideration)",
         description="O | Item #02254",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rel_16: Optional[str] = Field(
@@ -265,6 +283,7 @@ class REL(HL7Model):
         serialization_alias="REL.16",
         title="Separability Indicator",
         description="O | Item #02255 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rel_1", mode='before')

@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 
 
-class RI(HL7Model):
+class RI(HL7Composite):
     """Repeat interval (S2.A.64).
 
     Attributes
@@ -26,6 +26,9 @@ class RI(HL7Model):
         RI.2 (opt) - Explicit Time Interval (ST)
     """
 
+    datatype_id = 'RI'
+    version = '2.8.2'
+
     ri_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -35,6 +38,7 @@ class RI(HL7Model):
         ),
         serialization_alias="RI.1",
         title="Repeat Pattern",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ri_2: Optional[str] = Field(
@@ -46,6 +50,7 @@ class RI(HL7Model):
         ),
         serialization_alias="RI.2",
         title="Explicit Time Interval",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

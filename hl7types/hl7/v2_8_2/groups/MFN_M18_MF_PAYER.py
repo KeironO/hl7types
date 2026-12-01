@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.MFE import MFE
 
@@ -19,13 +19,27 @@ _MFE = MFE
 _MFN_M18_PAYER_MF_ENTRY = MFN_M18_PAYER_MF_ENTRY
 
 
-class MFN_M18_MF_PAYER(HL7Model):
+class MFN_M18_MF_PAYER(HL7Group):
     """HL7 v2 MFN_M18.MF_PAYER group.
 
     Attributes:
         MFE (MFE): Master File Entry, required
         PAYER_MF_ENTRY (List[MFN_M18_PAYER_MF_ENTRY]): required
     """
+
+    group_name = 'MFN_M18.MF_PAYER'
+    version = '2.8.2'
+    declared_members = (
+        Member('MFE', _MFE, 1, 1, 1, 'segment'),
+        Member('PAYER_MF_ENTRY', _MFN_M18_PAYER_MF_ENTRY, 2, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MFE', _MFE, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, None, member=Member('PAYER_MF_ENTRY', _MFN_M18_PAYER_MF_ENTRY, 2, 1, None, 'group')),
+        )),
+    )
 
     MFE: _MFE = Field(
         title="MFE",

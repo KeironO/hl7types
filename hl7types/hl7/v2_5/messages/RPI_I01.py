@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSA import MSA
 from ..segments.MSH import MSH
@@ -31,7 +31,7 @@ _RPI_I01_PROVIDER = RPI_I01_PROVIDER
 _SFT = SFT
 
 
-class RPI_I01(HL7Model):
+class RPI_I01(HL7Message):
     """RQI/RPI - Request for insurance information (S11.3.1).
 
     Attributes:
@@ -44,6 +44,32 @@ class RPI_I01(HL7Model):
         GUARANTOR_INSURANCE (Optional[RPI_I01_GUARANTOR_INSURANCE]): optional
         NTE (Optional[List[NTE]]): Notes and Comments, optional
     """
+
+    structure_id = 'RPI_I01'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('MSA', _MSA, 3, 1, 1, 'segment'),
+        Member('PROVIDER', _RPI_I01_PROVIDER, 4, 1, None, 'group'),
+        Member('PID', _PID, 5, 1, 1, 'segment'),
+        Member('NK1', _NK1, 6, 0, None, 'segment'),
+        Member('GUARANTOR_INSURANCE', _RPI_I01_GUARANTOR_INSURANCE, 7, 0, 1, 'group'),
+        Member('NTE', _NTE, 8, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('MSA', _MSA, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, None, member=Member('PROVIDER', _RPI_I01_PROVIDER, 4, 1, None, 'group')),
+            Particle('member', (1, 5), 1, 1, member=Member('PID', _PID, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('NK1', _NK1, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, 1, member=Member('GUARANTOR_INSURANCE', _RPI_I01_GUARANTOR_INSURANCE, 7, 0, 1, 'group')),
+            Particle('member', (1, 8), 0, None, member=Member('NTE', _NTE, 8, 0, None, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

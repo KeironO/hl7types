@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CNE import CNE
@@ -28,7 +28,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class FT1(HL7Model):
+class FT1(HL7Segment):
     """Financial Transaction (S6.5.1).
 
     Attributes
@@ -127,6 +127,9 @@ class FT1(HL7Model):
         FT1.31 - Transaction Reference Key (SI) O rep S6.5.1.31
     """
 
+    segment_id = 'FT1'
+    version = '2.5.1'
+
     ft1_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -137,6 +140,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.1",
         title="Set ID - FT1",
         description="O | Item #00355 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_2: Optional[str] = Field(
@@ -149,6 +153,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.2",
         title="Transaction ID",
         description="O | Item #00356 | LEN:12",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_3: Optional[str] = Field(
@@ -161,6 +166,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.3",
         title="Transaction Batch ID",
         description="O | Item #00357 | LEN:10",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_4: DR = Field(
@@ -172,6 +178,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.4",
         title="Transaction Date",
         description="R | Item #00358",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DR', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ft1_5: Optional[TS] = Field(
@@ -184,6 +191,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.5",
         title="Transaction Posting Date",
         description="O | Item #00359",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_6: str = Field(
@@ -195,6 +203,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.6",
         title="Transaction Type",
         description="R | Item #00360 | Table 0017 - Transaction Type | LEN:8",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ft1_7: CE = Field(
@@ -206,6 +215,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.7",
         title="Transaction Code",
         description="R | Item #00361 | Table 0132 - Transaction Code",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ft1_8: Optional[str] = Field(
@@ -218,6 +228,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.8",
         title="Transaction Description",
         description="O | Item #00362 | LEN:40",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_9: Optional[str] = Field(
@@ -230,6 +241,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.9",
         title="Transaction Description - Alt",
         description="O | Item #00363 | LEN:40",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_10: Optional[str] = Field(
@@ -242,6 +254,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.10",
         title="Transaction Quantity",
         description="O | Item #00364 | LEN:6",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_11: Optional[CP] = Field(
@@ -254,6 +267,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.11",
         title="Transaction Amount - Extended",
         description="O | Item #00365",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_12: Optional[CP] = Field(
@@ -266,6 +280,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.12",
         title="Transaction Amount - Unit",
         description="O | Item #00366",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_13: Optional[CE] = Field(
@@ -278,6 +293,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.13",
         title="Department Code",
         description="O | Item #00367 | Table 0049 - Department Code",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_14: Optional[CE] = Field(
@@ -290,6 +306,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.14",
         title="Insurance Plan ID",
         description="O | Item #00368 | Table 0072 - Insurance Plan ID",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_15: Optional[CP] = Field(
@@ -302,6 +319,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.15",
         title="Insurance Amount",
         description="O | Item #00369",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_16: Optional[PL] = Field(
@@ -314,6 +332,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.16",
         title="Assigned Patient Location",
         description="O | Item #00133",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_17: Optional[str] = Field(
@@ -326,6 +345,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.17",
         title="Fee Schedule",
         description="O | Item #00370 | Table 0024 - Fee Schedule | LEN:1",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_18: Optional[str] = Field(
@@ -338,6 +358,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.18",
         title="Patient Type",
         description="O | Item #00148 | Table 0018 - Patient Type | LEN:2",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_19: Optional[List[CE]] = Field(
@@ -350,6 +371,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.19",
         title="Diagnosis Code - FT1",
         description="O | Item #00371 | Table 0051 - Diagnosis Code",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ft1_20: Optional[List[XCN]] = Field(
@@ -362,6 +384,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.20",
         title="Performed By Code",
         description="O | Item #00372 | Table 0084 - Performed by",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ft1_21: Optional[List[XCN]] = Field(
@@ -374,6 +397,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.21",
         title="Ordered By Code",
         description="O | Item #00373",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ft1_22: Optional[CP] = Field(
@@ -386,6 +410,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.22",
         title="Unit Cost",
         description="O | Item #00374",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_23: Optional[EI] = Field(
@@ -398,6 +423,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.23",
         title="Filler Order Number",
         description="O | Item #00217",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_24: Optional[List[XCN]] = Field(
@@ -410,6 +436,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.24",
         title="Entered By Code",
         description="O | Item #00765",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ft1_25: Optional[CE] = Field(
@@ -422,6 +449,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.25",
         title="Procedure Code",
         description="O | Item #00393 | Table 0088 - Procedure Code",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_26: Optional[List[CE]] = Field(
@@ -434,6 +462,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.26",
         title="Procedure Code Modifier",
         description="O | Item #01316 | Table 0340 - Procedure code modifier",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ft1_27: Optional[CE] = Field(
@@ -448,6 +477,7 @@ class FT1(HL7Model):
         description=(
             "O | Item #01310 | Table 0339 - Advanced Beneficiary Notice Code"
         ),
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_28: Optional[CWE] = Field(
@@ -463,6 +493,7 @@ class FT1(HL7Model):
             "O | Item #01646 | Table 0476 - Medically Necessary Duplicate "
             "Procedure Reason"
         ),
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_29: Optional[CNE] = Field(
@@ -475,6 +506,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.29",
         title="NDC Code",
         description="O | Item #01845 | Table 0549 - NDC Codes",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_30: Optional[CX] = Field(
@@ -487,6 +519,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.30",
         title="Payment Reference ID",
         description="O | Item #01846",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_31: Optional[List[str]] = Field(
@@ -499,6 +532,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.31",
         title="Transaction Reference Key",
         description="O | Item #01847 | LEN:4",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("ft1_1", "ft1_31", mode='before')

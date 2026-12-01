@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CD(HL7Model):
+class CD(HL7Composite):
     """Channel definition (S2.8.2).
 
     Attributes
@@ -40,6 +40,9 @@ class CD(HL7Model):
         CD.6 (opt) - minimum/maximum data values (CM)
     """
 
+    datatype_id = 'CD'
+    version = '2.3'
+
     cd_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -49,6 +52,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.1",
         title="channel identifier",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_2: Optional[str] = Field(
@@ -60,6 +64,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.2",
         title="electrode names",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_3: Optional[str] = Field(
@@ -71,6 +76,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.3",
         title="channel sensitivity/units",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_4: Optional[str] = Field(
@@ -82,6 +88,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.4",
         title="calibration parameters",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_5: Optional[str] = Field(
@@ -93,6 +100,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.5",
         title="sampling frequency",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cd_6: Optional[str] = Field(
@@ -104,6 +112,7 @@ class CD(HL7Model):
         ),
         serialization_alias="CD.6",
         title="minimum/maximum data values",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cd_5", mode='before')

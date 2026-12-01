@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 
 
-class CM_PRL(HL7Model):
+class CM_PRL(HL7Composite):
     """Parent result link.
 
     Attributes
@@ -29,6 +29,9 @@ class CM_PRL(HL7Model):
         CM_PRL.3 (opt) - part of OBX-5 observation result from parent (TX)
     """
 
+    datatype_id = 'CM_PRL'
+    version = '2.3'
+
     cm_prl_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -38,6 +41,7 @@ class CM_PRL(HL7Model):
         ),
         serialization_alias="CM_PRL.1",
         title="OBX-3 observation identifier of parent result",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_prl_2: Optional[str] = Field(
@@ -49,6 +53,7 @@ class CM_PRL(HL7Model):
         ),
         serialization_alias="CM_PRL.2",
         title="OBX-4 sub-ID of parent result",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_prl_3: Optional[str] = Field(
@@ -60,6 +65,7 @@ class CM_PRL(HL7Model):
         ),
         serialization_alias="CM_PRL.3",
         title="part of OBX-5 observation result from parent",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.IVC import IVC
 from ..segments.PSG import PSG
@@ -21,7 +21,7 @@ _PSG = PSG
 _RSP_E22_PSL_ITEM_INFO = RSP_E22_PSL_ITEM_INFO
 
 
-class RSP_E22_AUTHORIZATION_INFO(HL7Model):
+class RSP_E22_AUTHORIZATION_INFO(HL7Group):
     """HL7 v2 RSP_E22.AUTHORIZATION_INFO group.
 
     Attributes:
@@ -29,6 +29,22 @@ class RSP_E22_AUTHORIZATION_INFO(HL7Model):
         PSG (PSG): Product/Service Group, required
         PSL_ITEM_INFO (List[RSP_E22_PSL_ITEM_INFO]): required
     """
+
+    group_name = 'RSP_E22.AUTHORIZATION_INFO'
+    version = '2.7'
+    declared_members = (
+        Member('IVC', _IVC, 1, 1, 1, 'segment'),
+        Member('PSG', _PSG, 2, 1, 1, 'segment'),
+        Member('PSL_ITEM_INFO', _RSP_E22_PSL_ITEM_INFO, 3, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('IVC', _IVC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('PSG', _PSG, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, None, member=Member('PSL_ITEM_INFO', _RSP_E22_PSL_ITEM_INFO, 3, 1, None, 'group')),
+        )),
+    )
 
     IVC: _IVC = Field(
         title="IVC",

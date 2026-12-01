@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.AD import AD
 from ..datatypes.CE import CE
@@ -21,7 +21,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class NK1(HL7Model):
+class NK1(HL7Segment):
     """NEXT OF KIN (S3.3.5).
 
     Attributes
@@ -66,6 +66,9 @@ class NK1(HL7Model):
         NK1.13 - Organization Name (ST) NA S3.3.5.13
     """
 
+    segment_id = 'NK1'
+    version = '2.2'
+
     nk1_1: str = Field(
         validation_alias=AliasChoices(
             "nk1_1",
@@ -75,6 +78,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.1",
         title="Set ID - Next of Kin",
         description="R | Item #00190 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     nk1_2: Optional[PN] = Field(
@@ -87,6 +91,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.2",
         title="Name",
         description="NA | Item #00191",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'PN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_3: Optional[CE] = Field(
@@ -99,6 +104,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.3",
         title="Relationship",
         description="NA | Item #00192 | Table 0063 - RELATIONSHIP",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_4: Optional[AD] = Field(
@@ -111,6 +117,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.4",
         title="Address",
         description="NA | Item #00193",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_5: Optional[List[str]] = Field(
@@ -123,6 +130,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.5",
         title="Phone Number",
         description="NA | Item #00194 | LEN:40",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     nk1_6: Optional[str] = Field(
@@ -135,6 +143,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.6",
         title="Business Phone Number",
         description="NA | Item #00195 | LEN:40",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_7: Optional[CE] = Field(
@@ -147,6 +156,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.7",
         title="Contact Role",
         description="NA | Item #00196 | Table 0131 - CONTRACT ROLE",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_8: Optional[str] = Field(
@@ -159,6 +169,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.8",
         title="Start Date",
         description="NA | Item #00197 | LEN:8",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_9: Optional[str] = Field(
@@ -171,6 +182,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.9",
         title="End Date",
         description="NA | Item #00198 | LEN:8",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_10: Optional[str] = Field(
@@ -183,6 +195,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.10",
         title="Next of Kin",
         description="NA | Item #00199 | LEN:60",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_11: Optional[str] = Field(
@@ -195,6 +208,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.11",
         title="Next of kin job code / class",
         description="NA | Item #00200",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_12: Optional[str] = Field(
@@ -207,6 +221,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.12",
         title="Next of Kin Employee Number",
         description="NA | Item #00201 | LEN:20",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nk1_13: Optional[str] = Field(
@@ -219,6 +234,7 @@ class NK1(HL7Model):
         serialization_alias="NK1.13",
         title="Organization Name",
         description="NA | Item #00202 | LEN:60",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("nk1_1", mode='before')

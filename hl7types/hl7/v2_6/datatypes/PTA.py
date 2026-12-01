@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .MOP import MOP
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class PTA(HL7Model):
+class PTA(HL7Composite):
     """Policy type and amount (S2.A.58).
 
     Attributes
@@ -36,6 +36,9 @@ class PTA(HL7Model):
         PTA.4 (req) - Money or Percentage (MOP)
     """
 
+    datatype_id = 'PTA'
+    version = '2.6'
+
     pta_1: str = Field(
         max_length=5,
         validation_alias=AliasChoices(
@@ -45,6 +48,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.1",
         title="Policy Type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pta_2: Optional[str] = Field(
@@ -57,6 +61,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.2",
         title="Amount Class",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pta_3: Optional[str] = Field(
@@ -69,6 +74,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.3",
         title="Money or Percentage Quantity",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pta_4: MOP = Field(
@@ -79,6 +85,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.4",
         title="Money or Percentage",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'MOP', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("pta_3", mode='before')

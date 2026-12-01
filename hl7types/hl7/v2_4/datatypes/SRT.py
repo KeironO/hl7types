@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class SRT(HL7Model):
+class SRT(HL7Composite):
     """Sort order (S2.9.42).
 
     Attributes
@@ -24,6 +24,9 @@ class SRT(HL7Model):
         SRT.2 (opt) - sequencing (ID)
     """
 
+    datatype_id = 'SRT'
+    version = '2.4'
+
     srt_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -33,6 +36,7 @@ class SRT(HL7Model):
         ),
         serialization_alias="SRT.1",
         title="sort-by field",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     srt_2: Optional[str] = Field(
@@ -44,6 +48,7 @@ class SRT(HL7Model):
         ),
         serialization_alias="SRT.2",
         title="sequencing",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

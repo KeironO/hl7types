@@ -11,13 +11,13 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class ICD(HL7Model):
+class ICD(HL7Composite):
     """Insurance certification definition (S2.A.34).
 
     Attributes
@@ -32,6 +32,9 @@ class ICD(HL7Model):
         ICD.3 (opt) - Date/Time Certification Required (DTM)
     """
 
+    datatype_id = 'ICD'
+    version = '2.6'
+
     icd_1: Optional[str] = Field(
         default=None,
         max_length=11,
@@ -42,6 +45,7 @@ class ICD(HL7Model):
         ),
         serialization_alias="ICD.1",
         title="Certification Patient Type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     icd_2: str = Field(
@@ -53,6 +57,7 @@ class ICD(HL7Model):
         ),
         serialization_alias="ICD.2",
         title="Certification Required",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     icd_3: Optional[str] = Field(
@@ -65,6 +70,7 @@ class ICD(HL7Model):
         ),
         serialization_alias="ICD.3",
         title="Date/Time Certification Required",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("icd_3", mode='before')

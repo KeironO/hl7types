@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.ERR import ERR
 from ..segments.MSA import MSA
@@ -22,7 +22,7 @@ _MSH = MSH
 _SFT = SFT
 
 
-class ACK(HL7Model):
+class ACK(HL7Message):
     """General acknowledgment message (S2.14.1).
 
     Attributes:
@@ -31,6 +31,24 @@ class ACK(HL7Model):
         MSA (MSA): Message Acknowledgment, required
         ERR (Optional[List[ERR]]): Error, optional
     """
+
+    structure_id = 'ACK'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('MSA', _MSA, 3, 1, 1, 'segment'),
+        Member('ERR', _ERR, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('MSA', _MSA, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('ERR', _ERR, 4, 0, None, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

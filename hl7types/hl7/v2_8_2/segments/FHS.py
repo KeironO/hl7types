@@ -11,15 +11,15 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.HD import HD
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class FHS(HL7Model):
+class FHS(HL7Segment):
     """File Header (S2.14.6).
 
     Attributes
@@ -67,6 +67,9 @@ class FHS(HL7Model):
         FHS.14 - File Receiving Network Address (HD) O S2.14.6.14
     """
 
+    segment_id = 'FHS'
+    version = '2.8.2'
+
     fhs_1: str = Field(
         default="|",
         validation_alias=AliasChoices(
@@ -77,6 +80,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.1",
         title="File Field Separator",
         description="R | Item #00067 | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     fhs_2: str = Field(
@@ -89,6 +93,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.2",
         title="File Encoding Characters",
         description="R | Item #00068 | LEN:5",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     fhs_3: Optional[HD] = Field(
@@ -101,6 +106,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.3",
         title="File Sending Application",
         description="O | Item #00069",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_4: Optional[HD] = Field(
@@ -113,6 +119,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.4",
         title="File Sending Facility",
         description="O | Item #00070",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_5: Optional[HD] = Field(
@@ -125,6 +132,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.5",
         title="File Receiving Application",
         description="O | Item #00071",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_6: Optional[HD] = Field(
@@ -137,6 +145,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.6",
         title="File Receiving Facility",
         description="O | Item #00072",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_7: Optional[str] = Field(
@@ -149,6 +158,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.7",
         title="File Creation Date/Time",
         description="O | Item #00073",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_8: Optional[str] = Field(
@@ -161,6 +171,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.8",
         title="File Security",
         description="O | Item #00074",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_9: Optional[str] = Field(
@@ -173,6 +184,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.9",
         title="File Name/ID",
         description="O | Item #00075",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_10: Optional[str] = Field(
@@ -185,6 +197,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.10",
         title="File Header Comment",
         description="O | Item #00076",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_11: Optional[str] = Field(
@@ -197,6 +210,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.11",
         title="File Control ID",
         description="O | Item #00077",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_12: Optional[str] = Field(
@@ -209,6 +223,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.12",
         title="Reference File Control ID",
         description="O | Item #00078",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_13: Optional[HD] = Field(
@@ -221,6 +236,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.13",
         title="File Sending Network Address",
         description="O | Item #02269",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fhs_14: Optional[HD] = Field(
@@ -233,6 +249,7 @@ class FHS(HL7Model):
         serialization_alias="FHS.14",
         title="File Receiving Network Address",
         description="O | Item #02270",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("fhs_7", mode='before')

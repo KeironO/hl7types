@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class AD(HL7Model):
+class AD(HL7Composite):
     """Address (S2.9.1).
 
     Attributes
@@ -42,6 +42,9 @@ class AD(HL7Model):
         AD.8 (opt) - other geographic designation (ST)
     """
 
+    datatype_id = 'AD'
+    version = '2.4'
+
     ad_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -51,6 +54,7 @@ class AD(HL7Model):
         ),
         serialization_alias="AD.1",
         title="street address (ST)",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ad_2: Optional[str] = Field(
@@ -62,6 +66,7 @@ class AD(HL7Model):
         ),
         serialization_alias="AD.2",
         title="other designation",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ad_3: Optional[str] = Field(
@@ -73,6 +78,7 @@ class AD(HL7Model):
         ),
         serialization_alias="AD.3",
         title="city",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ad_4: Optional[str] = Field(
@@ -84,6 +90,7 @@ class AD(HL7Model):
         ),
         serialization_alias="AD.4",
         title="state or province",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ad_5: Optional[str] = Field(
@@ -95,6 +102,7 @@ class AD(HL7Model):
         ),
         serialization_alias="AD.5",
         title="zip or postal code",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ad_6: Optional[str] = Field(
@@ -106,6 +114,7 @@ class AD(HL7Model):
         ),
         serialization_alias="AD.6",
         title="country",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ad_7: Optional[str] = Field(
@@ -117,6 +126,7 @@ class AD(HL7Model):
         ),
         serialization_alias="AD.7",
         title="address type",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ad_8: Optional[str] = Field(
@@ -128,6 +138,7 @@ class AD(HL7Model):
         ),
         serialization_alias="AD.8",
         title="other geographic designation",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

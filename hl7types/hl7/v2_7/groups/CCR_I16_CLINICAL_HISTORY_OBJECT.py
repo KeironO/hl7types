@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ACC import ACC
 from ..segments.AL1 import AL1
@@ -36,7 +36,7 @@ _RF1 = RF1
 _RMI = RMI
 
 
-class CCR_I16_CLINICAL_HISTORY_OBJECT(HL7Model):
+class CCR_I16_CLINICAL_HISTORY_OBJECT(HL7Group):
     """HL7 v2 CCR_I16.CLINICAL_HISTORY_OBJECT group.
 
     Attributes:
@@ -52,6 +52,38 @@ class CCR_I16_CLINICAL_HISTORY_OBJECT(HL7Model):
         DG1 (Optional[DG1]): Diagnosis, optional
         DRG (Optional[DRG]): Diagnosis Related Group, optional
     """
+
+    group_name = 'CCR_I16.CLINICAL_HISTORY_OBJECT'
+    version = '2.7'
+    declared_members = (
+        Member('OBR', _OBR, 1, 0, 1, 'segment'),
+        Member('ODS', _ODS, 2, 0, 1, 'segment'),
+        Member('PR1', _PR1, 3, 0, 1, 'segment'),
+        Member('RF1', _RF1, 4, 0, 1, 'segment'),
+        Member('AL1', _AL1, 5, 0, 1, 'segment'),
+        Member('IAM', _IAM, 6, 0, 1, 'segment'),
+        Member('ACC', _ACC, 7, 0, 1, 'segment'),
+        Member('RMI', _RMI, 8, 0, 1, 'segment'),
+        Member('DB1', _DB1, 9, 0, 1, 'segment'),
+        Member('DG1', _DG1, 10, 0, 1, 'segment'),
+        Member('DRG', _DRG, 11, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('choice', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBR', _OBR, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('ODS', _ODS, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('PR1', _PR1, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('RF1', _RF1, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('AL1', _AL1, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 1, 1, member=Member('IAM', _IAM, 6, 1, 1, 'segment')),
+            Particle('member', (1, 7), 1, 1, member=Member('ACC', _ACC, 7, 1, 1, 'segment')),
+            Particle('member', (1, 8), 1, 1, member=Member('RMI', _RMI, 8, 1, 1, 'segment')),
+            Particle('member', (1, 9), 1, 1, member=Member('DB1', _DB1, 9, 1, 1, 'segment')),
+            Particle('member', (1, 10), 1, 1, member=Member('DG1', _DG1, 10, 1, 1, 'segment')),
+            Particle('member', (1, 11), 1, 1, member=Member('DRG', _DRG, 11, 1, 1, 'segment')),
+        )),
+    )
 
     OBR: Optional[_OBR] = Field(
         default=None,

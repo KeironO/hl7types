@@ -8,11 +8,14 @@ Type: Segment
 from __future__ import annotations
 
 from pydantic import ConfigDict
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class ED(HL7Model):
+class ED(HL7Segment):
     """Encapsulated Data (wrong segment) (S7.11.2)."""
+
+    segment_id = 'ED'
+    version = '2.6'
 
     pass
 

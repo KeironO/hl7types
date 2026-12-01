@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .FN import FN
 
 
-class PN(HL7Model):
+class PN(HL7Composite):
     """Person name (S2.8.29).
 
     Attributes
@@ -38,6 +38,9 @@ class PN(HL7Model):
         PN.6 (opt) - degree (e.g., MD) (IS)
     """
 
+    datatype_id = 'PN'
+    version = '2.3.1'
+
     pn_1: Optional[FN] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -47,6 +50,7 @@ class PN(HL7Model):
         ),
         serialization_alias="PN.1",
         title="family+last name",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'FN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pn_2: Optional[str] = Field(
@@ -58,6 +62,7 @@ class PN(HL7Model):
         ),
         serialization_alias="PN.2",
         title="given name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pn_3: Optional[str] = Field(
@@ -69,6 +74,7 @@ class PN(HL7Model):
         ),
         serialization_alias="PN.3",
         title="middle initial or name",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pn_4: Optional[str] = Field(
@@ -80,6 +86,7 @@ class PN(HL7Model):
         ),
         serialization_alias="PN.4",
         title="suffix (e.g., JR or III)",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pn_5: Optional[str] = Field(
@@ -91,6 +98,7 @@ class PN(HL7Model):
         ),
         serialization_alias="PN.5",
         title="prefix (e.g., DR)",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pn_6: Optional[str] = Field(
@@ -102,6 +110,7 @@ class PN(HL7Model):
         ),
         serialization_alias="PN.6",
         title="degree (e.g., MD)",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

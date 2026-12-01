@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class NR(HL7Model):
+class NR(HL7Composite):
     """Numeric range (S2.A.48).
 
     Attributes
@@ -28,6 +28,9 @@ class NR(HL7Model):
         NR.2 (opt) - High Value (NM)
     """
 
+    datatype_id = 'NR'
+    version = '2.6'
+
     nr_1: Optional[str] = Field(
         default=None,
         max_length=16,
@@ -38,6 +41,7 @@ class NR(HL7Model):
         ),
         serialization_alias="NR.1",
         title="Low Value",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nr_2: Optional[str] = Field(
@@ -50,6 +54,7 @@ class NR(HL7Model):
         ),
         serialization_alias="NR.2",
         title="High Value",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("nr_1", "nr_2", mode='before')

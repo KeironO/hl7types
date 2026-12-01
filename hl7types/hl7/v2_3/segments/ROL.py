@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.EI import EI
@@ -17,7 +17,7 @@ from ..datatypes.TS import TS
 from ..datatypes.XCN import XCN
 
 
-class ROL(HL7Model):
+class ROL(HL7Segment):
     """Role (S12.3.3).
 
     Attributes
@@ -47,6 +47,9 @@ class ROL(HL7Model):
         ROL.8 - Role Action (Assumption) Reason (CE) O S12.3.3.8
     """
 
+    segment_id = 'ROL'
+    version = '2.3'
+
     rol_1: EI = Field(
         validation_alias=AliasChoices(
             "rol_1",
@@ -56,6 +59,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.1",
         title="Role Instance ID",
         description="R | Item #01206",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rol_2: str = Field(
@@ -67,6 +71,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.2",
         title="Action Code",
         description="R | Item #00816 | Table 0287 - Action Code | LEN:2",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rol_3: Optional[CE] = Field(
@@ -79,6 +84,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.3",
         title="Role",
         description="O | Item #01197",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_4: XCN = Field(
@@ -90,6 +96,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.4",
         title="Role Person",
         description="R | Item #01198",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rol_5: Optional[TS] = Field(
@@ -102,6 +109,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.5",
         title="Role Begin Date/Time",
         description="O | Item #01199",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_6: Optional[TS] = Field(
@@ -114,6 +122,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.6",
         title="Role End Date/Time",
         description="O | Item #01200",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_7: Optional[CE] = Field(
@@ -126,6 +135,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.7",
         title="Role Duration",
         description="O | Item #01201",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rol_8: Optional[CE] = Field(
@@ -138,6 +148,7 @@ class ROL(HL7Model):
         serialization_alias="ROL.8",
         title="Role Action (Assumption) Reason",
         description="O | Item #01205",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

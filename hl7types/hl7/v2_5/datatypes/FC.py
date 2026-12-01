@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .TS import TS
 
 
-class FC(HL7Model):
+class FC(HL7Composite):
     """Financial class (S2.A.29).
 
     Attributes
@@ -26,6 +26,9 @@ class FC(HL7Model):
         FC.2 (opt) - Effective Date (TS)
     """
 
+    datatype_id = 'FC'
+    version = '2.5'
+
     fc_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -35,6 +38,7 @@ class FC(HL7Model):
         ),
         serialization_alias="FC.1",
         title="Financial Class Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fc_2: Optional[TS] = Field(
@@ -46,6 +50,7 @@ class FC(HL7Model):
         ),
         serialization_alias="FC.2",
         title="Effective Date",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

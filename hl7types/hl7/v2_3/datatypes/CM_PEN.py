@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CM_PEN(HL7Model):
+class CM_PEN(HL7Composite):
     """Penalty.
 
     Attributes
@@ -28,6 +28,9 @@ class CM_PEN(HL7Model):
         CM_PEN.2 (opt) - penalty amount (NM)
     """
 
+    datatype_id = 'CM_PEN'
+    version = '2.3'
+
     cm_pen_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -37,6 +40,7 @@ class CM_PEN(HL7Model):
         ),
         serialization_alias="CM_PEN.1",
         title="penalty type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_pen_2: Optional[str] = Field(
@@ -48,6 +52,7 @@ class CM_PEN(HL7Model):
         ),
         serialization_alias="CM_PEN.2",
         title="penalty amount",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cm_pen_2", mode='before')

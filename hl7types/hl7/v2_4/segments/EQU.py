@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.EI import EI
 from ..datatypes.TS import TS
 
 
-class EQU(HL7Model):
+class EQU(HL7Segment):
     """Equipment Detail (S13.4.1).
 
     Attributes
@@ -37,6 +37,9 @@ class EQU(HL7Model):
         EQU.5 - Alert Level (CE) O S13.4.1.5 | 0367 - Alert level
     """
 
+    segment_id = 'EQU'
+    version = '2.4'
+
     equ_1: EI = Field(
         validation_alias=AliasChoices(
             "equ_1",
@@ -46,6 +49,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.1",
         title="Equipment Instance Identifier",
         description="R | Item #01479",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     equ_2: TS = Field(
@@ -57,6 +61,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.2",
         title="Event Date/Time",
         description="R | Item #01322",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     equ_3: Optional[CE] = Field(
@@ -69,6 +74,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.3",
         title="Equipment State",
         description="C | Item #01323 | Table 0365 - Equipment state",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     equ_4: Optional[CE] = Field(
@@ -81,6 +87,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.4",
         title="Local/Remote Control State",
         description="O | Item #01324 | Table 0366 - Local/remote control state",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     equ_5: Optional[CE] = Field(
@@ -93,6 +100,7 @@ class EQU(HL7Model):
         serialization_alias="EQU.5",
         title="Alert Level",
         description="O | Item #01325 | Table 0367 - Alert level",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

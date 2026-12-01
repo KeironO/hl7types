@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ORC import ORC
 from ..segments.PRT import PRT
@@ -33,7 +33,7 @@ _RXD = RXD
 _RXR = RXR
 
 
-class RSP_K31_ORDER(HL7Model):
+class RSP_K31_ORDER(HL7Group):
     """HL7 v2 RSP_K31.ORDER group.
 
     Attributes:
@@ -47,6 +47,34 @@ class RSP_K31_ORDER(HL7Model):
         RXC (Optional[List[RXC]]): Pharmacy/Treatment Component Order, optional
         OBSERVATION (Optional[List[RSP_K31_OBSERVATION]]): optional
     """
+
+    group_name = 'RSP_K31.ORDER'
+    version = '2.7.1'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _RSP_K31_TIMING, 2, 0, None, 'group'),
+        Member('ORDER_DETAIL', _RSP_K31_ORDER_DETAIL, 3, 0, 1, 'group'),
+        Member('ENCODING', _RSP_K31_ENCODING, 4, 0, 1, 'group'),
+        Member('RXD', _RXD, 5, 1, 1, 'segment'),
+        Member('PRT', _PRT, 6, 0, None, 'segment'),
+        Member('RXR', _RXR, 7, 1, None, 'segment'),
+        Member('RXC', _RXC, 8, 0, None, 'segment'),
+        Member('OBSERVATION', _RSP_K31_OBSERVATION, 9, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _RSP_K31_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, 1, member=Member('ORDER_DETAIL', _RSP_K31_ORDER_DETAIL, 3, 0, 1, 'group')),
+            Particle('member', (1, 4), 0, 1, member=Member('ENCODING', _RSP_K31_ENCODING, 4, 0, 1, 'group')),
+            Particle('member', (1, 5), 1, 1, member=Member('RXD', _RXD, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('PRT', _PRT, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 1, None, member=Member('RXR', _RXR, 7, 1, None, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('RXC', _RXC, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('OBSERVATION', _RSP_K31_OBSERVATION, 9, 0, None, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

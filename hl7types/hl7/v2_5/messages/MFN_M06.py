@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MFI import MFI
 from ..segments.MSH import MSH
@@ -23,7 +23,7 @@ _MSH = MSH
 _SFT = SFT
 
 
-class MFN_M06(HL7Model):
+class MFN_M06(HL7Message):
     """MFN/MFK - Clinical study with phases and schedules master file (S8.4.1).
 
     Attributes:
@@ -32,6 +32,24 @@ class MFN_M06(HL7Model):
         MFI (MFI): Master File Identification, required
         MF_CLIN_STUDY (List[MFN_M06_MF_CLIN_STUDY]): required
     """
+
+    structure_id = 'MFN_M06'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('MFI', _MFI, 3, 1, 1, 'segment'),
+        Member('MF_CLIN_STUDY', _MFN_M06_MF_CLIN_STUDY, 4, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('MFI', _MFI, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, None, member=Member('MF_CLIN_STUDY', _MFN_M06_MF_CLIN_STUDY, 4, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

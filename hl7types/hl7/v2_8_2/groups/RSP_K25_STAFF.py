@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AFF import AFF
 from ..segments.CER import CER
@@ -34,7 +34,7 @@ _ROL = ROL
 _STF = STF
 
 
-class RSP_K25_STAFF(HL7Model):
+class RSP_K25_STAFF(HL7Group):
     """HL7 v2 RSP_K25.STAFF group.
 
     Attributes:
@@ -49,6 +49,36 @@ class RSP_K25_STAFF(HL7Model):
         PRT (Optional[List[PRT]]): Participation Information, optional
         ROL (Optional[List[ROL]]): Role, optional
     """
+
+    group_name = 'RSP_K25.STAFF'
+    version = '2.8.2'
+    declared_members = (
+        Member('STF', _STF, 1, 1, 1, 'segment'),
+        Member('PRA', _PRA, 2, 0, None, 'segment'),
+        Member('ORG', _ORG, 3, 0, None, 'segment'),
+        Member('AFF', _AFF, 4, 0, None, 'segment'),
+        Member('LAN', _LAN, 5, 0, None, 'segment'),
+        Member('EDU', _EDU, 6, 0, None, 'segment'),
+        Member('CER', _CER, 7, 0, None, 'segment'),
+        Member('NK1', _NK1, 8, 0, None, 'segment'),
+        Member('PRT', _PRT, 9, 0, None, 'segment'),
+        Member('ROL', _ROL, 10, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('STF', _STF, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRA', _PRA, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ORG', _ORG, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('AFF', _AFF, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('LAN', _LAN, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('EDU', _EDU, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('CER', _CER, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('NK1', _NK1, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('PRT', _PRT, 9, 0, None, 'segment')),
+            Particle('member', (1, 10), 0, None, member=Member('ROL', _ROL, 10, 0, None, 'segment')),
+        )),
+    )
 
     STF: _STF = Field(
         title="STF",

@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -22,7 +22,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class PRB(HL7Model):
+class PRB(HL7Segment):
     """Problem Details (S12.4.2).
 
     Attributes
@@ -112,6 +112,9 @@ class PRB(HL7Model):
         PRB.28 - Mood Code (CNE) C S12.4.2.28 | 0725 - Mood Codes
     """
 
+    segment_id = 'PRB'
+    version = '2.8.1'
+
     prb_1: str = Field(
         validation_alias=AliasChoices(
             "prb_1",
@@ -121,6 +124,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.1",
         title="Action Code",
         description="R | Item #00816 | Table 0206 - Segment Action Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     prb_2: str = Field(
@@ -132,6 +136,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.2",
         title="Action Date/Time",
         description="R | Item #00817",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     prb_3: CWE = Field(
@@ -143,6 +148,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.3",
         title="Problem ID",
         description="R | Item #00838",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     prb_4: EI = Field(
@@ -154,6 +160,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.4",
         title="Problem Instance ID",
         description="R | Item #00839",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     prb_5: Optional[EI] = Field(
@@ -166,6 +173,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.5",
         title="Episode of Care ID",
         description="O | Item #00820",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_6: Optional[str] = Field(
@@ -178,6 +186,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.6",
         title="Problem List Priority",
         description="O | Item #00841",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_7: Optional[str] = Field(
@@ -190,6 +199,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.7",
         title="Problem Established Date/Time",
         description="O | Item #00842",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_8: Optional[str] = Field(
@@ -202,6 +212,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.8",
         title="Anticipated Problem Resolution Date/Time",
         description="O | Item #00843",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_9: Optional[str] = Field(
@@ -214,6 +225,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.9",
         title="Actual Problem Resolution Date/Time",
         description="O | Item #00844",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_10: Optional[CWE] = Field(
@@ -226,6 +238,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.10",
         title="Problem Classification",
         description="O | Item #00845",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_11: Optional[List[CWE]] = Field(
@@ -238,6 +251,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.11",
         title="Problem Management Discipline",
         description="O | Item #00846",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prb_12: Optional[CWE] = Field(
@@ -250,6 +264,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.12",
         title="Problem Persistence",
         description="O | Item #00847",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_13: Optional[CWE] = Field(
@@ -262,6 +277,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.13",
         title="Problem Confirmation Status",
         description="O | Item #00848",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_14: Optional[CWE] = Field(
@@ -274,6 +290,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.14",
         title="Problem Life Cycle Status",
         description="O | Item #00849",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_15: Optional[str] = Field(
@@ -286,6 +303,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.15",
         title="Problem Life Cycle Status Date/Time",
         description="O | Item #00850",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_16: Optional[str] = Field(
@@ -298,6 +316,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.16",
         title="Problem Date of Onset",
         description="O | Item #00851",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_17: Optional[str] = Field(
@@ -310,6 +329,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.17",
         title="Problem Onset Text",
         description="O | Item #00852",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_18: Optional[CWE] = Field(
@@ -322,6 +342,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.18",
         title="Problem Ranking",
         description="O | Item #00853",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_19: Optional[CWE] = Field(
@@ -334,6 +355,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.19",
         title="Certainty of Problem",
         description="O | Item #00854",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_20: Optional[str] = Field(
@@ -346,6 +368,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.20",
         title="Probability of Problem (0-1)",
         description="O | Item #00855",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_21: Optional[CWE] = Field(
@@ -358,6 +381,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.21",
         title="Individual Awareness of Problem",
         description="O | Item #00856",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_22: Optional[CWE] = Field(
@@ -370,6 +394,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.22",
         title="Problem Prognosis",
         description="O | Item #00857",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_23: Optional[CWE] = Field(
@@ -382,6 +407,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.23",
         title="Individual Awareness of Prognosis",
         description="O | Item #00858",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_24: Optional[str] = Field(
@@ -394,6 +420,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.24",
         title="Family/Significant Other Awareness of Problem/Prognosis",
         description="O | Item #00859",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_25: Optional[CWE] = Field(
@@ -406,6 +433,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.25",
         title="Security/Sensitivity",
         description="O | Item #00823",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_26: Optional[CWE] = Field(
@@ -418,6 +446,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.26",
         title="Problem Severity",
         description="O | Item #02234 | Table 0836 - Problem Severity",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_27: Optional[CWE] = Field(
@@ -430,6 +459,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.27",
         title="Problem Perspective",
         description="O | Item #02235 | Table 0838 - Problem Perspective",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prb_28: Optional[CNE] = Field(
@@ -442,6 +472,7 @@ class PRB(HL7Model):
         serialization_alias="PRB.28",
         title="Mood Code",
         description="C | Item #02237 | Table 0725 - Mood Codes",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("prb_2", "prb_7", "prb_8", "prb_9", "prb_15", "prb_16", mode='before')

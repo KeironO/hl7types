@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.EI import EI
 from ..datatypes.XAD import XAD
@@ -17,7 +17,7 @@ from ..datatypes.XCN import XCN
 from ..datatypes.XTN import XTN
 
 
-class FAC(HL7Model):
+class FAC(HL7Segment):
     """Facility (S7.12.6).
 
     Attributes
@@ -59,6 +59,9 @@ class FAC(HL7Model):
         FAC.12 - Signature Authority Telecommunication (XTN) O S7.12.6.12
     """
 
+    segment_id = 'FAC'
+    version = '2.4'
+
     fac_1: EI = Field(
         validation_alias=AliasChoices(
             "fac_1",
@@ -68,6 +71,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.1",
         title="Facility ID-FAC",
         description="R | Item #01262",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     fac_2: Optional[str] = Field(
@@ -80,6 +84,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.2",
         title="Facility Type",
         description="O | Item #01263 | Table 0331 - Facility type | LEN:1",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fac_3: List[XAD] = Field(
@@ -92,6 +97,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.3",
         title="Facility Address",
         description="R | Item #01264",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XAD', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     fac_4: XTN = Field(
@@ -103,6 +109,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.4",
         title="Facility Telecommunication",
         description="R | Item #01265",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'XTN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     fac_5: Optional[List[XCN]] = Field(
@@ -115,6 +122,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.5",
         title="Contact Person",
         description="O | Item #01266",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     fac_6: Optional[List[str]] = Field(
@@ -127,6 +135,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.6",
         title="Contact Title",
         description="O | Item #01267 | LEN:60",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     fac_7: Optional[List[XAD]] = Field(
@@ -139,6 +148,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.7",
         title="Contact Address",
         description="O | Item #01166",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     fac_8: Optional[List[XTN]] = Field(
@@ -151,6 +161,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.8",
         title="Contact Telecommunication",
         description="O | Item #01269",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     fac_9: List[XCN] = Field(
@@ -163,6 +174,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.9",
         title="Signature Authority",
         description="R | Item #01270",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     fac_10: Optional[str] = Field(
@@ -175,6 +187,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.10",
         title="Signature Authority Title",
         description="O | Item #01271 | LEN:60",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fac_11: Optional[List[XAD]] = Field(
@@ -187,6 +200,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.11",
         title="Signature Authority Address",
         description="O | Item #01272",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     fac_12: Optional[XTN] = Field(
@@ -199,6 +213,7 @@ class FAC(HL7Model):
         serialization_alias="FAC.12",
         title="Signature Authority Telecommunication",
         description="O | Item #01273",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

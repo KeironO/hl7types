@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 
 
-class RMI(HL7Model):
+class RMI(HL7Segment):
     """Risk Management Incident (S6.5.14).
 
     Attributes
@@ -30,6 +30,9 @@ class RMI(HL7Model):
         RMI.3 - Incident Type Code (CE) O S6.5.14.3 | 0428 - Incident type code
     """
 
+    segment_id = 'RMI'
+    version = '2.4'
+
     rmi_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -42,6 +45,7 @@ class RMI(HL7Model):
         description=(
             "O | Item #01530 | Table 0427 - Risk management incident code"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rmi_2: Optional[TS] = Field(
@@ -54,6 +58,7 @@ class RMI(HL7Model):
         serialization_alias="RMI.2",
         title="Date/Time Incident",
         description="O | Item #01531",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rmi_3: Optional[CE] = Field(
@@ -66,6 +71,7 @@ class RMI(HL7Model):
         serialization_alias="RMI.3",
         title="Incident Type Code",
         description="O | Item #01533 | Table 0428 - Incident type code",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

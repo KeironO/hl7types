@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.DLT import DLT
@@ -20,7 +20,7 @@ from ..datatypes.RFR import RFR
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OM2(HL7Model):
+class OM2(HL7Segment):
     """Numeric Observation (S8.8.10).
 
     Attributes
@@ -56,6 +56,9 @@ class OM2(HL7Model):
         OM2.10 - Minimum Meaningful Increments (NM) O S8.8.10.10
     """
 
+    segment_id = 'OM2'
+    version = '2.8.2'
+
     om2_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -66,6 +69,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.1",
         title="Sequence Number - Test/Observation Master File",
         description="O | Item #00586",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om2_2: Optional[CWE] = Field(
@@ -78,6 +82,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.2",
         title="Units of Measure",
         description="O | Item #00627 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om2_3: Optional[List[str]] = Field(
@@ -90,6 +95,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.3",
         title="Range of Decimal Precision",
         description="O | Item #00628",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om2_4: Optional[CWE] = Field(
@@ -102,6 +108,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.4",
         title="Corresponding SI Units of Measure",
         description="O | Item #00629 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om2_5: Optional[str] = Field(
@@ -114,6 +121,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.5",
         title="SI Conversion Factor",
         description="O | Item #00630",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om2_6: Optional[List[RFR]] = Field(
@@ -128,6 +136,7 @@ class OM2(HL7Model):
             "Reference (Normal) Range for Ordinal and Continuous Observations"
         ),
         description="O | Item #00631",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'RFR', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om2_7: Optional[List[RFR]] = Field(
@@ -140,6 +149,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.7",
         title="Critical Range for Ordinal and Continuous Observations",
         description="O | Item #00632",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'RFR', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om2_8: Optional[RFR] = Field(
@@ -152,6 +162,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.8",
         title="Absolute Range for Ordinal and Continuous Observations",
         description="O | Item #00633",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'RFR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om2_9: Optional[List[DLT]] = Field(
@@ -164,6 +175,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.9",
         title="Delta Check Criteria",
         description="O | Item #00634",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DLT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om2_10: Optional[str] = Field(
@@ -176,6 +188,7 @@ class OM2(HL7Model):
         serialization_alias="OM2.10",
         title="Minimum Meaningful Increments",
         description="O | Item #00635",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("om2_1", "om2_3", "om2_10", mode='before')

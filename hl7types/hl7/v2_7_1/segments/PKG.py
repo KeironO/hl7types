@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CP import CP
@@ -23,7 +23,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class PKG(HL7Model):
+class PKG(HL7Segment):
     """Item Packaging (S17.4.5).
 
     Attributes
@@ -50,6 +50,9 @@ class PKG(HL7Model):
         PKG.7 - Future Item Price Effective Date (DTM) O S17.4.5.7
     """
 
+    segment_id = 'PKG'
+    version = '2.7.1'
+
     pkg_1: str = Field(
         validation_alias=AliasChoices(
             "pkg_1",
@@ -59,6 +62,7 @@ class PKG(HL7Model):
         serialization_alias="PKG.1",
         title="Set Id - PKG",
         description="R | Item #02221 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pkg_2: Optional[CWE] = Field(
@@ -71,6 +75,7 @@ class PKG(HL7Model):
         serialization_alias="PKG.2",
         title="Packaging Units",
         description="O | Item #02222 | Table 0818 - Package",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pkg_3: Optional[CNE] = Field(
@@ -83,6 +88,7 @@ class PKG(HL7Model):
         serialization_alias="PKG.3",
         title="Default Order Unit Of Measure Indicator",
         description="O | Item #02223 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pkg_4: Optional[str] = Field(
@@ -95,6 +101,7 @@ class PKG(HL7Model):
         serialization_alias="PKG.4",
         title="Package Quantity",
         description="O | Item #02224",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pkg_5: Optional[CP] = Field(
@@ -107,6 +114,7 @@ class PKG(HL7Model):
         serialization_alias="PKG.5",
         title="Price",
         description="O | Item #02225",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pkg_6: Optional[CP] = Field(
@@ -119,6 +127,7 @@ class PKG(HL7Model):
         serialization_alias="PKG.6",
         title="Future Item Price",
         description="O | Item #02226",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pkg_7: Optional[str] = Field(
@@ -131,6 +140,7 @@ class PKG(HL7Model):
         serialization_alias="PKG.7",
         title="Future Item Price Effective Date",
         description="O | Item #02227",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pkg_1", mode='before')

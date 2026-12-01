@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.XCN import XCN
@@ -21,7 +21,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class NTE(HL7Model):
+class NTE(HL7Segment):
     """Notes and Comments (S2.14.10).
 
     Attributes
@@ -51,6 +51,9 @@ class NTE(HL7Model):
         NTE.8 - Expiration Date (DTM) O S2.14.10.8
     """
 
+    segment_id = 'NTE'
+    version = '2.8.1'
+
     nte_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -61,6 +64,7 @@ class NTE(HL7Model):
         serialization_alias="NTE.1",
         title="Set ID - NTE",
         description="O | Item #00096",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nte_2: Optional[str] = Field(
@@ -73,6 +77,7 @@ class NTE(HL7Model):
         serialization_alias="NTE.2",
         title="Source of Comment",
         description="O | Item #00097 | Table 0105 - Source of Comment | LEN:1",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nte_3: Optional[List[str]] = Field(
@@ -85,6 +90,7 @@ class NTE(HL7Model):
         serialization_alias="NTE.3",
         title="Comment",
         description="O | Item #00098",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     nte_4: Optional[CWE] = Field(
@@ -97,6 +103,7 @@ class NTE(HL7Model):
         serialization_alias="NTE.4",
         title="Comment Type",
         description="O | Item #01318 | Table 0364 - Comment Type",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nte_5: Optional[XCN] = Field(
@@ -109,6 +116,7 @@ class NTE(HL7Model):
         serialization_alias="NTE.5",
         title="Entered By",
         description="O | Item #00224",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nte_6: Optional[str] = Field(
@@ -121,6 +129,7 @@ class NTE(HL7Model):
         serialization_alias="NTE.6",
         title="Entered Date/Time",
         description="O | Item #00661",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nte_7: Optional[str] = Field(
@@ -133,6 +142,7 @@ class NTE(HL7Model):
         serialization_alias="NTE.7",
         title="Effective Start Date",
         description="O | Item #01004",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nte_8: Optional[str] = Field(
@@ -145,6 +155,7 @@ class NTE(HL7Model):
         serialization_alias="NTE.8",
         title="Expiration Date",
         description="O | Item #02185",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("nte_1", mode='before')

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.GT1 import GT1
 from ..segments.MSH import MSH
@@ -31,7 +31,7 @@ _QRF = QRF
 _RQC_I05_PROVIDER = RQC_I05_PROVIDER
 
 
-class RQC_I05(HL7Model):
+class RQC_I05(HL7Message):
     """RQC/RCI - Request for patient clinical information.
 
     Attributes:
@@ -44,6 +44,32 @@ class RQC_I05(HL7Model):
         GT1 (Optional[List[GT1]]): Guarantor, optional
         NTE (Optional[List[NTE]]): Notes and comments segment, optional
     """
+
+    structure_id = 'RQC_I05'
+    version = '2.3'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('QRD', _QRD, 2, 1, 1, 'segment'),
+        Member('QRF', _QRF, 3, 0, 1, 'segment'),
+        Member('PROVIDER', _RQC_I05_PROVIDER, 4, 1, None, 'group'),
+        Member('PID', _PID, 5, 1, 1, 'segment'),
+        Member('NK1', _NK1, 6, 0, None, 'segment'),
+        Member('GT1', _GT1, 7, 0, None, 'segment'),
+        Member('NTE', _NTE, 8, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('QRD', _QRD, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('QRF', _QRF, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 1, None, member=Member('PROVIDER', _RQC_I05_PROVIDER, 4, 1, None, 'group')),
+            Particle('member', (1, 5), 1, 1, member=Member('PID', _PID, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('NK1', _NK1, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('GT1', _GT1, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('NTE', _NTE, 8, 0, None, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

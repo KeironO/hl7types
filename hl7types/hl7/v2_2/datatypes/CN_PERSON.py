@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CN_PERSON(HL7Model):
+class CN_PERSON(HL7Composite):
     """Cn für personen.
 
     Attributes
@@ -42,6 +42,9 @@ class CN_PERSON(HL7Model):
         CN_PERSON.8 (opt) - source table id (ID)
     """
 
+    datatype_id = 'CN_PERSON'
+    version = '2.2'
+
     cn_person_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -51,6 +54,7 @@ class CN_PERSON(HL7Model):
         ),
         serialization_alias="CN_PERSON.1",
         title="ID number",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_person_2: Optional[str] = Field(
@@ -62,6 +66,7 @@ class CN_PERSON(HL7Model):
         ),
         serialization_alias="CN_PERSON.2",
         title="familiy name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_person_3: Optional[str] = Field(
@@ -73,6 +78,7 @@ class CN_PERSON(HL7Model):
         ),
         serialization_alias="CN_PERSON.3",
         title="given name",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_person_4: Optional[str] = Field(
@@ -84,6 +90,7 @@ class CN_PERSON(HL7Model):
         ),
         serialization_alias="CN_PERSON.4",
         title="middle initial or name",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_person_5: Optional[str] = Field(
@@ -95,6 +102,7 @@ class CN_PERSON(HL7Model):
         ),
         serialization_alias="CN_PERSON.5",
         title="suffix (e.g. JR or III)",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_person_6: Optional[str] = Field(
@@ -106,6 +114,7 @@ class CN_PERSON(HL7Model):
         ),
         serialization_alias="CN_PERSON.6",
         title="prefix (e.g. DR)",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_person_7: Optional[str] = Field(
@@ -117,6 +126,7 @@ class CN_PERSON(HL7Model):
         ),
         serialization_alias="CN_PERSON.7",
         title="degree (e.g. MD)",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_person_8: Optional[str] = Field(
@@ -128,6 +138,7 @@ class CN_PERSON(HL7Model):
         ),
         serialization_alias="CN_PERSON.8",
         title="source table id",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

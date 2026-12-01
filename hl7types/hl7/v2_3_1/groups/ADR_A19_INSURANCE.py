@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.IN1 import IN1
 from ..segments.IN2 import IN2
@@ -20,7 +20,7 @@ _IN2 = IN2
 _IN3 = IN3
 
 
-class ADR_A19_INSURANCE(HL7Model):
+class ADR_A19_INSURANCE(HL7Group):
     """HL7 v2 ADR_A19.INSURANCE group.
 
     Attributes:
@@ -28,6 +28,22 @@ class ADR_A19_INSURANCE(HL7Model):
         IN2 (Optional[IN2]): IN2 - insurance additional information segment, optional
         IN3 (Optional[List[IN3]]): IN3 - insurance additional information, certification segment, optional
     """
+
+    group_name = 'ADR_A19.INSURANCE'
+    version = '2.3.1'
+    declared_members = (
+        Member('IN1', _IN1, 1, 1, 1, 'segment'),
+        Member('IN2', _IN2, 2, 0, 1, 'segment'),
+        Member('IN3', _IN3, 3, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('IN1', _IN1, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('IN2', _IN2, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('IN3', _IN3, 3, 0, None, 'segment')),
+        )),
+    )
 
     IN1: _IN1 = Field(
         title="IN1",

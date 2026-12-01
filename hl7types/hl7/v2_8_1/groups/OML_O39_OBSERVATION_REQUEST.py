@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTD import CTD
 from ..segments.DG1 import DG1
@@ -31,7 +31,7 @@ _PRT = PRT
 _TCD = TCD
 
 
-class OML_O39_OBSERVATION_REQUEST(HL7Model):
+class OML_O39_OBSERVATION_REQUEST(HL7Group):
     """HL7 v2 OML_O39.OBSERVATION_REQUEST group.
 
     Attributes:
@@ -44,6 +44,32 @@ class OML_O39_OBSERVATION_REQUEST(HL7Model):
         OBSERVATION (Optional[List[OML_O39_OBSERVATION]]): optional
         SPECIMEN_SHIPMENT (Optional[List[OML_O39_SPECIMEN_SHIPMENT]]): optional
     """
+
+    group_name = 'OML_O39.OBSERVATION_REQUEST'
+    version = '2.8.1'
+    declared_members = (
+        Member('OBR', _OBR, 1, 1, 1, 'segment'),
+        Member('TCD', _TCD, 2, 0, 1, 'segment'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('PRT', _PRT, 4, 0, None, 'segment'),
+        Member('CTD', _CTD, 5, 0, 1, 'segment'),
+        Member('DG1', _DG1, 6, 0, None, 'segment'),
+        Member('OBSERVATION', _OML_O39_OBSERVATION, 7, 0, None, 'group'),
+        Member('SPECIMEN_SHIPMENT', _OML_O39_SPECIMEN_SHIPMENT, 8, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBR', _OBR, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('TCD', _TCD, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('PRT', _PRT, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('CTD', _CTD, 5, 0, 1, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('DG1', _DG1, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('OBSERVATION', _OML_O39_OBSERVATION, 7, 0, None, 'group')),
+            Particle('member', (1, 8), 0, None, member=Member('SPECIMEN_SHIPMENT', _OML_O39_SPECIMEN_SHIPMENT, 8, 0, None, 'group')),
+        )),
+    )
 
     OBR: _OBR = Field(
         title="OBR",

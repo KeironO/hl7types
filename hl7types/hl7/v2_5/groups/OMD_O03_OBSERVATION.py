@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.OBX import OBX
@@ -18,13 +18,27 @@ _NTE = NTE
 _OBX = OBX
 
 
-class OMD_O03_OBSERVATION(HL7Model):
+class OMD_O03_OBSERVATION(HL7Group):
     """HL7 v2 OMD_O03.OBSERVATION group.
 
     Attributes:
         OBX (OBX): Observation/Result, required
         NTE (Optional[List[NTE]]): Notes and Comments, optional
     """
+
+    group_name = 'OMD_O03.OBSERVATION'
+    version = '2.5'
+    declared_members = (
+        Member('OBX', _OBX, 1, 1, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBX', _OBX, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+        )),
+    )
 
     OBX: _OBX = Field(
         title="OBX",

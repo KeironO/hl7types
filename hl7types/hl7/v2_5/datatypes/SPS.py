@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 
 
-class SPS(HL7Model):
+class SPS(HL7Composite):
     """Specimen source (S2.A.72).
 
     Attributes
@@ -41,6 +41,9 @@ class SPS(HL7Model):
         SPS.7 (opt) - Specimen Role (CWE)
     """
 
+    datatype_id = 'SPS'
+    version = '2.5'
+
     sps_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -50,6 +53,7 @@ class SPS(HL7Model):
         ),
         serialization_alias="SPS.1",
         title="Specimen Source Name or Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sps_2: Optional[CWE] = Field(
@@ -61,6 +65,7 @@ class SPS(HL7Model):
         ),
         serialization_alias="SPS.2",
         title="Additives",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sps_3: Optional[str] = Field(
@@ -72,6 +77,7 @@ class SPS(HL7Model):
         ),
         serialization_alias="SPS.3",
         title="Specimen Collection Method",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sps_4: Optional[CWE] = Field(
@@ -83,6 +89,7 @@ class SPS(HL7Model):
         ),
         serialization_alias="SPS.4",
         title="Body Site",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sps_5: Optional[CWE] = Field(
@@ -94,6 +101,7 @@ class SPS(HL7Model):
         ),
         serialization_alias="SPS.5",
         title="Site Modifier",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sps_6: Optional[CWE] = Field(
@@ -105,6 +113,7 @@ class SPS(HL7Model):
         ),
         serialization_alias="SPS.6",
         title="Collection Method Modifier Code",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sps_7: Optional[CWE] = Field(
@@ -116,6 +125,7 @@ class SPS(HL7Model):
         ),
         serialization_alias="SPS.7",
         title="Specimen Role",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

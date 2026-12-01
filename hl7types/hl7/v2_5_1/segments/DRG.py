@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CP import CP
@@ -20,7 +20,7 @@ from ..datatypes.TS import TS
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class DRG(HL7Model):
+class DRG(HL7Segment):
     """Diagnosis Related Group (S6.5.3).
 
     Attributes
@@ -59,6 +59,9 @@ class DRG(HL7Model):
         DRG.11 - DRG Transfer Type (IS) O S6.5.3.11 | 0415 - DRG Transfer Type
     """
 
+    segment_id = 'DRG'
+    version = '2.5.1'
+
     drg_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -69,6 +72,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.1",
         title="Diagnostic Related Group",
         description="O | Item #00382 | Table 0055 - Diagnosis related group",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_2: Optional[TS] = Field(
@@ -81,6 +85,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.2",
         title="DRG Assigned Date/Time",
         description="O | Item #00769",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_3: Optional[str] = Field(
@@ -93,6 +98,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.3",
         title="DRG Approval Indicator",
         description="O | Item #00383 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_4: Optional[str] = Field(
@@ -107,6 +113,7 @@ class DRG(HL7Model):
         description=(
             "O | Item #00384 | Table 0056 - DRG grouper review code | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_5: Optional[CE] = Field(
@@ -119,6 +126,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.5",
         title="Outlier Type",
         description="O | Item #00385 | Table 0083 - Outlier Type",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_6: Optional[str] = Field(
@@ -131,6 +139,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.6",
         title="Outlier Days",
         description="O | Item #00386 | LEN:3",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_7: Optional[CP] = Field(
@@ -143,6 +152,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.7",
         title="Outlier Cost",
         description="O | Item #00387",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_8: Optional[str] = Field(
@@ -155,6 +165,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.8",
         title="DRG Payor",
         description="O | Item #00770 | Table 0229 - DRG Payor | LEN:1",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_9: Optional[CP] = Field(
@@ -167,6 +178,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.9",
         title="Outlier Reimbursement",
         description="O | Item #00771",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_10: Optional[str] = Field(
@@ -179,6 +191,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.10",
         title="Confidential Indicator",
         description="O | Item #00767 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_11: Optional[str] = Field(
@@ -191,6 +204,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.11",
         title="DRG Transfer Type",
         description="O | Item #01500 | Table 0415 - DRG Transfer Type | LEN:21",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("drg_6", mode='before')
