@@ -169,20 +169,53 @@ def err_from_pydantic_error(error: ErrorDetails, version: str) -> HL7Model:
             }
             kwargs["err_1"] = [eld_cls.model_validate(eld_data)]
 
-    if v >= (2, 5):
-        cwe_cls = _import_from_version(version, "datatypes", "CWE")
-        if cwe_cls is not None:
-            cwe_data = {"cwe_1": code, "cwe_2": display, "cwe_3": "HL70357"}
-            kwargs["err_3"] = cwe_cls.model_validate(cwe_data)
-
-        kwargs["err_4"] = "E"
-
-        erl_cls = _import_from_version(version, "datatypes", "ERL")
-        if erl_cls is not None and segment_id is not None and field_position is not None:
-            erl_data = {"erl_1": segment_id, "erl_2": "1", "erl_3": str(field_position)}
-            kwargs["err_2"] = [erl_cls.model_validate(erl_data)]
+    _add_modern_error_fields(kwargs, version, v, code, display, segment_id, field_position)
 
     return err_cls(**kwargs)
+
+
+def _add_modern_error_fields(
+    kwargs: dict[str, Any],
+    version: str,
+    parsed_version: tuple[int, ...],
+    code: str,
+    display: str,
+    segment_id: str | None,
+    field_position: int | None,
+) -> None:
+    """Add version 2.5 and later fields to an ``ERR`` segment.
+
+    Parameters
+    ----------
+    kwargs : dict[str, Any]
+        The ``ERR`` segment fields to update.
+    version : str
+        The HL7 version string used to locate datatype classes.
+    parsed_version : tuple[int, ...]
+        The parsed HL7 version.
+    code : str
+        The error code.
+    display : str
+        The display text for the error code.
+    segment_id : str | None
+        The segment identifier from the error location, if available.
+    field_position : int | None
+        The field position from the error location, if available.
+    """
+    if parsed_version < (2, 5):
+        return
+
+    cwe_cls = _import_from_version(version, "datatypes", "CWE")
+    if cwe_cls is not None:
+        cwe_data = {"cwe_1": code, "cwe_2": display, "cwe_3": "HL70357"}
+        kwargs["err_3"] = cwe_cls.model_validate(cwe_data)
+
+    kwargs["err_4"] = "E"
+
+    erl_cls = _import_from_version(version, "datatypes", "ERL")
+    if erl_cls is not None and segment_id is not None and field_position is not None:
+        erl_data = {"erl_1": segment_id, "erl_2": "1", "erl_3": str(field_position)}
+        kwargs["err_2"] = [erl_cls.model_validate(erl_data)]
 
 
 def errs_from_exception(exc: Exception, version: str) -> list[HL7Model]:
