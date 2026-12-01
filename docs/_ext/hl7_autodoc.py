@@ -247,64 +247,70 @@ def _class_to_rst(
 
 
 def _class_fields_to_rst(fields: list[FieldInfo], version: str, category: str) -> list[str]:
-    _hl7_usage = frozenset("ROCBWX")
-
-    def _opt(fi: FieldInfo) -> str:
-        raw, _, _, _ = _parse_desc(fi.description)
-        return raw if raw in _hl7_usage else ("R" if fi.required else "O")
-
-    lines: list[str] = []
     if category == "segments":
-        lines = [
-            ".. list-table::",
-            "   :header-rows: 1",
-            "   :widths: auto",
-            "",
-            "   * - SEQ",
-            "     - Field",
-            "     - LEN",
-            "     - DT",
-            "     - OPT",
-            "     - TBL#",
-            "     - ITEM#",
-            "     - ELEMENT NAME",
-        ]
-        for fi in fields:
-            seq = fi.alias.split(".")[-1] if fi.alias else ""
-            _, item, tbl, length = _parse_desc(fi.description)
-            ann = fi.annotation
-            is_list = "List[" in ann
-            inner = _type_rst(_unwrap_annotation(ann), version)
-            dt_cell = f"list[{inner}]" if is_list else inner
-            lines += [
-                f"   * - {seq}",
-                f"     - ``{fi.name}``",
-                f"     - {length}",
-                f"     - {dt_cell}",
-                f"     - {_opt(fi)}",
-                f"     - {tbl}",
-                f"     - {item}",
-                f"     - {fi.title}",
-            ]
-    else:
-        show_alias = any(fi.alias for fi in fields)
-        header = ["   * - Field"]
-        if show_alias:
-            header.append("     - HL7")
-        header += ["     - Type", "     - OPT", "     - Description"]
-        lines += [".. list-table::", "   :header-rows: 1", "   :widths: auto", ""] + header
-        for fi in fields:
-            desc = fi.title or fi.description or ""
-            ann = fi.annotation
-            is_list = "List[" in ann
-            inner = _type_rst(_unwrap_annotation(ann), version)
-            type_cell = f"list[{inner}]" if is_list else inner
-            row = [f"   * - ``{fi.name}``"]
-            if show_alias:
-                row.append(f"     - {fi.alias}")
-            row += [f"     - {type_cell}", f"     - {_opt(fi)}", f"     - {desc}"]
-            lines += row
+        return _segment_fields_to_rst(fields, version)
+    return _composite_fields_to_rst(fields, version)
 
+
+def _field_opt(fi: FieldInfo) -> str:
+    _hl7_usage = frozenset("ROCBWX")
+    raw, _, _, _ = _parse_desc(fi.description)
+    return raw if raw in _hl7_usage else ("R" if fi.required else "O")
+
+
+def _segment_fields_to_rst(fields: list[FieldInfo], version: str) -> list[str]:
+    lines = [
+        ".. list-table::",
+        "   :header-rows: 1",
+        "   :widths: auto",
+        "",
+        "   * - SEQ",
+        "     - Field",
+        "     - LEN",
+        "     - DT",
+        "     - OPT",
+        "     - TBL#",
+        "     - ITEM#",
+        "     - ELEMENT NAME",
+    ]
+    for fi in fields:
+        seq = fi.alias.split(".")[-1] if fi.alias else ""
+        _, item, tbl, length = _parse_desc(fi.description)
+        ann = fi.annotation
+        is_list = "List[" in ann
+        inner = _type_rst(_unwrap_annotation(ann), version)
+        dt_cell = f"list[{inner}]" if is_list else inner
+        lines += [
+            f"   * - {seq}",
+            f"     - ``{fi.name}``",
+            f"     - {length}",
+            f"     - {dt_cell}",
+            f"     - {_field_opt(fi)}",
+            f"     - {tbl}",
+            f"     - {item}",
+            f"     - {fi.title}",
+        ]
+    return lines
+
+
+def _composite_fields_to_rst(fields: list[FieldInfo], version: str) -> list[str]:
+    show_alias = any(fi.alias for fi in fields)
+    header = ["   * - Field"]
+    if show_alias:
+        header.append("     - HL7")
+    header += ["     - Type", "     - OPT", "     - Description"]
+    lines = [".. list-table::", "   :header-rows: 1", "   :widths: auto", ""] + header
+    for fi in fields:
+        desc = fi.title or fi.description or ""
+        ann = fi.annotation
+        is_list = "List[" in ann
+        inner = _type_rst(_unwrap_annotation(ann), version)
+        type_cell = f"list[{inner}]" if is_list else inner
+        row = [f"   * - ``{fi.name}``"]
+        if show_alias:
+            row.append(f"     - {fi.alias}")
+        row += [f"     - {type_cell}", f"     - {_field_opt(fi)}", f"     - {desc}"]
+        lines += row
     return lines
 
 

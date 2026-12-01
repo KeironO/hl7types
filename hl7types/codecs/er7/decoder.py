@@ -170,21 +170,26 @@ def _parse_rep(raw: str, field_type: Any, enc: EncodingChars) -> Any:
         if not raw_comp:
             continue
         if _is_model(sub_type):
-            sub_pm = _build_pos_map(sub_type)
-            sub_parts = raw_comp.split(enc.subcomponent)
-            sub_result: dict[str, Any] = {}
-            for spos, (sfname, _, _) in sub_pm.items():
-                if spos > len(sub_parts):
-                    continue
-                raw_sub = sub_parts[spos - 1]
-                if raw_sub:
-                    sub_result[sfname] = _unescape(raw_sub, enc)
+            sub_result = _parse_subcomponents(raw_comp, sub_type, enc)
             if sub_result:
                 result[fname] = sub_result
         else:
             result[fname] = _unescape(raw_comp, enc)
 
     return result or None
+
+
+def _parse_subcomponents(raw: str, sub_type: type[BaseModel], enc: EncodingChars) -> dict[str, Any]:
+    sub_pm = _build_pos_map(sub_type)
+    sub_parts = raw.split(enc.subcomponent)
+    result: dict[str, Any] = {}
+    for spos, (sfname, _, _) in sub_pm.items():
+        if spos > len(sub_parts):
+            continue
+        raw_sub = sub_parts[spos - 1]
+        if raw_sub:
+            result[sfname] = _unescape(raw_sub, enc)
+    return result
 
 
 def _parse_field(raw: str, base_type: Any, is_list: bool, enc: EncodingChars) -> Any:
