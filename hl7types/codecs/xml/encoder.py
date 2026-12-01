@@ -56,20 +56,24 @@ def _field_pos(key: str) -> int:
 
 def _dict_to_children(d: dict[str, Any], parent: ET.Element) -> None:
     for key, val in sorted(d.items(), key=lambda kv: _field_pos(kv[0])):
-        if isinstance(val, list):
-            for item in cast(list[Any], val):
-                child = ET.SubElement(parent, key)
-                if isinstance(item, dict):
-                    _dict_to_children(cast(dict[str, Any], item), child)
-                elif item is not None:
-                    child.text = str(item)
-        elif isinstance(val, dict):
+        _append_dict_value(key, val, parent)
+
+
+def _append_dict_value(key: str, val: Any, parent: ET.Element) -> None:
+    if isinstance(val, list):
+        for item in cast(list[Any], val):
             child = ET.SubElement(parent, key)
-            _dict_to_children(cast(dict[str, Any], val), child)
-        else:
-            child = ET.SubElement(parent, key)
-            if val is not None:
-                child.text = str(val)
+            if isinstance(item, dict):
+                _dict_to_children(cast(dict[str, Any], item), child)
+            elif item is not None:
+                child.text = str(item)
+    elif isinstance(val, dict):
+        child = ET.SubElement(parent, key)
+        _dict_to_children(cast(dict[str, Any], val), child)
+    else:
+        child = ET.SubElement(parent, key)
+        if val is not None:
+            child.text = str(val)
 
 
 def _group_xml_tag(cls: type) -> str:

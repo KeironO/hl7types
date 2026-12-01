@@ -44,6 +44,6 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081 # v5
       - name: Install nox
-        run: uv tool install nox
+        run: uv tool install 'nox[pbs]'
       - name: Run examples
-        run: nox -s "examples-3.12"
+        run: nox -s "examples-3.13"

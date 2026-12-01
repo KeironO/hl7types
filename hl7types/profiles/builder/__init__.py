@@ -12,6 +12,7 @@ from pydantic_core import PydanticUndefined
 from hl7types import HL7Model, HL7Registry
 from hl7types._utils import version_to_module
 from hl7types.profiles.parser import (
+    FieldConstraint,
     ProfileConstraints,
     SegGroupConstraint,
     SegmentConstraint,
@@ -60,6 +61,45 @@ def _generate_table_checkerer(table_id: str, codes: set[str]) -> Callable[[str],
         return v
 
     return _check
+
+
+def _constrain_string(
+    annotation: Any,
+    length: int | None,
+    table: str | None,
+    tables: dict[str, set[str]],
+) -> Any:
+    inner, _ = _unwrap_optional(annotation)
+    if inner is not str:
+        return annotation
+    metadata: list[Any] = [str]
+    if length is not None:
+        metadata.append(Field(max_length=length))
+    if table and table in tables:
+        checker = _generate_table_checkerer(table, tables[table])
+        metadata.append(AfterValidator(checker))
+    return Annotated[tuple(metadata)]
+
+
+def _field_override(
+    annotation: Any,
+    base_field: FieldInfo,
+    constraint: FieldConstraint,
+    tables: dict[str, set[str]],
+) -> tuple[Any, FieldInfo]:
+    if constraint.usage == Usage.NOT_USED:
+        return type(None), _copy_field_info(base_field, default=None)
+
+    default = base_field.default
+    if constraint.usage == Usage.REQUIRED:
+        inner, was_optional = _unwrap_optional(annotation)
+        if was_optional:
+            annotation = inner
+        default = PydanticUndefined
+
+    if constraint.length is not None or (constraint.table and constraint.table in tables):
+        annotation = _constrain_string(annotation, constraint.length, constraint.table, tables)
+    return annotation, _copy_field_info(base_field, default=default)
 
 
 def make_constrained_segment(
@@ -118,45 +158,8 @@ def make_constrained_segment(
         if not (has_usage_rules or has_length_rule or has_table_rule):
             continue
 
-        base_field = base_cls.model_fields[field_name]
-        annotation = hint
-        default = base_field.default
-
-        if field_constraint.usage == Usage.NOT_USED:
-            field_overrides[field_name] = (
-                type(None),
-                _copy_field_info(base_field, default=None),
-            )
-            continue
-
-        if field_constraint.usage == Usage.REQUIRED:
-            inner, was_optional = _unwrap_optional(annotation)
-            if was_optional:
-                annotation = inner
-            default = PydanticUndefined
-
-        if has_length_rule or has_table_rule:
-            inner, was_optional = _unwrap_optional(annotation)
-
-            if inner is str:
-                metadata: list[Any] = [str]
-
-                if has_length_rule:
-                    metadata.append(Field(max_length=field_constraint.length))
-
-                if has_table_rule and field_constraint.table:
-                    checker = _generate_table_checkerer(
-                        field_constraint.table,
-                        resolved_tables[field_constraint.table],
-                    )
-                    metadata.append(AfterValidator(checker))
-
-                constrained_inner = Annotated[tuple(metadata)]
-                annotation = constrained_inner if was_optional else constrained_inner
-
-        field_overrides[field_name] = (
-            annotation,
-            _copy_field_info(base_field, default=default),
+        field_overrides[field_name] = _field_override(
+            hint, base_cls.model_fields[field_name], field_constraint, resolved_tables
         )
 
     if not field_overrides:

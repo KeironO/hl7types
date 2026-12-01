@@ -123,6 +123,31 @@ def _collect_segments(obj: BaseModel) -> list[BaseModel]:
     return segs
 
 
+def _encode_msh9_value(value: Any, enc: EncodingChars) -> str:
+    if isinstance(value, dict):
+        return _encode_composite(cast(dict[str, Any], value), enc)
+    if isinstance(value, str):
+        return value
+    return _encode_value(value, enc) if value is not None else ""
+
+
+def _encode_delimiter_fields(seg_name: str, pm: dict[int, Any], enc: EncodingChars) -> list[str]:
+    stored_msh2 = str(pm.get(2, "") or "")
+    if not stored_msh2:
+        stored_msh2 = f"{enc.component}{enc.repetition}{enc.escape}{enc.subcomponent}"
+        if enc.truncation:
+            stored_msh2 += enc.truncation
+    parts = [stored_msh2]
+    for i in range(3, max(pm) + 1):
+        val = pm.get(i)
+        # MSH-9 contains composite separators literally; never escape them
+        if seg_name == "MSH" and i == 9:
+            parts.append(_encode_msh9_value(val, enc))
+            continue
+        parts.append(_encode_value(val, enc) if val is not None else "")
+    return parts
+
+
 def encode_er7_segment(seg: BaseModel, enc: EncodingChars = DEFAULT_ENCODING) -> str:
     """Encode a single segment model to an ER7 segment string.
 
@@ -156,24 +181,7 @@ def encode_er7_segment(seg: BaseModel, enc: EncodingChars = DEFAULT_ENCODING) ->
     max_pos = max(pm)
 
     if seg_name in DELIM_DEF:
-        stored_msh2 = str(pm.get(2, "") or "")
-        if not stored_msh2:
-            stored_msh2 = f"{enc.component}{enc.repetition}{enc.escape}{enc.subcomponent}"
-            if enc.truncation:
-                stored_msh2 += enc.truncation
-        parts: list[str] = [stored_msh2]
-        for i in range(3, max_pos + 1):
-            val = pm.get(i)
-            # MSH-9 contains composite separators literally; never escape them
-            if seg_name == "MSH" and i == 9:
-                if isinstance(val, dict):
-                    parts.append(_encode_composite(cast(dict[str, Any], val), enc))
-                elif isinstance(val, str):
-                    parts.append(val)
-                else:
-                    parts.append(_encode_value(val, enc) if val is not None else "")
-            else:
-                parts.append(_encode_value(val, enc) if val is not None else "")
+        parts = _encode_delimiter_fields(seg_name, pm, enc)
     else:
         parts: list[str] = []
         for i in range(1, max_pos + 1):
@@ -219,30 +227,33 @@ def encode_er7(model: BaseModel, segment_separator: str = "\r") -> str:
     if not segments:
         return ""
 
-    enc = DEFAULT_ENCODING
-    for seg in segments:
-        if type(seg).__name__ in DELIM_DEF:
-            d = seg.model_dump(by_alias=True)
-            msh1 = d.get("MSH.1") or d.get("FHS.1") or d.get("BHS.1")
-            msh2 = d.get("MSH.2") or d.get("FHS.2") or d.get("BHS.2")
-            msh12 = d.get("MSH.12") or d.get("FHS.12") or d.get("BHS.12")
-            if isinstance(msh12, str):
-                hl7_version = msh12
-            elif isinstance(msh12, dict):
-                # VID composite , first component is the version string
-                hl7_version = next((v for v in msh12.values() if isinstance(v, str)), None)  # type: ignore
-            else:
-                hl7_version = None
-            field_sep = msh1 if isinstance(msh1, str) and msh1 else DEFAULT_ENCODING.field
-            base = EncodingChars.from_msh2(msh2, hl7_version) if msh2 else DEFAULT_ENCODING
-            enc = EncodingChars(
-                field=field_sep,
-                component=base.component,
-                repetition=base.repetition,
-                escape=base.escape,
-                subcomponent=base.subcomponent,
-                truncation=base.truncation,
-            )
-            break
-
+    enc = _encoding_from_segments(segments)
     return segment_separator.join(encode_er7_segment(seg, enc) for seg in segments)
+
+
+def _encoding_from_segments(segments: list[BaseModel]) -> EncodingChars:
+    for seg in segments:
+        if type(seg).__name__ not in DELIM_DEF:
+            continue
+        d = seg.model_dump(by_alias=True)
+        msh1 = d.get("MSH.1") or d.get("FHS.1") or d.get("BHS.1")
+        msh2 = d.get("MSH.2") or d.get("FHS.2") or d.get("BHS.2")
+        msh12 = d.get("MSH.12") or d.get("FHS.12") or d.get("BHS.12")
+        if isinstance(msh12, str):
+            hl7_version = msh12
+        elif isinstance(msh12, dict):
+            # VID composite , first component is the version string
+            hl7_version = next((v for v in msh12.values() if isinstance(v, str)), None)  # type: ignore
+        else:
+            hl7_version = None
+        field_sep = msh1 if isinstance(msh1, str) and msh1 else DEFAULT_ENCODING.field
+        base = EncodingChars.from_msh2(msh2, hl7_version) if msh2 else DEFAULT_ENCODING
+        return EncodingChars(
+            field=field_sep,
+            component=base.component,
+            repetition=base.repetition,
+            escape=base.escape,
+            subcomponent=base.subcomponent,
+            truncation=base.truncation,
+        )
+    return DEFAULT_ENCODING

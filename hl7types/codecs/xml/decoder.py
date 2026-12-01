@@ -153,6 +153,71 @@ def _decode_composite(
     return data
 
 
+def _decode_segment_value(child: Element, base_type: Any, truncation: str) -> Any:
+    if _is_model(base_type):
+        return _decode_composite(child, base_type, truncation)
+    return _strip_truncation((child.text or "").strip(), truncation)
+
+
+def _decode_segment_fields(
+    alias_map: dict[str, tuple[str, Any, bool]],
+    children_by_tag: dict[str, list[Element]],
+    delim_encoding_alias: str,
+    truncation: str,
+) -> dict[str, Any]:
+    data: dict[str, Any] = {}
+    for alias, (fname, base_type, is_list) in alias_map.items():
+        children = children_by_tag.get(alias)
+        if not children:
+            continue
+        trunc = "" if alias == delim_encoding_alias else truncation
+        if is_list:
+            data[fname] = [_decode_segment_value(child, base_type, trunc) for child in children]
+            continue
+        value = _decode_segment_value(children[0], base_type, trunc)
+        if value:
+            data[fname] = value
+    return data
+
+
+def _inject_field_separator(seg_cls: type[BaseModel], data: dict[str, Any]) -> None:
+    if seg_cls.__name__ not in DELIM_DEF:
+        return
+    if "msh_1" in data or "fhs_1" in data or "bhs_1" in data:
+        return
+    for fname, fi in seg_cls.model_fields.items():
+        alias = fi.serialization_alias
+        if not (isinstance(alias, str) and alias.endswith(".1")):
+            continue
+        if fi.is_required() and fname not in data:
+            data[fname] = "|"
+        break
+
+
+def _missing_segment_value(fi: Any, base_type: Any, is_list: bool) -> Any:
+    if not is_list:
+        return {} if _is_model(base_type) else ""
+    min_len = next((c.min_length for c in fi.metadata if isinstance(c, MinLen)), 0)
+    if min_len < 1:
+        return []
+    return [{}] if _is_model(base_type) else [""]
+
+
+def _fill_missing_segment_fields(seg_cls: type[BaseModel], data: dict[str, Any]) -> list[str]:
+    skipped: list[str] = []
+    for fname, fi in seg_cls.model_fields.items():
+        if fname in data or not fi.is_required():
+            continue
+        hints = get_type_hints(seg_cls)
+        ann = hints.get(fname)
+        if ann is None:
+            continue
+        base_type, is_list = _unwrap(ann)
+        skipped.append(fname)
+        data[fname] = _missing_segment_value(fi, base_type, is_list)
+    return skipped
+
+
 def decode_xml_segment(
     elem: Element,
     seg_cls: type[BaseModel],
@@ -208,77 +273,16 @@ def decode_xml_segment(
         tag = _local(child.tag)
         children_by_tag.setdefault(tag, []).append(child)
 
-    data: dict[str, Any] = {}
-
     # MSH.2 / FHS.2 / BHS.2 are the encoding character definitions. Never strip them!
     delim_encoding_alias = f"{seg_name}.2" if seg_name in DELIM_DEF else ""
-
-    for alias, (fname, base_type, is_list) in alias_map.items():
-        children = children_by_tag.get(alias)
-        if not children:
-            continue
-
-        trunc = "" if alias == delim_encoding_alias else truncation
-
-        if is_list:
-            items: list[Any] = []
-            for child in children:
-                if _is_model(base_type):
-                    items.append(_decode_composite(child, base_type, trunc))
-                else:
-                    items.append(_strip_truncation((child.text or "").strip(), trunc))
-            if items:
-                data[fname] = items
-        else:
-            child = children[0]
-            if _is_model(base_type):
-                val = _decode_composite(child, base_type, trunc)
-                if val:
-                    data[fname] = val
-            else:
-                text = _strip_truncation((child.text or "").strip(), trunc)
-                if text:
-                    data[fname] = text
+    data = _decode_segment_fields(alias_map, children_by_tag, delim_encoding_alias, truncation)
 
     # MSH.1 (field separator) is an attribute of the encoding, not a child element.
     # The XML format omits it; inject the standard value so model_validate succeeds.
-    if (
-        seg_name in DELIM_DEF
-        and "msh_1" not in data
-        and "fhs_1" not in data
-        and "bhs_1" not in data
-    ):
-        for fname, fi in seg_cls.model_fields.items():
-            alias = fi.serialization_alias
-            if isinstance(alias, str) and alias.endswith(".1"):
-                if fi.is_required() and fname not in data:
-                    data[fname] = "|"
-                break
+    _inject_field_separator(seg_cls, data)
 
     if not strict:
-        skipped: list[str] = []
-        for fname, fi in seg_cls.model_fields.items():
-            if fname in data or not fi.is_required():
-                continue
-            hints = get_type_hints(seg_cls)
-            ann = hints.get(fname)
-            if ann is None:
-                continue
-            base_type, is_list = _unwrap(ann)
-            skipped.append(fname)
-            if is_list:
-                min_len = next(
-                    (c.min_length for c in fi.metadata if isinstance(c, MinLen)),
-                    0,
-                )
-                if min_len >= 1:
-                    data[fname] = [{}] if _is_model(base_type) else [""]
-                else:
-                    data[fname] = []
-            elif _is_model(base_type):
-                data[fname] = {}
-            else:
-                data[fname] = ""
+        skipped = _fill_missing_segment_fields(seg_cls, data)
 
         if skipped:
             warnings.warn(
@@ -293,6 +297,98 @@ def decode_xml_segment(
     if dt_parser is not None or dtm_parser is not None:
         context = {"dt_parser": dt_parser, "dtm_parser": dtm_parser}
     return seg_cls.model_validate(data, context=context)
+
+
+def _decode_struct_field(
+    annotation: Any,
+    children_by_tag: dict[str, list[Element]],
+    strict: bool,
+    registry: HL7Registry | None,
+    truncation: str,
+    dt_parser: Callable[[str], str] | None,
+    dtm_parser: Callable[[str], str] | None,
+) -> Any:
+    if annotation is None:
+        return None
+    base_type, is_list = _unwrap(annotation)
+    if not _is_model(base_type):
+        return None
+    resolved_type = (
+        registry.get_segment(base_type.__name__)
+        if registry and _is_segment_cls(base_type) and registry.get_segment(base_type.__name__)
+        else None
+    ) or base_type
+    xml_tag = (
+        resolved_type.__name__ if _is_segment_cls(resolved_type) else _group_xml_tag(resolved_type)
+    )
+    matching = children_by_tag.get(xml_tag, [])
+    if not matching:
+        return None
+    if not is_list:
+        return _decode_struct(
+            matching[0],
+            resolved_type,
+            strict=strict,
+            registry=registry,
+            truncation=truncation,
+            dt_parser=dt_parser,
+            dtm_parser=dtm_parser,
+        )
+    return _decode_struct_items(
+        matching, resolved_type, strict, registry, truncation, dt_parser, dtm_parser
+    )
+
+
+def _decode_struct_items(
+    matching: list[Element],
+    model_cls: type[BaseModel],
+    strict: bool,
+    registry: HL7Registry | None,
+    truncation: str,
+    dt_parser: Callable[[str], str] | None,
+    dtm_parser: Callable[[str], str] | None,
+) -> list[BaseModel] | None:
+    items: list[BaseModel] = []
+    for child in matching:
+        item = _decode_struct(
+            child,
+            model_cls,
+            strict=strict,
+            registry=registry,
+            truncation=truncation,
+            dt_parser=dt_parser,
+            dtm_parser=dtm_parser,
+        )
+        if item is not None:
+            items.append(item)
+    return items or None
+
+
+def _fill_missing_struct_fields(
+    model_cls: type[BaseModel], hints: dict[str, Any], data: dict[str, Any]
+) -> list[str]:
+    skipped: list[str] = []
+    for fname, fi in model_cls.model_fields.items():
+        if fname in data or not fi.is_required():
+            continue
+        ann = hints.get(fname)
+        if ann is None:
+            continue
+        base_type, is_list = _unwrap(ann)
+        if not _is_model(base_type):
+            continue
+        skipped.append(fname)
+        data[fname] = [] if is_list else base_type.model_construct()
+    return skipped
+
+
+def _index_children(elem: Element) -> dict[str, list[Element]]:
+    """Index direct children by local tag, preserving repeated elements."""
+    children_by_tag: dict[str, list[Element]] = {}
+    for child in elem:
+        tag = _local(child.tag)
+        children_by_tag.setdefault(tag, []).append(child)
+    return children_by_tag
 
 
 def _decode_struct(
@@ -326,80 +422,25 @@ def _decode_struct(
 
     # Index direct children by their local tag name for O(1) lookup.
     # Multiple children with the same tag are preserved as a list.
-    children_by_tag: dict[str, list[Element]] = {}
-    for child in elem:
-        tag = _local(child.tag)
-        children_by_tag.setdefault(tag, []).append(child)
-
+    children_by_tag = _index_children(elem)
     for fname in model_cls.model_fields:
-        ann = hints.get(fname)
-        if ann is None:
-            continue
-        base_type, is_list = _unwrap(ann)
-        if not _is_model(base_type):
-            continue
-
-        resolved_type = (
-            registry.get_segment(base_type.__name__)
-            if registry and _is_segment_cls(base_type) and registry.get_segment(base_type.__name__)
-            else None
-        ) or base_type
-
-        # Determine the XML tag this field maps to.
-        # Segments use their class name; groups use the dot-notation tag.
-        if _is_segment_cls(resolved_type):
-            xml_tag = resolved_type.__name__
-        else:
-            xml_tag = _group_xml_tag(resolved_type)
-
-        matching = children_by_tag.get(xml_tag, [])
-
-        if is_list:
-            items: list[Any] = []
-            for child_elem in matching:
-                item = _decode_struct(
-                    child_elem,
-                    resolved_type,
-                    strict=strict,
-                    registry=registry,
-                    truncation=truncation,
-                    dt_parser=dt_parser,
-                    dtm_parser=dtm_parser,
-                )
-                if item is not None:
-                    items.append(item)
-            if items:
-                data[fname] = items
-        else:
-            if matching:
-                item = _decode_struct(
-                    matching[0],
-                    resolved_type,
-                    strict=strict,
-                    registry=registry,
-                    truncation=truncation,
-                    dt_parser=dt_parser,
-                    dtm_parser=dtm_parser,
-                )
-                if item is not None:
-                    data[fname] = item
+        value = _decode_struct_field(
+            hints.get(fname),
+            children_by_tag,
+            strict,
+            registry,
+            truncation,
+            dt_parser,
+            dtm_parser,
+        )
+        if value is not None:
+            data[fname] = value
 
     if not data:
         return None
 
     if not strict:
-        skipped: list[str] = []
-        for fname, fi in model_cls.model_fields.items():
-            if fname in data or not fi.is_required():
-                continue
-            ann = hints.get(fname)
-            if ann is None:
-                continue
-            base_type, is_list = _unwrap(ann)
-            if not _is_model(base_type):
-                continue
-            skipped.append(fname)
-            data[fname] = [] if is_list else base_type.model_construct()
+        skipped = _fill_missing_struct_fields(model_cls, hints, data)
 
         if skipped:
             warnings.warn(
@@ -416,39 +457,37 @@ def _decode_struct(
     return model_cls.model_validate(data, context=context)
 
 
+def _find_xml_child(elem: Element, tag: str) -> Element | None:
+    result = elem.find(f"{_NS_PREFIX}{tag}")
+    if result is None:
+        result = elem.find(tag)
+    return result
+
+
+def _xml_child_text(elem: Element, tag: str) -> str:
+    child = _find_xml_child(elem, tag)
+    return (child.text or "").strip() if child is not None else ""
+
+
+def _xml_subcomponent_text(elem: Element, parent_tag: str, child_tag: str) -> str:
+    parent = _find_xml_child(elem, parent_tag)
+    if parent is None:
+        return ""
+    return _xml_child_text(parent, child_tag)
+
+
 def _resolve_msg_cls_from_xml(
     root: Element,
     registry: HL7Registry | None = None,
 ) -> type[BaseModel]:
     """Resolve the message class from the MSH segment inside an XML message element."""
-    ns = _NS_PREFIX
-
-    msh_elem = root.find(f"{ns}MSH")
-    if msh_elem is None:
-        msh_elem = root.find("MSH")
+    msh_elem = _find_xml_child(root, "MSH")
     if msh_elem is None:
         raise ValueError("No MSH element found in XML; cannot auto-detect message type")
 
-    def _find(elem: Element, tag: str) -> Element | None:
-        result = elem.find(f"{ns}{tag}")
-        if result is None:
-            result = elem.find(tag)
-        return result
-
-    def _text(tag: str) -> str:
-        child = _find(msh_elem, tag)
-        return (child.text or "").strip() if child is not None else ""
-
-    def _sub_text(parent_tag: str, child_tag: str) -> str:
-        parent = _find(msh_elem, parent_tag)
-        if parent is None:
-            return ""
-        child = _find(parent, child_tag)
-        return (child.text or "").strip() if child is not None else ""
-
-    msg_code = _sub_text("MSH.9", "MSG.1")
-    trigger = _sub_text("MSH.9", "MSG.2")
-    structure = _sub_text("MSH.9", "MSG.3")
+    msg_code = _xml_subcomponent_text(msh_elem, "MSH.9", "MSG.1")
+    trigger = _xml_subcomponent_text(msh_elem, "MSH.9", "MSG.2")
+    structure = _xml_subcomponent_text(msh_elem, "MSH.9", "MSG.3")
     if not structure and msg_code and trigger:
         structure = f"{msg_code}_{trigger}"
     elif not structure:
@@ -457,8 +496,8 @@ def _resolve_msg_cls_from_xml(
     if not structure:
         raise ValueError("MSH.9 is empty or missing; cannot auto-detect message type")
 
-    vid_1 = _sub_text("MSH.12", "VID.1")
-    version = vid_1 or _text("MSH.12")
+    vid_1 = _xml_subcomponent_text(msh_elem, "MSH.12", "VID.1")
+    version = vid_1 or _xml_child_text(msh_elem, "MSH.12")
 
     if not version:
         raise ValueError("MSH.12 is empty or missing; cannot auto-detect HL7 version")
