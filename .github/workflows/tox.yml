@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -24,7 +24,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install nox
-        run: uv tool install nox
+        run: uv tool install 'nox[pbs]'
 
       - name: Run tests
         run: nox -s "tests-${{ matrix.python-version }}"
@@ -37,10 +37,10 @@ jobs:
 
       - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081 # v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
       - name: Install nox
-        run: uv tool install nox
+        run: uv tool install 'nox[pbs]''
 
       - name: Run examples
-        run: nox -s "examples-3.12"
+        run: nox -s "examples-3.13"
