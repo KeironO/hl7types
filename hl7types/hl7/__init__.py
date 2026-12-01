@@ -1,25 +1,26 @@
 from __future__ import annotations
 
 import sys
-from typing import Callable, cast
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import ClassVar, cast
 
 if sys.version_info >= (3, 11):
     from typing import Self
 else:
     from typing_extensions import Self
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import AliasChoices, BaseModel, ConfigDict
 
-from hl7types.hl7._validators import NonStandardDateWarning as NonStandardDateWarning  # noqa: F401
-
-from hl7types.codecs.er7.decoder import is_segment_cls, decode_er7, decode_er7_segment
+from hl7types.codecs.encoding import DEFAULT_ENCODING, EncodingChars
+from hl7types.codecs.er7.decoder import decode_er7, decode_er7_segment, is_segment_cls
 from hl7types.codecs.er7.encoder import (
-    is_segment,
     encode_er7,
     encode_er7_segment,
+    is_segment,
 )
 from hl7types.codecs.xml.encoder import encode_xml
-from hl7types.codecs.encoding import DEFAULT_ENCODING, EncodingChars
+from hl7types.hl7._validators import NonStandardDateWarning as NonStandardDateWarning  # noqa: F401
 
 
 class HL7Model(BaseModel):
@@ -188,3 +189,70 @@ class HL7Model(BaseModel):
         </MSA>
         """
         return encode_xml(self, pretty=pretty)
+
+
+@dataclass(frozen=True)
+class Member:
+    attribute: str
+    reference: type | None
+    order: int
+    min_occurs: int
+    max_occurs: int | None
+
+
+@dataclass(frozen=True)
+class Position:
+    position: int
+    attribute: str
+    aliases: tuple[str, ...]
+    datatype: str
+    min_occurs: int
+    max_occurs: int | None
+
+
+class _Structure(HL7Model):
+    version: ClassVar[str]
+    declared_members: ClassVar[tuple[Member, ...]] = ()
+
+    @classmethod
+    def members(cls) -> tuple[Member, ...]:
+        return cls.declared_members
+
+
+class HL7Message(_Structure):
+    structure_id: ClassVar[str]
+
+
+class HL7Group(_Structure):
+    group_name: ClassVar[str]
+
+
+class _Positional(HL7Model):
+    version: ClassVar[str]
+
+    @classmethod
+    def positions(cls) -> tuple[Position, ...]:
+        result: list[Position] = []
+        for attribute, field in cls.model_fields.items():
+            meta = field.json_schema_extra or {}
+            if not isinstance(meta, dict) or "hl7_position" not in meta:
+                continue
+            alias = field.validation_alias
+            aliases = tuple(dict.fromkeys(
+                value for value in (alias.choices if isinstance(alias, AliasChoices) else ())
+                if isinstance(value, str) and value not in (attribute, field.serialization_alias)
+            ))
+            result.append(Position(
+                cast(int, meta["hl7_position"]), attribute, aliases,
+                cast(str, meta["hl7_datatype"]), cast(int, meta["hl7_min_occurs"]),
+                cast(int | None, meta["hl7_max_occurs"]),
+            ))
+        return tuple(sorted(result, key=lambda item: item.position))
+
+
+class HL7Segment(_Positional):
+    segment_id: ClassVar[str]
+
+
+class HL7Composite(_Positional):
+    datatype_id: ClassVar[str]
