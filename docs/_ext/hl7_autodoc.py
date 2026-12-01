@@ -140,40 +140,52 @@ def _parse_file(path: Path) -> tuple[str, str, list[FieldInfo]] | None:
 def _parse_fields(node: ast.ClassDef) -> list[FieldInfo]:
     fields: list[FieldInfo] = []
     for stmt in node.body:
-        if not isinstance(stmt, ast.AnnAssign):
-            continue
-        if not isinstance(stmt.target, ast.Name):
-            continue
-        fname = stmt.target.id
-        if fname == "model_config":
-            continue
-        if not isinstance(stmt.value, ast.Call):
-            continue
-
-        annotation = ast.unparse(stmt.annotation)
-        kwargs = {kw.arg: kw.value for kw in stmt.value.keywords}
-        required = "default" not in kwargs and not stmt.value.args
-
-        def _str(key: str) -> str:
-            n = kwargs.get(key)
-            return n.value if isinstance(n, ast.Constant) and isinstance(n.value, str) else ""
-
-        def _int(key: str) -> int | None:
-            n = kwargs.get(key)
-            return n.value if isinstance(n, ast.Constant) and isinstance(n.value, int) else None
-
-        fields.append(
-            FieldInfo(
-                name=fname,
-                alias=_str("serialization_alias"),
-                annotation=annotation,
-                required=required,
-                title=_str("title"),
-                description=_str("description"),
-                max_length=_int("max_length"),
-            )
-        )
+        field = _parse_field(stmt)
+        if field is not None:
+            fields.append(field)
     return fields
+
+
+def _parse_field(stmt: ast.stmt) -> FieldInfo | None:
+    if not isinstance(stmt, ast.AnnAssign):
+        return None
+    if not isinstance(stmt.target, ast.Name):
+        return None
+    fname = stmt.target.id
+    if fname == "model_config":
+        return None
+    if not isinstance(stmt.value, ast.Call):
+        return None
+
+    annotation = ast.unparse(stmt.annotation)
+    kwargs = {kw.arg: kw.value for kw in stmt.value.keywords}
+    required = "default" not in kwargs and not stmt.value.args
+
+    def _str(key: str) -> str:
+        n = kwargs.get(key)
+        return n.value if isinstance(n, ast.Constant) and isinstance(n.value, str) else ""
+
+    def _int(key: str) -> int | None:
+        n = kwargs.get(key)
+        return n.value if isinstance(n, ast.Constant) and isinstance(n.value, int) else None
+
+    return FieldInfo(
+        name=fname,
+        alias=_str("serialization_alias"),
+        annotation=annotation,
+        required=required,
+        title=_str("title"),
+        description=_str("description"),
+        max_length=_int("max_length"),
+    )
+
+
+def _unwrap_annotation(annotation: str) -> str:
+    if annotation.startswith("Optional[") and annotation.endswith("]"):
+        annotation = annotation[9:-1]
+    if annotation.startswith("List[") and annotation.endswith("]"):
+        annotation = annotation[5:-1]
+    return annotation
 
 
 _ITEM_RE = re.compile(r"Item #(\S+)")
@@ -229,16 +241,21 @@ def _class_to_rst(
         "",
     ]
 
+    lines.extend(_class_fields_to_rst(fields, version, category))
+    lines.append("")
+    return lines
+
+
+def _class_fields_to_rst(fields: list[FieldInfo], version: str, category: str) -> list[str]:
     _hl7_usage = frozenset("ROCBWX")
 
     def _opt(fi: FieldInfo) -> str:
         raw, _, _, _ = _parse_desc(fi.description)
         return raw if raw in _hl7_usage else ("R" if fi.required else "O")
 
-    is_segment = category == "segments"
-
-    if is_segment:
-        lines += [
+    lines: list[str] = []
+    if category == "segments":
+        lines = [
             ".. list-table::",
             "   :header-rows: 1",
             "   :widths: auto",
@@ -257,11 +274,7 @@ def _class_to_rst(
             _, item, tbl, length = _parse_desc(fi.description)
             ann = fi.annotation
             is_list = "List[" in ann
-            if ann.startswith("Optional[") and ann.endswith("]"):
-                ann = ann[9:-1]
-            if ann.startswith("List[") and ann.endswith("]"):
-                ann = ann[5:-1]
-            inner = _type_rst(ann, version)
+            inner = _type_rst(_unwrap_annotation(ann), version)
             dt_cell = f"list[{inner}]" if is_list else inner
             lines += [
                 f"   * - {seq}",
@@ -284,11 +297,7 @@ def _class_to_rst(
             desc = fi.title or fi.description or ""
             ann = fi.annotation
             is_list = "List[" in ann
-            if ann.startswith("Optional[") and ann.endswith("]"):
-                ann = ann[9:-1]
-            if ann.startswith("List[") and ann.endswith("]"):
-                ann = ann[5:-1]
-            inner = _type_rst(ann, version)
+            inner = _type_rst(_unwrap_annotation(ann), version)
             type_cell = f"list[{inner}]" if is_list else inner
             row = [f"   * - ``{fi.name}``"]
             if show_alias:
@@ -296,7 +305,6 @@ def _class_to_rst(
             row += [f"     - {type_cell}", f"     - {_opt(fi)}", f"     - {desc}"]
             lines += row
 
-    lines.append("")
     return lines
 
 
