@@ -2,6 +2,27 @@
 
 All notable changes to hl7types are documented here.
 
+## [0.10.0] :  2026-12-01
+
+### Changes
+
+- Update changelog (#94)
+- Complexipy aided code cleanup (#108)
+- Added python 3.15 support (#110)
+- Bumped project version to 0.10.0 (#111)
+
+### Chores
+
+- Chore(deps): bump pydantic from 2.13.4 to 2.13.5 (#96)
+- Chore(deps-dev): bump pyright from 1.1.411 to 1.1.414 (#100)
+- Chore(deps-dev): bump ruff from 0.16.3 to 0.16.8 (#101)
+- Chore(deps-dev): bump hatchling from 1.32.0 to 1.32.3 (#102)
+- Chore(deps-dev): bump git-cliff from 2.13.1 to 2.14.2 (#103)
+- Chore(deps): bump soupsieve (#104)
+- Chore(deps): bump pydantic from 2.13.5 to 2.14.4 (#107)
+- Chore(deps-dev): bump pytest from 9.1.1 to 9.2.0 (#106)
+- Chore(deps-dev): bump hatchling from 1.32.3 to 1.33.0 (#105)
+
 ## [0.9.5] :  2026-08-21
 
 ### Changes
