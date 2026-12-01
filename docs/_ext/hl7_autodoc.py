@@ -116,59 +116,64 @@ def _parse_file(path: Path) -> tuple[str, str, list[FieldInfo]] | None:
 
         cls_name = node.name
         summary = (ast.get_docstring(node) or "").splitlines()[0].strip()
-
-        fields: list[FieldInfo] = []
-        for stmt in node.body:
-            if not isinstance(stmt, ast.AnnAssign):
-                continue
-            if not isinstance(stmt.target, ast.Name):
-                continue
-            fname = stmt.target.id
-            if fname == "model_config":
-                continue
-            if not isinstance(stmt.value, ast.Call):
-                continue
-
-            annotation = ast.unparse(stmt.annotation)
-            kwargs = {kw.arg: kw.value for kw in stmt.value.keywords}
-
-            required = "default" not in kwargs and not stmt.value.args
-
-            def _str(key: str) -> str:
-                n = kwargs.get(key)
-                return n.value if isinstance(n, ast.Constant) and isinstance(n.value, str) else ""
-
-            def _int(key: str) -> int | None:
-                n = kwargs.get(key)
-                return n.value if isinstance(n, ast.Constant) and isinstance(n.value, int) else None
-
-            fields.append(
-                FieldInfo(
-                    name=fname,
-                    alias=_str("serialization_alias"),
-                    annotation=annotation,
-                    required=required,
-                    title=_str("title"),
-                    description=_str("description"),
-                    max_length=_int("max_length"),
-                )
-            )
+        fields = _parse_fields(node)
 
         if fields:
             return cls_name, summary, fields
 
         # Subclass with no own fields (e.g. ADT_A04(ADT_A01)) — follow base class.
-        if node.bases:
-            base_name = ast.unparse(node.bases[0])
-            base_path = path.parent / f"{base_name}.py"
-            if base_path.exists():
-                base = _parse_file(base_path)
-                if base is None:
-                    continue
-                _, _, inherited = base
-                return cls_name, summary, inherited
+        if not node.bases:
+            continue
+        base_name = ast.unparse(node.bases[0])
+        base_path = path.parent / f"{base_name}.py"
+        if not base_path.exists():
+            continue
+        base = _parse_file(base_path)
+        if base is None:
+            continue
+        _, _, inherited = base
+        return cls_name, summary, inherited
 
     return None
+
+
+def _parse_fields(node: ast.ClassDef) -> list[FieldInfo]:
+    fields: list[FieldInfo] = []
+    for stmt in node.body:
+        if not isinstance(stmt, ast.AnnAssign):
+            continue
+        if not isinstance(stmt.target, ast.Name):
+            continue
+        fname = stmt.target.id
+        if fname == "model_config":
+            continue
+        if not isinstance(stmt.value, ast.Call):
+            continue
+
+        annotation = ast.unparse(stmt.annotation)
+        kwargs = {kw.arg: kw.value for kw in stmt.value.keywords}
+        required = "default" not in kwargs and not stmt.value.args
+
+        def _str(key: str) -> str:
+            n = kwargs.get(key)
+            return n.value if isinstance(n, ast.Constant) and isinstance(n.value, str) else ""
+
+        def _int(key: str) -> int | None:
+            n = kwargs.get(key)
+            return n.value if isinstance(n, ast.Constant) and isinstance(n.value, int) else None
+
+        fields.append(
+            FieldInfo(
+                name=fname,
+                alias=_str("serialization_alias"),
+                annotation=annotation,
+                required=required,
+                title=_str("title"),
+                description=_str("description"),
+                max_length=_int("max_length"),
+            )
+        )
+    return fields
 
 
 _ITEM_RE = re.compile(r"Item #(\S+)")
