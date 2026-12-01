@@ -267,7 +267,7 @@ def _report_diagnostic(message: str, diagnostics: list[str] | None) -> None:
     if diagnostics is not None:
         diagnostics.append(message)
         return
-    warnings.warn(message, UserWarning, stacklevel=2)
+    warnings.warn(message, UserWarning, stacklevel=3)
 
 
 def _skip_unreachable_segments(
