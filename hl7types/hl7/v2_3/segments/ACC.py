@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 
 
-class ACC(HL7Model):
+class ACC(HL7Segment):
     """Accident (S6.4.9).
 
     Attributes
@@ -39,6 +39,9 @@ class ACC(HL7Model):
         ACC.6 - Accident Death Indicator (ID) O S6.4.9.6 | 0136 - Yes/No Indicator
     """
 
+    segment_id = 'ACC'
+    version = '2.3'
+
     acc_1: Optional[TS] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -49,6 +52,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.1",
         title="Accident Date/Time",
         description="O | Item #00527",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_2: Optional[CE] = Field(
@@ -61,6 +65,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.2",
         title="Accident Code",
         description="O | Item #00528 | Table 0050 - Accident Code",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_3: Optional[str] = Field(
@@ -73,6 +78,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.3",
         title="Accident Location",
         description="O | Item #00529 | LEN:25",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_4: Optional[CE] = Field(
@@ -85,6 +91,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.4",
         title="Auto Accident State",
         description="O | Item #00812",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_5: Optional[str] = Field(
@@ -97,6 +104,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.5",
         title="Accident Job Related Indicator",
         description="O | Item #00813 | Table 0136 - Yes/No Indicator | LEN:2",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_6: Optional[str] = Field(
@@ -109,6 +117,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.6",
         title="Accident Death Indicator",
         description="O | Item #00814 | Table 0136 - Yes/No Indicator | LEN:2",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

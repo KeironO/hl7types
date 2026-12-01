@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.RXR import RXR
@@ -21,7 +21,7 @@ _RAS_O01_COMPONENTS = RAS_O01_COMPONENTS
 _RXR = RXR
 
 
-class RAS_O01_ORDER_DETAIL_SUPPLEMENT(HL7Model):
+class RAS_O01_ORDER_DETAIL_SUPPLEMENT(HL7Group):
     """HL7 v2 RAS_O01.ORDER_DETAIL_SUPPLEMENT group.
 
     Attributes:
@@ -29,6 +29,22 @@ class RAS_O01_ORDER_DETAIL_SUPPLEMENT(HL7Model):
         RXR (List[RXR]): Pharmacy route segment, required
         COMPONENTS (Optional[RAS_O01_COMPONENTS]): optional
     """
+
+    group_name = 'RAS_O01.ORDER_DETAIL_SUPPLEMENT'
+    version = '2.3'
+    declared_members = (
+        Member('NTE', _NTE, 1, 1, None, 'segment'),
+        Member('RXR', _RXR, 2, 1, None, 'segment'),
+        Member('COMPONENTS', _RAS_O01_COMPONENTS, 3, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, None, member=Member('NTE', _NTE, 1, 1, None, 'segment')),
+            Particle('member', (1, 2), 1, None, member=Member('RXR', _RXR, 2, 1, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('COMPONENTS', _RAS_O01_COMPONENTS, 3, 0, 1, 'group')),
+        )),
+    )
 
     NTE: List[_NTE] = Field(
         min_length=1,

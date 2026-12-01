@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AIG import AIG
 from ..segments.AIL import AIL
@@ -22,7 +22,7 @@ _AIP = AIP
 _AIS = AIS
 
 
-class CCM_I21_RESOURCE_OBJECT(HL7Model):
+class CCM_I21_RESOURCE_OBJECT(HL7Group):
     """HL7 v2 CCM_I21.RESOURCE_OBJECT group.
 
     Attributes:
@@ -31,6 +31,24 @@ class CCM_I21_RESOURCE_OBJECT(HL7Model):
         AIL (Optional[AIL]): Appointment Information - Location Resource, optional
         AIP (Optional[AIP]): Appointment Information - Personnel Resource, optional
     """
+
+    group_name = 'CCM_I21.RESOURCE_OBJECT'
+    version = '2.7.1'
+    declared_members = (
+        Member('AIS', _AIS, 1, 0, 1, 'segment'),
+        Member('AIG', _AIG, 2, 0, 1, 'segment'),
+        Member('AIL', _AIL, 3, 0, 1, 'segment'),
+        Member('AIP', _AIP, 4, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('choice', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('AIS', _AIS, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('AIG', _AIG, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('AIL', _AIL, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('AIP', _AIP, 4, 1, 1, 'segment')),
+        )),
+    )
 
     AIS: Optional[_AIS] = Field(
         default=None,

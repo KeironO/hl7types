@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_SI = re.compile(r'\d*')
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class FT1(HL7Model):
+class FT1(HL7Segment):
     """FINANCIAL TRANSACTION (S6.3.3).
 
     Attributes
@@ -90,6 +90,9 @@ class FT1(HL7Model):
         FT1.22 - UNIT COST (NM) O
     """
 
+    segment_id = 'FT1'
+    version = '2.1'
+
     ft1_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -100,6 +103,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.1",
         title="SET ID - FINANCIAL TRANSACTION",
         description="O | Item #00507 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_2: Optional[str] = Field(
@@ -112,6 +116,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.2",
         title="TRANSACTION ID",
         description="O | Item #00366 | LEN:12",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_3: Optional[str] = Field(
@@ -124,6 +129,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.3",
         title="TRANSACTION BATCH ID",
         description="O | Item #00503 | LEN:5",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_4: str = Field(
@@ -135,6 +141,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.4",
         title="TRANSACTION DATE",
         description="R | Item #00351 | LEN:8",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DT', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ft1_5: Optional[str] = Field(
@@ -147,6 +154,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.5",
         title="TRANSACTION POSTING DATE",
         description="O | Item #00352 | LEN:8",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_6: str = Field(
@@ -158,6 +166,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.6",
         title="TRANSACTION TYPE",
         description="R | Item #00353 | Table 0017 - TRANSACTION TYPE | LEN:8",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ft1_7: str = Field(
@@ -171,6 +180,7 @@ class FT1(HL7Model):
         description=(
             "R | Item #00354 | Table 0096 - FINANCIAL TRANSACTION CODE | LEN:20"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ft1_8: Optional[str] = Field(
@@ -183,6 +193,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.8",
         title="TRANSACTION DESCRIPTION",
         description="O | Item #00356 | LEN:40",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_9: Optional[str] = Field(
@@ -195,6 +206,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.9",
         title="TRANSACTION DESCRIPTION - ALT",
         description="O | Item #00706 | LEN:40",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_10: Optional[str] = Field(
@@ -207,6 +219,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.10",
         title="TRANSACTION AMOUNT - EXTENDED",
         description="O | Item #00358 | LEN:12",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_11: Optional[str] = Field(
@@ -219,6 +232,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.11",
         title="TRANSACTION QUANTITY",
         description="O | Item #00357 | LEN:4",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_12: Optional[str] = Field(
@@ -231,6 +245,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.12",
         title="TRANSACTION AMOUNT - UNIT",
         description="O | Item #00782 | LEN:12",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_13: Optional[str] = Field(
@@ -243,6 +258,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.13",
         title="DEPARTMENT CODE",
         description="O | Item #00355 | Table 0049 - DEPARTMENT CODE | LEN:16",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_14: Optional[str] = Field(
@@ -255,6 +271,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.14",
         title="INSURANCE PLAN ID",
         description="O | Item #00359 | Table 0072 - INS. PLAN ID | LEN:8",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_15: Optional[str] = Field(
@@ -267,6 +284,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.15",
         title="INSURANCE AMOUNT",
         description="O | Item #00360 | LEN:12",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_16: Optional[str] = Field(
@@ -279,6 +297,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.16",
         title="PATIENT LOCATION",
         description="O | Item #00361 | Table 0079 - LOCATION | LEN:12",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_17: Optional[str] = Field(
@@ -291,6 +310,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.17",
         title="FEE SCHEDULE",
         description="O | Item #00362 | Table 0024 - FEE SCHEDULE | LEN:1",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_18: Optional[str] = Field(
@@ -303,6 +323,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.18",
         title="PATIENT TYPE",
         description="O | Item #00363 | Table 0018 - PATIENT TYPE | LEN:2",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_19: Optional[str] = Field(
@@ -315,6 +336,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.19",
         title="DIAGNOSIS CODE",
         description="O | Item #00364 | Table 0051 - DIAGNOSIS CODE | LEN:8",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_20: Optional[str] = Field(
@@ -327,6 +349,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.20",
         title="PERFORMED BY CODE",
         description="O | Item #00377 | Table 0084 - PERFORMED BY | LEN:60",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_21: Optional[str] = Field(
@@ -339,6 +362,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.21",
         title="ORDERED BY CODE",
         description="O | Item #00783 | LEN:60",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ft1_22: Optional[str] = Field(
@@ -351,6 +375,7 @@ class FT1(HL7Model):
         serialization_alias="FT1.22",
         title="UNIT COST",
         description="O | Item #00784 | LEN:12",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ft1_1", mode='before')

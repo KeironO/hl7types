@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.DON import DON
 from ..segments.NTE import NTE
@@ -23,7 +23,7 @@ _NTE = NTE
 _OBX = OBX
 
 
-class DPR_O48_DONATION(HL7Model):
+class DPR_O48_DONATION(HL7Group):
     """HL7 v2 DPR_O48.DONATION group.
 
     Attributes:
@@ -32,6 +32,24 @@ class DPR_O48_DONATION(HL7Model):
         NTE (Optional[List[NTE]]): Notes and Comments, optional
         BLOOD_UNIT (Optional[DPR_O48_BLOOD_UNIT]): optional
     """
+
+    group_name = 'DPR_O48.DONATION'
+    version = '2.8'
+    declared_members = (
+        Member('DON', _DON, 1, 1, 1, 'segment'),
+        Member('OBX', _OBX, 2, 0, None, 'segment'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('BLOOD_UNIT', _DPR_O48_BLOOD_UNIT, 4, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('DON', _DON, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('OBX', _OBX, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('BLOOD_UNIT', _DPR_O48_BLOOD_UNIT, 4, 0, 1, 'group')),
+        )),
+    )
 
     DON: _DON = Field(
         title="DON",

@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OM4(HL7Model):
+class OM4(HL7Segment):
     """OBSERVATION that require specimens (S7.6.7).
 
     Attributes
@@ -69,6 +69,9 @@ class OM4(HL7Model):
         OM4.15 - Specimen Retention Time (CQ) NA S7.6.7.15
     """
 
+    segment_id = 'OM4'
+    version = '2.2'
+
     om4_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -79,6 +82,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.1",
         title="Segment Type ID",
         description="NA | Item #00585 | LEN:3",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_2: Optional[str] = Field(
@@ -91,6 +95,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.2",
         title="Sequence Number - Test/ Observation Master File",
         description="NA | Item #00586 | LEN:4",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_3: Optional[str] = Field(
@@ -103,6 +108,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.3",
         title="Derived Specimen",
         description="NA | Item #00642 | Table 0170 - DERIVED SPECIMEN | LEN:1",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_4: Optional[str] = Field(
@@ -115,6 +121,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.4",
         title="Container Description",
         description="NA | Item #00643",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_5: Optional[str] = Field(
@@ -127,6 +134,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.5",
         title="Container Volume",
         description="NA | Item #00644 | LEN:20",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_6: Optional[CE] = Field(
@@ -139,6 +147,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.6",
         title="Container Units",
         description="O | Item #00645",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_7: Optional[CE] = Field(
@@ -151,6 +160,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.7",
         title="Specimen",
         description="NA | Item #00646",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_8: Optional[CE] = Field(
@@ -163,6 +173,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.8",
         title="Additive",
         description="NA | Item #00647",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_9: Optional[str] = Field(
@@ -175,6 +186,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.9",
         title="Preparation",
         description="NA | Item #00648",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_10: Optional[str] = Field(
@@ -187,6 +199,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.10",
         title="Special Handling Requirements",
         description="NA | Item #00649",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_11: Optional[str] = Field(
@@ -199,6 +212,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.11",
         title="Normal Collection Volume",
         description="NA | Item #00650",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_12: Optional[str] = Field(
@@ -211,6 +225,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.12",
         title="Minimum Collection Volume",
         description="NA | Item #00651",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_13: Optional[str] = Field(
@@ -223,6 +238,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.13",
         title="Specimen Requirements",
         description="NA | Item #00652",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om4_14: Optional[List[str]] = Field(
@@ -238,6 +254,7 @@ class OM4(HL7Model):
             "NA | Item #00653 | Table 0027 - PRIORITY (COMPONENT 6 "
             "QTY/TIMING[735]) | LEN:60"
         ),
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om4_15: Optional[str] = Field(
@@ -250,6 +267,7 @@ class OM4(HL7Model):
         serialization_alias="OM4.15",
         title="Specimen Retention Time",
         description="NA | Item #00654",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("om4_2", "om4_5", mode='before')

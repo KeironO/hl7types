@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.QIP import QIP
 
 
-class SPR(HL7Model):
+class SPR(HL7Segment):
     """Stored Procedure Request Definition (S5.10.5.5).
 
     Attributes
@@ -33,6 +33,9 @@ class SPR(HL7Model):
         SPR.4 - Input Parameter List (QIP) O rep S5.10.5.5.4
     """
 
+    segment_id = 'SPR'
+    version = '2.4'
+
     spr_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -43,6 +46,7 @@ class SPR(HL7Model):
         serialization_alias="SPR.1",
         title="Query Tag",
         description="O | Item #00696 | LEN:32",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     spr_2: str = Field(
@@ -56,6 +60,7 @@ class SPR(HL7Model):
         description=(
             "R | Item #00697 | Table 0106 - Query/response format code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     spr_3: CE = Field(
@@ -67,6 +72,7 @@ class SPR(HL7Model):
         serialization_alias="SPR.3",
         title="Stored Procedure Name",
         description="R | Item #00704",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     spr_4: Optional[List[QIP]] = Field(
@@ -79,6 +85,7 @@ class SPR(HL7Model):
         serialization_alias="SPR.4",
         title="Input Parameter List",
         description="O | Item #00705",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'QIP', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

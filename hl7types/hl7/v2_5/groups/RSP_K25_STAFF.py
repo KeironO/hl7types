@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AFF import AFF
 from ..segments.CER import CER
@@ -28,7 +28,7 @@ _PRA = PRA
 _STF = STF
 
 
-class RSP_K25_STAFF(HL7Model):
+class RSP_K25_STAFF(HL7Group):
     """HL7 v2 RSP_K25.STAFF group.
 
     Attributes:
@@ -40,6 +40,30 @@ class RSP_K25_STAFF(HL7Model):
         EDU (Optional[List[EDU]]): Educational Detail, optional
         CER (Optional[List[CER]]): Certificate Detail, optional
     """
+
+    group_name = 'RSP_K25.STAFF'
+    version = '2.5'
+    declared_members = (
+        Member('STF', _STF, 1, 1, 1, 'segment'),
+        Member('PRA', _PRA, 2, 0, None, 'segment'),
+        Member('ORG', _ORG, 3, 0, None, 'segment'),
+        Member('AFF', _AFF, 4, 0, None, 'segment'),
+        Member('LAN', _LAN, 5, 0, None, 'segment'),
+        Member('EDU', _EDU, 6, 0, None, 'segment'),
+        Member('CER', _CER, 7, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('STF', _STF, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRA', _PRA, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ORG', _ORG, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('AFF', _AFF, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('LAN', _LAN, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('EDU', _EDU, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('CER', _CER, 7, 0, None, 'segment')),
+        )),
+    )
 
     STF: _STF = Field(
         title="STF",

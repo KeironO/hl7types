@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .EI import EI
 from .HD import HD
 
 
-class PL(HL7Model):
+class PL(HL7Composite):
     """Person location (S2.A.53).
 
     Attributes
@@ -54,6 +54,9 @@ class PL(HL7Model):
         PL.11 (opt) - Assigning Authority for Location (HD)
     """
 
+    datatype_id = 'PL'
+    version = '2.6'
+
     pl_1: Optional[str] = Field(
         default=None,
         max_length=20,
@@ -64,6 +67,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.1",
         title="Point of Care",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_2: Optional[str] = Field(
@@ -76,6 +80,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.2",
         title="Room",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_3: Optional[str] = Field(
@@ -88,6 +93,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.3",
         title="Bed",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_4: Optional[HD] = Field(
@@ -99,6 +105,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.4",
         title="Facility",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_5: Optional[str] = Field(
@@ -111,6 +118,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.5",
         title="Location Status",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_6: Optional[str] = Field(
@@ -123,6 +131,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.6",
         title="Person Location Type",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_7: Optional[str] = Field(
@@ -135,6 +144,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.7",
         title="Building",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_8: Optional[str] = Field(
@@ -147,6 +157,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.8",
         title="Floor",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_9: Optional[str] = Field(
@@ -159,6 +170,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.9",
         title="Location Description",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_10: Optional[EI] = Field(
@@ -170,6 +182,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.10",
         title="Comprehensive Location Identifier",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_11: Optional[HD] = Field(
@@ -181,6 +194,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.11",
         title="Assigning Authority for Location",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

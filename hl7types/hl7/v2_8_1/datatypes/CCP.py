@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CCP(HL7Model):
+class CCP(HL7Composite):
     """Channel calibration parameters (S2.A.4).
 
     Attributes
@@ -31,6 +31,9 @@ class CCP(HL7Model):
         CCP.3 (opt) - Channel Calibration Time Skew (NM)
     """
 
+    datatype_id = 'CCP'
+    version = '2.8.1'
+
     ccp_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -40,6 +43,7 @@ class CCP(HL7Model):
         ),
         serialization_alias="CCP.1",
         title="Channel Calibration Sensitivity Correction Factor",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ccp_2: Optional[str] = Field(
@@ -51,6 +55,7 @@ class CCP(HL7Model):
         ),
         serialization_alias="CCP.2",
         title="Channel Calibration Baseline",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ccp_3: Optional[str] = Field(
@@ -62,6 +67,7 @@ class CCP(HL7Model):
         ),
         serialization_alias="CCP.3",
         title="Channel Calibration Time Skew",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ccp_1", "ccp_2", "ccp_3", mode='before')

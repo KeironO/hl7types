@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AUT import AUT
 from ..segments.CTD import CTD
@@ -18,13 +18,27 @@ _AUT = AUT
 _CTD = CTD
 
 
-class REF_I12_AUTHORIZATION_CONTACT(HL7Model):
+class REF_I12_AUTHORIZATION_CONTACT(HL7Group):
     """HL7 v2 REF_I12.AUTHORIZATION_CONTACT group.
 
     Attributes:
         AUT (AUT): Authorization Information, required
         CTD (Optional[CTD]): Contact Data, optional
     """
+
+    group_name = 'REF_I12.AUTHORIZATION_CONTACT'
+    version = '2.7.1'
+    declared_members = (
+        Member('AUT', _AUT, 1, 1, 1, 'segment'),
+        Member('CTD', _CTD, 2, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('AUT', _AUT, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('CTD', _CTD, 2, 0, 1, 'segment')),
+        )),
+    )
 
     AUT: _AUT = Field(
         title="AUT",

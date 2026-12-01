@@ -11,12 +11,12 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_SI = re.compile(r'\d*')
 
 
-class UB2(HL7Model):
+class UB2(HL7Segment):
     """UB92 DATA (S6.4.10).
 
     Attributes
@@ -70,6 +70,9 @@ class UB2(HL7Model):
         UB2.16 - UB92 Locator 78 (state) (ST) NA rep S6.4.10.16
     """
 
+    segment_id = 'UB2'
+    version = '2.2'
+
     ub2_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -80,6 +83,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.1",
         title="Set ID - UB92",
         description="NA | Item #00553 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub2_2: Optional[str] = Field(
@@ -92,6 +96,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.2",
         title="Co-insurance days (9)",
         description="NA | Item #00554 | LEN:3",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub2_3: Optional[List[str]] = Field(
@@ -104,6 +109,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.3",
         title="Condition code (24-30)",
         description="NA | Item #00555 | Table 0043 - CONDITION CODE | LEN:2",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_4: Optional[str] = Field(
@@ -116,6 +122,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.4",
         title="Covered days (7)",
         description="NA | Item #00556 | LEN:3",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub2_5: Optional[str] = Field(
@@ -128,6 +135,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.5",
         title="Non-covered days (8)",
         description="NA | Item #00557 | LEN:4",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub2_6: Optional[List[str]] = Field(
@@ -140,6 +148,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.6",
         title="Value amount and code (39-41)",
         description="NA | Item #00558",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_7: Optional[List[str]] = Field(
@@ -152,6 +161,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.7",
         title="Occurrence code and date (32-35)",
         description="NA | Item #00559",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_8: Optional[List[str]] = Field(
@@ -164,6 +174,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.8",
         title="Occurrence span code / dates (36)",
         description="NA | Item #00560",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_9: Optional[List[str]] = Field(
@@ -176,6 +187,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.9",
         title="UB92 locator 2 (state)",
         description="NA | Item #00561 | LEN:29",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_10: Optional[List[str]] = Field(
@@ -188,6 +200,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.10",
         title="UB92 locator 11 (state)",
         description="NA | Item #00562 | LEN:12",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_11: Optional[str] = Field(
@@ -200,6 +213,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.11",
         title="UB92 locator 31 (national)",
         description="NA | Item #00563 | LEN:5",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub2_12: Optional[List[str]] = Field(
@@ -212,6 +226,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.12",
         title="Document control number (37)",
         description="NA | Item #00564 | LEN:23",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_13: Optional[List[str]] = Field(
@@ -224,6 +239,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.13",
         title="UB92 locator 49 (national)",
         description="NA | Item #00565 | LEN:4",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_14: Optional[List[str]] = Field(
@@ -236,6 +252,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.14",
         title="UB92 locator 56 (state)",
         description="NA | Item #00566 | LEN:14",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub2_15: Optional[str] = Field(
@@ -248,6 +265,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.15",
         title="UB92 locator 57 (national)",
         description="NA | Item #00567 | LEN:27",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub2_16: Optional[List[str]] = Field(
@@ -260,6 +278,7 @@ class UB2(HL7Model):
         serialization_alias="UB2.16",
         title="UB92 Locator 78 (state)",
         description="NA | Item #00568 | LEN:2",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("ub2_1", mode='before')

@@ -11,15 +11,15 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class RMI(HL7Model):
+class RMI(HL7Segment):
     """Risk Management Incident (S6.5.14).
 
     Attributes
@@ -34,6 +34,9 @@ class RMI(HL7Model):
         RMI.3 - Incident Type Code (CWE) O S6.5.14.3 | 0428 - Incident Type Code
     """
 
+    segment_id = 'RMI'
+    version = '2.7.1'
+
     rmi_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -46,6 +49,7 @@ class RMI(HL7Model):
         description=(
             "O | Item #01530 | Table 0427 - Risk Management Incident Code"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rmi_2: Optional[str] = Field(
@@ -58,6 +62,7 @@ class RMI(HL7Model):
         serialization_alias="RMI.2",
         title="Date/Time Incident",
         description="O | Item #01531",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rmi_3: Optional[CWE] = Field(
@@ -70,6 +75,7 @@ class RMI(HL7Model):
         serialization_alias="RMI.3",
         title="Incident Type Code",
         description="O | Item #01533 | Table 0428 - Incident Type Code",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rmi_2", mode='before')

@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 
 
-class MFE(HL7Model):
+class MFE(HL7Segment):
     """Master file entry segment (S8.4.2).
 
     Attributes
@@ -33,6 +33,9 @@ class MFE(HL7Model):
         MFE.4 - Primary Key Value (CE) R rep S8.4.2.4
     """
 
+    segment_id = 'MFE'
+    version = '2.3'
+
     mfe_1: str = Field(
         validation_alias=AliasChoices(
             "mfe_1",
@@ -44,6 +47,7 @@ class MFE(HL7Model):
         description=(
             "R | Item #00664 | Table 0180 - Record Level Event Code | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfe_2: Optional[str] = Field(
@@ -56,6 +60,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.2",
         title="MFN Control ID",
         description="C | Item #00665 | LEN:20",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfe_3: Optional[TS] = Field(
@@ -68,6 +73,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.3",
         title="Effective Date/Time",
         description="NA | Item #00662",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfe_4: List[CE] = Field(
@@ -80,6 +86,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.4",
         title="Primary Key Value",
         description="R | Item #00667",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

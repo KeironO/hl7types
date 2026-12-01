@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.CWE import CWE
@@ -20,7 +20,7 @@ from ..datatypes.CX import CX
 _RE_SI = re.compile(r'\d*')
 
 
-class PCE(HL7Model):
+class PCE(HL7Segment):
     """Patient Charge Cost Center Exceptions (S17.4.6).
 
     Attributes
@@ -38,6 +38,9 @@ class PCE(HL7Model):
         PCE.4 - Transaction amount - unit (CP) O S17.4.2.13
     """
 
+    segment_id = 'PCE'
+    version = '2.8'
+
     pce_1: str = Field(
         validation_alias=AliasChoices(
             "pce_1",
@@ -47,6 +50,7 @@ class PCE(HL7Model):
         serialization_alias="PCE.1",
         title="Set ID - PCE",
         description="R | Item #02228 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pce_2: Optional[CX] = Field(
@@ -59,6 +63,7 @@ class PCE(HL7Model):
         serialization_alias="PCE.2",
         title="Cost Center Account Number",
         description="O | Item #00281 | Table 0319 - Department Cost Center",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pce_3: Optional[CWE] = Field(
@@ -71,6 +76,7 @@ class PCE(HL7Model):
         serialization_alias="PCE.3",
         title="Transaction Code",
         description="O | Item #00361 | Table 0132 - Transaction Code",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pce_4: Optional[CP] = Field(
@@ -83,6 +89,7 @@ class PCE(HL7Model):
         serialization_alias="PCE.4",
         title="Transaction amount - unit",
         description="O | Item #00366",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pce_1", mode='before')

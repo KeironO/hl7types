@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -20,7 +20,7 @@ from ..datatypes.EI import EI
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class RF1(HL7Model):
+class RF1(HL7Segment):
     """Referral Information (S11.7.1).
 
     Attributes
@@ -62,6 +62,9 @@ class RF1(HL7Model):
         RF1.12 - Referral Documentation Completion Status (CWE) O S11.7.1.12 | 0865 - Referral Documentation Completion Status
     """
 
+    segment_id = 'RF1'
+    version = '2.7.1'
+
     rf1_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -72,6 +75,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.1",
         title="Referral Status",
         description="O | Item #01137 | Table 0283 - Referral Status",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rf1_2: Optional[CWE] = Field(
@@ -84,6 +88,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.2",
         title="Referral Priority",
         description="O | Item #01138 | Table 0280 - Referral Priority",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rf1_3: Optional[CWE] = Field(
@@ -96,6 +101,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.3",
         title="Referral Type",
         description="O | Item #01139 | Table 0281 - Referral Type",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rf1_4: Optional[List[CWE]] = Field(
@@ -108,6 +114,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.4",
         title="Referral Disposition",
         description="O | Item #01140 | Table 0282 - Referral Disposition",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rf1_5: Optional[CWE] = Field(
@@ -120,6 +127,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.5",
         title="Referral Category",
         description="O | Item #01141 | Table 0284 - Referral Category",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rf1_6: EI = Field(
@@ -131,6 +139,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.6",
         title="Originating Referral Identifier",
         description="R | Item #01142",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rf1_7: Optional[str] = Field(
@@ -143,6 +152,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.7",
         title="Effective Date",
         description="O | Item #01143",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rf1_8: Optional[str] = Field(
@@ -155,6 +165,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.8",
         title="Expiration Date",
         description="O | Item #01144",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rf1_9: Optional[str] = Field(
@@ -167,6 +178,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.9",
         title="Process Date",
         description="O | Item #01145",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rf1_10: Optional[List[CWE]] = Field(
@@ -179,6 +191,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.10",
         title="Referral Reason",
         description="O | Item #01228 | Table 0336 - Referral Reason",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rf1_11: Optional[List[EI]] = Field(
@@ -191,6 +204,7 @@ class RF1(HL7Model):
         serialization_alias="RF1.11",
         title="External Referral Identifier",
         description="O | Item #01300",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rf1_12: Optional[CWE] = Field(
@@ -206,6 +220,7 @@ class RF1(HL7Model):
             "O | Item #02262 | Table 0865 - Referral Documentation Completion "
             "Status"
         ),
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rf1_7", "rf1_8", "rf1_9", mode='before')

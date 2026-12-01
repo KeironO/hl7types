@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.ERR import ERR
 from ..segments.MSA import MSA
@@ -25,7 +25,7 @@ _NTE = NTE
 _ORR_O02_RESPONSE = ORR_O02_RESPONSE
 
 
-class ORR_O02(HL7Model):
+class ORR_O02(HL7Message):
     """ORR - Order response (also RRE, RRD, RRG, RRA) (S4.4.2).
 
     Attributes:
@@ -35,6 +35,26 @@ class ORR_O02(HL7Model):
         NTE (Optional[List[NTE]]): Notes and Comments, optional
         RESPONSE (Optional[ORR_O02_RESPONSE]): optional
     """
+
+    structure_id = 'ORR_O02'
+    version = '2.6'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('MSA', _MSA, 2, 1, 1, 'segment'),
+        Member('ERR', _ERR, 3, 0, None, 'segment'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+        Member('RESPONSE', _ORR_O02_RESPONSE, 5, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('MSA', _MSA, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ERR', _ERR, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('RESPONSE', _ORR_O02_RESPONSE, 5, 0, 1, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

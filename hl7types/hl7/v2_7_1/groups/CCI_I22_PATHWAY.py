@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.OBX import OBX
 from ..segments.PTH import PTH
@@ -23,7 +23,7 @@ _PTH = PTH
 _VAR = VAR
 
 
-class CCI_I22_PATHWAY(HL7Model):
+class CCI_I22_PATHWAY(HL7Group):
     """HL7 v2 CCI_I22.PATHWAY group.
 
     Attributes:
@@ -32,6 +32,24 @@ class CCI_I22_PATHWAY(HL7Model):
         ROLE_PATHWAY (Optional[List[CCI_I22_ROLE_PATHWAY]]): optional
         OBX (Optional[List[OBX]]): Observation/Result, optional
     """
+
+    group_name = 'CCI_I22.PATHWAY'
+    version = '2.7.1'
+    declared_members = (
+        Member('PTH', _PTH, 1, 1, 1, 'segment'),
+        Member('VAR', _VAR, 2, 0, None, 'segment'),
+        Member('ROLE_PATHWAY', _CCI_I22_ROLE_PATHWAY, 3, 0, None, 'group'),
+        Member('OBX', _OBX, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PTH', _PTH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('VAR', _VAR, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ROLE_PATHWAY', _CCI_I22_ROLE_PATHWAY, 3, 0, None, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('OBX', _OBX, 4, 0, None, 'segment')),
+        )),
+    )
 
     PTH: _PTH = Field(
         title="PTH",

@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CQ import CQ
 from ..datatypes.CWE import CWE
@@ -20,7 +20,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RXV(HL7Model):
+class RXV(HL7Segment):
     """Pharmacy/Treatment Infusion (S4.A.8).
 
     Attributes
@@ -92,6 +92,9 @@ class RXV(HL7Model):
         RXV.22 - Action Code (ID) O S4.A.9.2 | 0206 - Segment Action Code
     """
 
+    segment_id = 'RXV'
+    version = '2.8.1'
+
     rxv_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -102,6 +105,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.1",
         title="Set ID - RXV",
         description="O | Item #03318",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_2: str = Field(
@@ -113,6 +117,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.2",
         title="Bolus Type",
         description="R | Item #03319 | Table 0917 - Bolus Type | LEN:1",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxv_3: Optional[str] = Field(
@@ -125,6 +130,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.3",
         title="Bolus Dose Amount",
         description="O | Item #03320",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_4: Optional[CWE] = Field(
@@ -137,6 +143,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.4",
         title="Bolus Dose Amount Units",
         description="O | Item #03321 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_5: Optional[str] = Field(
@@ -149,6 +156,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.5",
         title="Bolus Dose Volume",
         description="O | Item #03322",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_6: Optional[CWE] = Field(
@@ -161,6 +169,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.6",
         title="Bolus Dose Volume Units",
         description="O | Item #03323 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_7: str = Field(
@@ -172,6 +181,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.7",
         title="PCA Type",
         description="R | Item #03324 | Table 0918 - PCA Type | LEN:2",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxv_8: Optional[str] = Field(
@@ -184,6 +194,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.8",
         title="PCA Dose Amount",
         description="O | Item #03325",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_9: Optional[CWE] = Field(
@@ -196,6 +207,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.9",
         title="PCA Dose Amount Units",
         description="O | Item #03326 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_10: Optional[str] = Field(
@@ -208,6 +220,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.10",
         title="PCA Dose Amount Volume",
         description="O | Item #03327",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_11: Optional[CWE] = Field(
@@ -220,6 +233,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.11",
         title="PCA Dose Amount Volume Units",
         description="O | Item #03328 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_12: Optional[str] = Field(
@@ -232,6 +246,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.12",
         title="Max Dose Amount",
         description="O | Item #03329",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_13: Optional[CWE] = Field(
@@ -244,6 +259,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.13",
         title="Max Dose Amount Units",
         description="O | Item #03330 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_14: Optional[str] = Field(
@@ -256,6 +272,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.14",
         title="Max Dose Amount Volume",
         description="O | Item #03331",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_15: Optional[CWE] = Field(
@@ -268,6 +285,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.15",
         title="Max Dose Amount Volume Units",
         description="O | Item #03332 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_16: CQ = Field(
@@ -279,6 +297,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.16",
         title="Max Dose per Time",
         description="R | Item #03333",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CQ', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxv_17: Optional[CQ] = Field(
@@ -291,6 +310,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.17",
         title="Lockout Interval",
         description="O | Item #03334",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_18: Optional[CWE] = Field(
@@ -303,6 +323,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.18",
         title="Syringe Manufacturer",
         description="O | Item #03339",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_19: Optional[CWE] = Field(
@@ -315,6 +336,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.19",
         title="Syringe Model Number",
         description="O | Item #03385",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_20: Optional[str] = Field(
@@ -327,6 +349,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.20",
         title="Syringe Size",
         description="C | Item #03386",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_21: Optional[CWE] = Field(
@@ -339,6 +362,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.21",
         title="Syringe Size Units",
         description="C | Item #03431",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxv_22: Optional[str] = Field(
@@ -351,6 +375,7 @@ class RXV(HL7Model):
         serialization_alias="RXV.22",
         title="Action Code",
         description="O | Item #00816 | Table 0206 - Segment Action Code",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rxv_1", mode='before')

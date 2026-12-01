@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class FN(HL7Model):
+class FN(HL7Composite):
     """Family name (S2.A.1.30).
 
     Attributes
@@ -33,6 +33,9 @@ class FN(HL7Model):
         FN.5 (opt) - Surname From Partner/Spouse (ST)
     """
 
+    datatype_id = 'FN'
+    version = '2.5.1'
+
     fn_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -42,6 +45,7 @@ class FN(HL7Model):
         ),
         serialization_alias="FN.1",
         title="Surname",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fn_2: Optional[str] = Field(
@@ -53,6 +57,7 @@ class FN(HL7Model):
         ),
         serialization_alias="FN.2",
         title="Own Surname Prefix",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fn_3: Optional[str] = Field(
@@ -64,6 +69,7 @@ class FN(HL7Model):
         ),
         serialization_alias="FN.3",
         title="Own Surname",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fn_4: Optional[str] = Field(
@@ -75,6 +81,7 @@ class FN(HL7Model):
         ),
         serialization_alias="FN.4",
         title="Surname Prefix From Partner/Spouse",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fn_5: Optional[str] = Field(
@@ -86,6 +93,7 @@ class FN(HL7Model):
         ),
         serialization_alias="FN.5",
         title="Surname From Partner/Spouse",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

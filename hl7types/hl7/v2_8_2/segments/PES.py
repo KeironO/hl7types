@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.EI import EI
 from ..datatypes.XAD import XAD
@@ -24,7 +24,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class PES(HL7Model):
+class PES(HL7Segment):
     """Product Experience Sender (S7.12.1).
 
     Attributes
@@ -69,6 +69,9 @@ class PES(HL7Model):
         PES.13 - Event Reported To (ID) O rep S7.12.1.13 | 0236 - Event Reported To
     """
 
+    segment_id = 'PES'
+    version = '2.8.2'
+
     pes_1: Optional[List[XON]] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -79,6 +82,7 @@ class PES(HL7Model):
         serialization_alias="PES.1",
         title="Sender Organization Name",
         description="O | Item #01059",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pes_2: Optional[List[XCN]] = Field(
@@ -91,6 +95,7 @@ class PES(HL7Model):
         serialization_alias="PES.2",
         title="Sender Individual Name",
         description="O | Item #01060",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pes_3: Optional[List[XAD]] = Field(
@@ -103,6 +108,7 @@ class PES(HL7Model):
         serialization_alias="PES.3",
         title="Sender Address",
         description="O | Item #01062",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pes_4: Optional[List[XTN]] = Field(
@@ -115,6 +121,7 @@ class PES(HL7Model):
         serialization_alias="PES.4",
         title="Sender Telephone",
         description="O | Item #01063",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pes_5: Optional[EI] = Field(
@@ -127,6 +134,7 @@ class PES(HL7Model):
         serialization_alias="PES.5",
         title="Sender Event Identifier",
         description="O | Item #01064",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pes_6: Optional[str] = Field(
@@ -139,6 +147,7 @@ class PES(HL7Model):
         serialization_alias="PES.6",
         title="Sender Sequence Number",
         description="O | Item #01065",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pes_7: Optional[List[str]] = Field(
@@ -151,6 +160,7 @@ class PES(HL7Model):
         serialization_alias="PES.7",
         title="Sender Event Description",
         description="O | Item #01066",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pes_8: Optional[str] = Field(
@@ -163,6 +173,7 @@ class PES(HL7Model):
         serialization_alias="PES.8",
         title="Sender Comment",
         description="O | Item #01067",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pes_9: Optional[str] = Field(
@@ -175,6 +186,7 @@ class PES(HL7Model):
         serialization_alias="PES.9",
         title="Sender Aware Date/Time",
         description="O | Item #01068",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pes_10: str = Field(
@@ -186,6 +198,7 @@ class PES(HL7Model):
         serialization_alias="PES.10",
         title="Event Report Date",
         description="R | Item #01069",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pes_11: Optional[List[str]] = Field(
@@ -198,6 +211,7 @@ class PES(HL7Model):
         serialization_alias="PES.11",
         title="Event Report Timing/Type",
         description="O | Item #01070 | Table 0234 - Report Timing | LEN:3",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 2},
     )
 
     pes_12: Optional[str] = Field(
@@ -210,6 +224,7 @@ class PES(HL7Model):
         serialization_alias="PES.12",
         title="Event Report Source",
         description="O | Item #01071 | Table 0235 - Report Source | LEN:1",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pes_13: Optional[List[str]] = Field(
@@ -222,6 +237,7 @@ class PES(HL7Model):
         serialization_alias="PES.13",
         title="Event Reported To",
         description="O | Item #01072 | Table 0236 - Event Reported To | LEN:1",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("pes_6", mode='before')

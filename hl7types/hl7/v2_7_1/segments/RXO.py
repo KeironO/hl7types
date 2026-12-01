@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CQ import CQ
@@ -26,7 +26,7 @@ from ..datatypes.XTN import XTN
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RXO(HL7Model):
+class RXO(HL7Segment):
     """Pharmacy/Treatment Order (S4.A.1).
 
     Attributes
@@ -140,6 +140,9 @@ class RXO(HL7Model):
         RXO.36 - Pharmacy Phone Number (XTN) O rep S4.A.1.36
     """
 
+    segment_id = 'RXO'
+    version = '2.7.1'
+
     rxo_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -150,6 +153,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.1",
         title="Requested Give Code",
         description="C | Item #00292 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_2: Optional[str] = Field(
@@ -162,6 +166,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.2",
         title="Requested Give Amount - Minimum",
         description="C | Item #00293",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_3: Optional[str] = Field(
@@ -174,6 +179,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.3",
         title="Requested Give Amount - Maximum",
         description="O | Item #00294",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_4: Optional[CWE] = Field(
@@ -186,6 +192,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.4",
         title="Requested Give Units",
         description="C | Item #00295 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_5: Optional[CWE] = Field(
@@ -198,6 +205,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.5",
         title="Requested Dosage Form",
         description="C | Item #00296 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_6: Optional[List[CWE]] = Field(
@@ -210,6 +218,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.6",
         title="Provider's Pharmacy/Treatment Instructions",
         description="O | Item #00297 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxo_7: Optional[List[CWE]] = Field(
@@ -222,6 +231,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.7",
         title="Provider's Administration Instructions",
         description="O | Item #00298 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxo_8: Optional[LA1] = Field(
@@ -234,6 +244,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.8",
         title="Deliver-To Location",
         description="O | Item #00299",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'LA1', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_9: Optional[str] = Field(
@@ -246,6 +257,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.9",
         title="Allow Substitutions",
         description="O | Item #00300 | Table 0161 - Allow Substitution | LEN:1",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_10: Optional[CWE] = Field(
@@ -258,6 +270,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.10",
         title="Requested Dispense Code",
         description="O | Item #00301 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_11: Optional[str] = Field(
@@ -270,6 +283,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.11",
         title="Requested Dispense Amount",
         description="O | Item #00302",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_12: Optional[CWE] = Field(
@@ -282,6 +296,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.12",
         title="Requested Dispense Units",
         description="O | Item #00303 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_13: Optional[str] = Field(
@@ -294,6 +309,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.13",
         title="Number Of Refills",
         description="O | Item #00304",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_14: Optional[List[XCN]] = Field(
@@ -306,6 +322,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.14",
         title="Ordering Provider's DEA Number",
         description="O | Item #00305",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxo_15: Optional[List[XCN]] = Field(
@@ -318,6 +335,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.15",
         title="Pharmacist/Treatment Supplier's Verifier ID",
         description="C | Item #00306",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxo_16: Optional[str] = Field(
@@ -330,6 +348,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.16",
         title="Needs Human Review",
         description="O | Item #00307 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_17: Optional[str] = Field(
@@ -342,6 +361,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.17",
         title="Requested Give Per (Time Unit)",
         description="C | Item #00308",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_18: Optional[str] = Field(
@@ -354,6 +374,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.18",
         title="Requested Give Strength",
         description="O | Item #01121",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_19: Optional[CWE] = Field(
@@ -366,6 +387,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.19",
         title="Requested Give Strength Units",
         description="O | Item #01122 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_20: Optional[List[CWE]] = Field(
@@ -378,6 +400,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.20",
         title="Indication",
         description="O | Item #01123 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxo_21: Optional[str] = Field(
@@ -390,6 +413,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.21",
         title="Requested Give Rate Amount",
         description="O | Item #01218",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_22: Optional[CWE] = Field(
@@ -402,6 +426,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.22",
         title="Requested Give Rate Units",
         description="O | Item #01219 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_23: Optional[CQ] = Field(
@@ -414,6 +439,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.23",
         title="Total Daily Dose",
         description="O | Item #00329",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_24: Optional[List[CWE]] = Field(
@@ -426,6 +452,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.24",
         title="Supplementary Code",
         description="O | Item #01476 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxo_25: Optional[str] = Field(
@@ -438,6 +465,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.25",
         title="Requested Drug Strength Volume",
         description="O | Item #01666",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_26: Optional[CWE] = Field(
@@ -450,6 +478,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.26",
         title="Requested Drug Strength Volume Units",
         description="O | Item #01667 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_27: Optional[str] = Field(
@@ -464,6 +493,7 @@ class RXO(HL7Model):
         description=(
             "O | Item #01668 | Table 0480 - Pharmacy Order Types | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_28: Optional[str] = Field(
@@ -476,6 +506,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.28",
         title="Dispensing Interval",
         description="O | Item #01669",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_29: Optional[EI] = Field(
@@ -488,6 +519,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.29",
         title="Medication Instance Identifier",
         description="O | Item #02149",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_30: Optional[EI] = Field(
@@ -500,6 +532,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.30",
         title="Segment Instance Identifier",
         description="O | Item #02150",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_31: Optional[CNE] = Field(
@@ -512,6 +545,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.31",
         title="Mood Code",
         description="C | Item #02151 | Table 0725 - Mood Codes",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_32: Optional[CWE] = Field(
@@ -524,6 +558,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.32",
         title="Dispensing Pharmacy",
         description="O | Item #01681 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_33: Optional[XAD] = Field(
@@ -536,6 +571,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.33",
         title="Dispensing Pharmacy Address",
         description="O | Item #01682",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_34: Optional[PL] = Field(
@@ -548,6 +584,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.34",
         title="Deliver-to Patient Location",
         description="O | Item #01683",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_35: Optional[XAD] = Field(
@@ -560,6 +597,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.35",
         title="Deliver-to Address",
         description="O | Item #01684",
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_36: Optional[List[XTN]] = Field(
@@ -572,6 +610,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.36",
         title="Pharmacy Phone Number",
         description="O | Item #02309",
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("rxo_2", "rxo_3", "rxo_11", "rxo_13", "rxo_18", "rxo_25", "rxo_28", mode='before')

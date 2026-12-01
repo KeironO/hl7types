@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TQ import TQ
@@ -19,7 +19,7 @@ from ..datatypes.TQ import TQ
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class ECD(HL7Model):
+class ECD(HL7Segment):
     """Equipment Command (S13.4.5).
 
     Attributes
@@ -40,6 +40,9 @@ class ECD(HL7Model):
         ECD.5 - Parameters (TX) O rep S13.4.5.5
     """
 
+    segment_id = 'ECD'
+    version = '2.5'
+
     ecd_1: str = Field(
         validation_alias=AliasChoices(
             "ecd_1",
@@ -49,6 +52,7 @@ class ECD(HL7Model):
         serialization_alias="ECD.1",
         title="Reference Command Number",
         description="R | Item #01390 | LEN:20",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ecd_2: CE = Field(
@@ -60,6 +64,7 @@ class ECD(HL7Model):
         serialization_alias="ECD.2",
         title="Remote Control Command",
         description="R | Item #01391 | Table 0368 - Remote control command",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ecd_3: Optional[str] = Field(
@@ -72,6 +77,7 @@ class ECD(HL7Model):
         serialization_alias="ECD.3",
         title="Response Required",
         description="O | Item #01392 | Table 0136 - Yes/no indicator | LEN:80",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ecd_4: Optional[TQ] = Field(
@@ -84,6 +90,7 @@ class ECD(HL7Model):
         serialization_alias="ECD.4",
         title="Requested Completion Time",
         description="O | Item #01393",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ecd_5: Optional[List[str]] = Field(
@@ -96,6 +103,7 @@ class ECD(HL7Model):
         serialization_alias="ECD.5",
         title="Parameters",
         description="O | Item #01394",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("ecd_1", mode='before')

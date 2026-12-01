@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .TS import TS
 
 
-class CM_NDL(HL7Model):
+class CM_NDL(HL7Composite):
     """Observing practitioner.
 
     Attributes
@@ -32,6 +32,9 @@ class CM_NDL(HL7Model):
         CM_NDL.4 (opt) - location (CM)
     """
 
+    datatype_id = 'CM_NDL'
+    version = '2.2'
+
     cm_ndl_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -41,6 +44,7 @@ class CM_NDL(HL7Model):
         ),
         serialization_alias="CM_NDL.1",
         title="interpreter / technician",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_ndl_2: Optional[TS] = Field(
@@ -52,6 +56,7 @@ class CM_NDL(HL7Model):
         ),
         serialization_alias="CM_NDL.2",
         title="start date/time",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_ndl_3: Optional[TS] = Field(
@@ -63,6 +68,7 @@ class CM_NDL(HL7Model):
         ),
         serialization_alias="CM_NDL.3",
         title="end date/time",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_ndl_4: Optional[str] = Field(
@@ -74,6 +80,7 @@ class CM_NDL(HL7Model):
         ),
         serialization_alias="CM_NDL.4",
         title="location",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OM3(HL7Model):
+class OM3(HL7Segment):
     """Categorical Service/Test/Observation (S8.8.10).
 
     Attributes
@@ -45,6 +45,9 @@ class OM3(HL7Model):
         OM3.7 - Value Type (ID) O S7.4.2.2 | 0125 - Value Type
     """
 
+    segment_id = 'OM3'
+    version = '2.8.1'
+
     om3_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -55,6 +58,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.1",
         title="Sequence Number - Test/Observation Master File",
         description="O | Item #00586",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_2: Optional[CWE] = Field(
@@ -67,6 +71,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.2",
         title="Preferred Coding System",
         description="O | Item #00636 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_3: Optional[List[CWE]] = Field(
@@ -79,6 +84,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.3",
         title="Valid Coded \"Answers\"",
         description="O | Item #00637 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om3_4: Optional[List[CWE]] = Field(
@@ -91,6 +97,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.4",
         title="Normal Text/Codes for Categorical Observations",
         description="O | Item #00638 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om3_5: Optional[List[CWE]] = Field(
@@ -103,6 +110,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.5",
         title="Abnormal Text/Codes for Categorical Observations",
         description="O | Item #00639 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om3_6: Optional[List[CWE]] = Field(
@@ -115,6 +123,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.6",
         title="Critical Text/Codes for Categorical Observations",
         description="O | Item #00640 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om3_7: Optional[str] = Field(
@@ -127,6 +136,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.7",
         title="Value Type",
         description="O | Item #00570 | Table 0125 - Value Type | LEN:3",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("om3_1", mode='before')

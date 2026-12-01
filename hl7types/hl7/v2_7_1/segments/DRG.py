@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CP import CP
@@ -24,7 +24,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class DRG(HL7Model):
+class DRG(HL7Segment):
     """Diagnosis Related Group (S6.5.3).
 
     Attributes
@@ -129,6 +129,9 @@ class DRG(HL7Model):
         DRG.33 - Status Admission (CWE) O S6.5.3.33 | 0759 - Status Admission
     """
 
+    segment_id = 'DRG'
+    version = '2.7.1'
+
     drg_1: Optional[CNE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -139,6 +142,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.1",
         title="Diagnostic Related Group",
         description="O | Item #00382 | Table 0055 - Diagnosis Related Group",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_2: Optional[str] = Field(
@@ -151,6 +155,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.2",
         title="DRG Assigned Date/Time",
         description="O | Item #00769",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_3: Optional[str] = Field(
@@ -163,6 +168,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.3",
         title="DRG Approval Indicator",
         description="O | Item #00383 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_4: Optional[CWE] = Field(
@@ -175,6 +181,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.4",
         title="DRG Grouper Review Code",
         description="O | Item #00384 | Table 0056 - DRG Grouper Review Code",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_5: Optional[CWE] = Field(
@@ -187,6 +194,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.5",
         title="Outlier Type",
         description="O | Item #00385 | Table 0083 - Outlier Type",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_6: Optional[str] = Field(
@@ -199,6 +207,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.6",
         title="Outlier Days",
         description="O | Item #00386",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_7: Optional[CP] = Field(
@@ -211,6 +220,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.7",
         title="Outlier Cost",
         description="O | Item #00387",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_8: Optional[CWE] = Field(
@@ -223,6 +233,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.8",
         title="DRG Payor",
         description="O | Item #00770 | Table 0229 - DRG Payor",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_9: Optional[CP] = Field(
@@ -235,6 +246,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.9",
         title="Outlier Reimbursement",
         description="O | Item #00771",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_10: Optional[str] = Field(
@@ -247,6 +259,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.10",
         title="Confidential Indicator",
         description="O | Item #00767 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_11: Optional[CWE] = Field(
@@ -259,6 +272,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.11",
         title="DRG Transfer Type",
         description="O | Item #01500 | Table 0415 - DRG Transfer Type",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_12: Optional[XPN] = Field(
@@ -271,6 +285,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.12",
         title="Name of Coder",
         description="O | Item #02156",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'XPN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_13: Optional[CWE] = Field(
@@ -283,6 +298,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.13",
         title="Grouper Status",
         description="O | Item #02157 | Table 0734 - Grouper Status",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_14: Optional[CWE] = Field(
@@ -295,6 +311,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.14",
         title="PCCL Value Code",
         description="O | Item #02158 | Table 0728 - CCL Value",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_15: Optional[str] = Field(
@@ -307,6 +324,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.15",
         title="Effective Weight",
         description="O | Item #02159",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_16: Optional[MO] = Field(
@@ -319,6 +337,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.16",
         title="Monetary Amount",
         description="O | Item #02160",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_17: Optional[CWE] = Field(
@@ -331,6 +350,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.17",
         title="Status Patient",
         description="O | Item #02161 | Table 0739 - Status Patient",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_18: Optional[str] = Field(
@@ -343,6 +363,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.18",
         title="Grouper Software Name",
         description="O | Item #02162",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_19: Optional[str] = Field(
@@ -355,6 +376,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.19",
         title="Grouper Software Version",
         description="O | Item #02282",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_20: Optional[CWE] = Field(
@@ -369,6 +391,7 @@ class DRG(HL7Model):
         description=(
             "O | Item #02163 | Table 0742 - DRG Status Financial Calculation"
         ),
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_21: Optional[MO] = Field(
@@ -381,6 +404,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.21",
         title="Relative Discount/Surcharge",
         description="O | Item #02164",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_22: Optional[MO] = Field(
@@ -393,6 +417,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.22",
         title="Basic Charge",
         description="O | Item #02165",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_23: Optional[MO] = Field(
@@ -405,6 +430,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.23",
         title="Total Charge",
         description="O | Item #02166",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_24: Optional[MO] = Field(
@@ -417,6 +443,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.24",
         title="Discount/Surcharge",
         description="O | Item #02167",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_25: Optional[str] = Field(
@@ -429,6 +456,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.25",
         title="Calculated Days",
         description="O | Item #02168",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_26: Optional[CWE] = Field(
@@ -441,6 +469,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.26",
         title="Status Gender",
         description="O | Item #02169 | Table 0749 - DRG Grouping Status",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_27: Optional[CWE] = Field(
@@ -453,6 +482,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.27",
         title="Status Age",
         description="O | Item #02170 | Table 0749 - DRG Grouping Status",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_28: Optional[CWE] = Field(
@@ -465,6 +495,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.28",
         title="Status Length of Stay",
         description="O | Item #02171 | Table 0749 - DRG Grouping Status",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_29: Optional[CWE] = Field(
@@ -477,6 +508,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.29",
         title="Status Same Day Flag",
         description="O | Item #02172 | Table 0749 - DRG Grouping Status",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_30: Optional[CWE] = Field(
@@ -489,6 +521,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.30",
         title="Status Separation Mode",
         description="O | Item #02173 | Table 0749 - DRG Grouping Status",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_31: Optional[CWE] = Field(
@@ -501,6 +534,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.31",
         title="Status Weight at Birth",
         description="O | Item #02174 | Table 0755 - Status Weight At Birth",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_32: Optional[CWE] = Field(
@@ -513,6 +547,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.32",
         title="Status Respiration Minutes",
         description="O | Item #02175 | Table 0757 - Status Respiration Minutes",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     drg_33: Optional[CWE] = Field(
@@ -525,6 +560,7 @@ class DRG(HL7Model):
         serialization_alias="DRG.33",
         title="Status Admission",
         description="O | Item #02176 | Table 0759 - Status Admission",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("drg_2", mode='before')

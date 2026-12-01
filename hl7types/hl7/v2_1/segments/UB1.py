@@ -11,13 +11,13 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_SI = re.compile(r'\d*')
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class UB1(HL7Model):
+class UB1(HL7Segment):
     """UB82 DATA (S6.3.8).
 
     Attributes
@@ -92,6 +92,9 @@ class UB1(HL7Model):
         UB1.23 - UB-82 LOCATOR 45 (ST) O
     """
 
+    segment_id = 'UB1'
+    version = '2.1'
+
     ub1_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -102,6 +105,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.1",
         title="SET ID - UB82",
         description="O | Item #00459 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_2: Optional[str] = Field(
@@ -114,6 +118,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.2",
         title="BLOOD DEDUCTIBLE",
         description="O | Item #00279 | LEN:1",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_3: Optional[str] = Field(
@@ -126,6 +131,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.3",
         title="BLOOD FURN.-PINTS OF (40)",
         description="O | Item #00396 | LEN:2",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_4: Optional[str] = Field(
@@ -138,6 +144,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.4",
         title="BLOOD REPLACED-PINTS (41)",
         description="O | Item #00397 | LEN:2",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_5: Optional[str] = Field(
@@ -150,6 +157,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.5",
         title="BLOOD NOT RPLCD-PINTS(42)",
         description="O | Item #00398 | LEN:2",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_6: Optional[str] = Field(
@@ -162,6 +170,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.6",
         title="CO-INSURANCE DAYS (25)",
         description="O | Item #00399 | LEN:2",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_7: Optional[List[str]] = Field(
@@ -174,6 +183,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.7",
         title="CONDITION CODE",
         description="O | Item #00400 | Table 0043 - CONDITION | LEN:2",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub1_8: Optional[str] = Field(
@@ -186,6 +196,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.8",
         title="COVERED DAYS - (23)",
         description="O | Item #00405 | LEN:3",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_9: Optional[str] = Field(
@@ -198,6 +209,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.9",
         title="NON COVERED DAYS - (24)",
         description="O | Item #00406 | LEN:3",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_10: Optional[List[str]] = Field(
@@ -210,6 +222,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.10",
         title="VALUE AMOUNT & CODE",
         description="O | Item #00407 | LEN:12",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub1_11: Optional[str] = Field(
@@ -222,6 +235,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.11",
         title="NUMBER OF GRACE DAYS (90)",
         description="O | Item #00424 | LEN:2",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_12: Optional[str] = Field(
@@ -234,6 +248,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.12",
         title="SPEC. PROG. INDICATOR(44)",
         description="O | Item #00425 | LEN:2",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_13: Optional[str] = Field(
@@ -246,6 +261,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.13",
         title="PSRO/UR APPROVAL IND. (87)",
         description="O | Item #00426 | LEN:1",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_14: Optional[str] = Field(
@@ -258,6 +274,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.14",
         title="PSRO/UR APRVD STAY-FM(88)",
         description="O | Item #00427 | LEN:8",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_15: Optional[str] = Field(
@@ -270,6 +287,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.15",
         title="PSRO/UR APRVD STAY-TO(89)",
         description="O | Item #00428 | LEN:8",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_16: Optional[List[str]] = Field(
@@ -282,6 +300,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.16",
         title="OCCURRENCE (28-32)",
         description="O | Item #00429 | LEN:20",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ub1_17: Optional[str] = Field(
@@ -294,6 +313,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.17",
         title="OCCURRENCE SPAN (33)",
         description="O | Item #00435 | LEN:2",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_18: Optional[str] = Field(
@@ -306,6 +326,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.18",
         title="OCCURRENCE SPAN START DATE(33)",
         description="O | Item #00446 | LEN:8",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_19: Optional[str] = Field(
@@ -318,6 +339,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.19",
         title="OCCUR. SPAN END DATE (33)",
         description="O | Item #00447 | LEN:8",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_20: Optional[str] = Field(
@@ -330,6 +352,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.20",
         title="UB-82 LOCATOR 2",
         description="O | Item #00448 | LEN:30",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_21: Optional[str] = Field(
@@ -342,6 +365,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.21",
         title="UB-82 LOCATOR 9",
         description="O | Item #00449 | LEN:7",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_22: Optional[str] = Field(
@@ -354,6 +378,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.22",
         title="UB-82 LOCATOR 27",
         description="O | Item #00450 | LEN:8",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ub1_23: Optional[str] = Field(
@@ -366,6 +391,7 @@ class UB1(HL7Model):
         serialization_alias="UB1.23",
         title="UB-82 LOCATOR 45",
         description="O | Item #00451 | LEN:17",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ub1_1", mode='before')

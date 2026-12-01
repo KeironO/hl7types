@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ABS import ABS
 from ..segments.ACC import ACC
@@ -53,7 +53,7 @@ _UB1 = UB1
 _UB2 = UB2
 
 
-class BAR_P05_VISIT(HL7Model):
+class BAR_P05_VISIT(HL7Group):
     """HL7 v2 BAR_P05.VISIT group.
 
     Attributes:
@@ -77,6 +77,54 @@ class BAR_P05_VISIT(HL7Model):
         BLC (Optional[List[BLC]]): Blood Code, optional
         RMI (Optional[RMI]): Risk Management Incident, optional
     """
+
+    group_name = 'BAR_P05.VISIT'
+    version = '2.8'
+    declared_members = (
+        Member('PV1', _PV1, 1, 0, 1, 'segment'),
+        Member('PV2', _PV2, 2, 0, 1, 'segment'),
+        Member('PRT', _PRT, 3, 0, None, 'segment'),
+        Member('ROL', _ROL, 4, 0, None, 'segment'),
+        Member('DB1', _DB1, 5, 0, None, 'segment'),
+        Member('OBX', _OBX, 6, 0, None, 'segment'),
+        Member('AL1', _AL1, 7, 0, None, 'segment'),
+        Member('DG1', _DG1, 8, 0, None, 'segment'),
+        Member('DRG', _DRG, 9, 0, 1, 'segment'),
+        Member('PROCEDURE', _BAR_P05_PROCEDURE, 10, 0, None, 'group'),
+        Member('GT1', _GT1, 11, 0, None, 'segment'),
+        Member('NK1', _NK1, 12, 0, None, 'segment'),
+        Member('INSURANCE', _BAR_P05_INSURANCE, 13, 0, None, 'group'),
+        Member('ACC', _ACC, 14, 0, 1, 'segment'),
+        Member('UB1', _UB1, 15, 0, 1, 'segment'),
+        Member('UB2', _UB2, 16, 0, 1, 'segment'),
+        Member('ABS', _ABS, 17, 0, 1, 'segment'),
+        Member('BLC', _BLC, 18, 0, None, 'segment'),
+        Member('RMI', _RMI, 19, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('PV1', _PV1, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('PV2', _PV2, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('PRT', _PRT, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('ROL', _ROL, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('DB1', _DB1, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('OBX', _OBX, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('AL1', _AL1, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('DG1', _DG1, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, 1, member=Member('DRG', _DRG, 9, 0, 1, 'segment')),
+            Particle('member', (1, 10), 0, None, member=Member('PROCEDURE', _BAR_P05_PROCEDURE, 10, 0, None, 'group')),
+            Particle('member', (1, 11), 0, None, member=Member('GT1', _GT1, 11, 0, None, 'segment')),
+            Particle('member', (1, 12), 0, None, member=Member('NK1', _NK1, 12, 0, None, 'segment')),
+            Particle('member', (1, 13), 0, None, member=Member('INSURANCE', _BAR_P05_INSURANCE, 13, 0, None, 'group')),
+            Particle('member', (1, 14), 0, 1, member=Member('ACC', _ACC, 14, 0, 1, 'segment')),
+            Particle('member', (1, 15), 0, 1, member=Member('UB1', _UB1, 15, 0, 1, 'segment')),
+            Particle('member', (1, 16), 0, 1, member=Member('UB2', _UB2, 16, 0, 1, 'segment')),
+            Particle('member', (1, 17), 0, 1, member=Member('ABS', _ABS, 17, 0, 1, 'segment')),
+            Particle('member', (1, 18), 0, None, member=Member('BLC', _BLC, 18, 0, None, 'segment')),
+            Particle('member', (1, 19), 0, 1, member=Member('RMI', _RMI, 19, 0, 1, 'segment')),
+        )),
+    )
 
     PV1: Optional[_PV1] = Field(
         default=None,

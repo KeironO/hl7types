@@ -8,12 +8,12 @@ Type: Segment
 from __future__ import annotations
 
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
 
-class NCK(HL7Model):
+class NCK(HL7Segment):
     """System Clock.
 
     Attributes
@@ -21,6 +21,9 @@ class NCK(HL7Model):
     nck_1 : TS
         NCK.1 - System Date/Time (TS) R SC-3
     """
+
+    segment_id = 'NCK'
+    version = '2.2'
 
     nck_1: TS = Field(
         validation_alias=AliasChoices(
@@ -31,6 +34,7 @@ class NCK(HL7Model):
         serialization_alias="NCK.1",
         title="System Date/Time",
         description="R | Item #00742",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

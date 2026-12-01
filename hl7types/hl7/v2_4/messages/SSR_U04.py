@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.EQU import EQU
 from ..segments.MSH import MSH
@@ -22,7 +22,7 @@ _ROL = ROL
 _SAC = SAC
 
 
-class SSR_U04(HL7Model):
+class SSR_U04(HL7Message):
     """SSR/ACK - specimen status request (S13).
 
     Attributes:
@@ -31,6 +31,24 @@ class SSR_U04(HL7Model):
         SAC (List[SAC]): Specimen and container detail, required
         ROL (Optional[ROL]): Role, optional
     """
+
+    structure_id = 'SSR_U04'
+    version = '2.4'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('EQU', _EQU, 2, 1, 1, 'segment'),
+        Member('SAC', _SAC, 3, 1, None, 'segment'),
+        Member('ROL', _ROL, 4, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('EQU', _EQU, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, None, member=Member('SAC', _SAC, 3, 1, None, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('ROL', _ROL, 4, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

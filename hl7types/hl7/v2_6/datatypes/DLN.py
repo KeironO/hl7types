@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class DLN(HL7Model):
+class DLN(HL7Composite):
     """Driver's license number (S2.A.18).
 
     Attributes
@@ -31,6 +31,9 @@ class DLN(HL7Model):
         DLN.3 (opt) - Expiration Date (DT)
     """
 
+    datatype_id = 'DLN'
+    version = '2.6'
+
     dln_1: str = Field(
         max_length=20,
         validation_alias=AliasChoices(
@@ -40,6 +43,7 @@ class DLN(HL7Model):
         ),
         serialization_alias="DLN.1",
         title="License Number",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dln_2: Optional[str] = Field(
@@ -52,6 +56,7 @@ class DLN(HL7Model):
         ),
         serialization_alias="DLN.2",
         title="Issuing State, Province, Country",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dln_3: Optional[str] = Field(
@@ -64,6 +69,7 @@ class DLN(HL7Model):
         ),
         serialization_alias="DLN.3",
         title="Expiration Date",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("dln_3", mode='before')

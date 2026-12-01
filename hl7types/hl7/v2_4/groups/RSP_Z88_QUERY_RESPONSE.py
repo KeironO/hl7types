@@ -9,19 +9,31 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from .RSP_Z88_PATIENT import RSP_Z88_PATIENT
 
 _RSP_Z88_PATIENT = RSP_Z88_PATIENT
 
 
-class RSP_Z88_QUERY_RESPONSE(HL7Model):
+class RSP_Z88_QUERY_RESPONSE(HL7Group):
     """HL7 v2 RSP_Z88.QUERY_RESPONSE group.
 
     Attributes:
         PATIENT (Optional[RSP_Z88_PATIENT]): optional
     """
+
+    group_name = 'RSP_Z88.QUERY_RESPONSE'
+    version = '2.4'
+    declared_members = (
+        Member('PATIENT', _RSP_Z88_PATIENT, 1, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('PATIENT', _RSP_Z88_PATIENT, 1, 0, 1, 'group')),
+        )),
+    )
 
     PATIENT: Optional[_RSP_Z88_PATIENT] = Field(
         default=None,

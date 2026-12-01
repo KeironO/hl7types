@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
@@ -20,7 +20,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class RQD(HL7Model):
+class RQD(HL7Segment):
     """Requisition Detail (S4.11.1).
 
     Attributes
@@ -56,6 +56,9 @@ class RQD(HL7Model):
         RQD.10 - Date Needed (DT) O S4.11.1.10
     """
 
+    segment_id = 'RQD'
+    version = '2.5.1'
+
     rqd_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -66,6 +69,7 @@ class RQD(HL7Model):
         serialization_alias="RQD.1",
         title="Requisition Line Number",
         description="O | Item #00275 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_2: Optional[CE] = Field(
@@ -78,6 +82,7 @@ class RQD(HL7Model):
         serialization_alias="RQD.2",
         title="Item Code - Internal",
         description="C | Item #00276",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_3: Optional[CE] = Field(
@@ -90,6 +95,7 @@ class RQD(HL7Model):
         serialization_alias="RQD.3",
         title="Item Code - External",
         description="C | Item #00277",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_4: Optional[CE] = Field(
@@ -102,6 +108,7 @@ class RQD(HL7Model):
         serialization_alias="RQD.4",
         title="Hospital Item Code",
         description="C | Item #00278",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_5: Optional[str] = Field(
@@ -114,6 +121,7 @@ class RQD(HL7Model):
         serialization_alias="RQD.5",
         title="Requisition Quantity",
         description="O | Item #00279 | LEN:6",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_6: Optional[CE] = Field(
@@ -126,6 +134,7 @@ class RQD(HL7Model):
         serialization_alias="RQD.6",
         title="Requisition Unit of Measure",
         description="O | Item #00280",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_7: Optional[str] = Field(
@@ -140,6 +149,7 @@ class RQD(HL7Model):
         description=(
             "O | Item #00281 | Table 0319 - Department Cost Center | LEN:30"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_8: Optional[str] = Field(
@@ -154,6 +164,7 @@ class RQD(HL7Model):
         description=(
             "O | Item #00282 | Table 0320 - Item Natural Account Code | LEN:30"
         ),
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_9: Optional[CE] = Field(
@@ -166,6 +177,7 @@ class RQD(HL7Model):
         serialization_alias="RQD.9",
         title="Deliver To ID",
         description="O | Item #00283",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rqd_10: Optional[str] = Field(
@@ -178,6 +190,7 @@ class RQD(HL7Model):
         serialization_alias="RQD.10",
         title="Date Needed",
         description="O | Item #00284 | LEN:8",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rqd_1", mode='before')

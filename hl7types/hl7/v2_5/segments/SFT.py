@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 from ..datatypes.XON import XON
 
 
-class SFT(HL7Model):
+class SFT(HL7Segment):
     """Software Segment (S2.15.12).
 
     Attributes
@@ -39,6 +39,9 @@ class SFT(HL7Model):
         SFT.6 - Software Install Date (TS) O S2.15.12.6
     """
 
+    segment_id = 'SFT'
+    version = '2.5'
+
     sft_1: XON = Field(
         validation_alias=AliasChoices(
             "sft_1",
@@ -48,6 +51,7 @@ class SFT(HL7Model):
         serialization_alias="SFT.1",
         title="Software Vendor Organization",
         description="R | Item #01834",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'XON', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     sft_2: str = Field(
@@ -59,6 +63,7 @@ class SFT(HL7Model):
         serialization_alias="SFT.2",
         title="Software Certified Version or Release Number",
         description="R | Item #01835 | LEN:15",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     sft_3: str = Field(
@@ -70,6 +75,7 @@ class SFT(HL7Model):
         serialization_alias="SFT.3",
         title="Software Product Name",
         description="R | Item #01836 | LEN:20",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     sft_4: str = Field(
@@ -81,6 +87,7 @@ class SFT(HL7Model):
         serialization_alias="SFT.4",
         title="Software Binary ID",
         description="R | Item #01837 | LEN:20",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     sft_5: Optional[str] = Field(
@@ -93,6 +100,7 @@ class SFT(HL7Model):
         serialization_alias="SFT.5",
         title="Software Product Information",
         description="O | Item #01838",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sft_6: Optional[TS] = Field(
@@ -105,6 +113,7 @@ class SFT(HL7Model):
         serialization_alias="SFT.6",
         title="Software Install Date",
         description="O | Item #01839",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

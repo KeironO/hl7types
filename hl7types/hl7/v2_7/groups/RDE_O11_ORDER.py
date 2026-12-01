@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.BLG import BLG
 from ..segments.CTI import CTI
@@ -41,7 +41,7 @@ _RXE = RXE
 _RXR = RXR
 
 
-class RDE_O11_ORDER(HL7Model):
+class RDE_O11_ORDER(HL7Group):
     """HL7 v2 RDE_O11.ORDER group.
 
     Attributes:
@@ -59,6 +59,43 @@ class RDE_O11_ORDER(HL7Model):
         BLG (Optional[BLG]): Billing, optional
         CTI (Optional[List[CTI]]): Clinical Trial Identification, optional
     """
+
+    group_name = 'RDE_O11.ORDER'
+    version = '2.7'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _RDE_O11_TIMING, 2, 0, None, 'group'),
+        Member('ORDER_DETAIL', _RDE_O11_ORDER_DETAIL, 3, 0, 1, 'group'),
+        Member('PRT', _PRT, 4, 0, None, 'segment'),
+        Member('RXE', _RXE, 5, 1, 1, 'segment'),
+        Member('NTE', _NTE, 6, 0, None, 'segment'),
+        Member('TIMING_ENCODED', _RDE_O11_TIMING_ENCODED, 7, 1, None, 'group'),
+        Member('RXR', _RXR, 8, 1, None, 'segment'),
+        Member('RXC', _RXC, 9, 0, None, 'segment'),
+        Member('OBSERVATION', _RDE_O11_OBSERVATION, 10, 0, None, 'group'),
+        Member('FT1', _FT1, 11, 0, None, 'segment'),
+        Member('BLG', _BLG, 12, 0, 1, 'segment'),
+        Member('CTI', _CTI, 13, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _RDE_O11_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, 1, member=Member('ORDER_DETAIL', _RDE_O11_ORDER_DETAIL, 3, 0, 1, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('PRT', _PRT, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('RXE', _RXE, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('PRT', _PRT, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('NTE', _NTE, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 1, None, member=Member('TIMING_ENCODED', _RDE_O11_TIMING_ENCODED, 8, 1, None, 'group')),
+            Particle('member', (1, 9), 1, None, member=Member('RXR', _RXR, 9, 1, None, 'segment')),
+            Particle('member', (1, 10), 0, None, member=Member('RXC', _RXC, 10, 0, None, 'segment')),
+            Particle('member', (1, 11), 0, None, member=Member('OBSERVATION', _RDE_O11_OBSERVATION, 11, 0, None, 'group')),
+            Particle('member', (1, 12), 0, None, member=Member('FT1', _FT1, 12, 0, None, 'segment')),
+            Particle('member', (1, 13), 0, 1, member=Member('BLG', _BLG, 13, 0, 1, 'segment')),
+            Particle('member', (1, 14), 0, None, member=Member('CTI', _CTI, 14, 0, None, 'segment')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

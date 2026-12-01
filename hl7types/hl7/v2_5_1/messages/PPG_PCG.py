@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 from ..segments.PID import PID
@@ -25,7 +25,7 @@ _PPG_PCG_PATIENT_VISIT = PPG_PCG_PATIENT_VISIT
 _SFT = SFT
 
 
-class PPG_PCG(HL7Model):
+class PPG_PCG(HL7Message):
     """PPG - PC/ pathway (goal-oriented) add (S12.3.4).
 
     Attributes:
@@ -35,6 +35,26 @@ class PPG_PCG(HL7Model):
         PATIENT_VISIT (Optional[PPG_PCG_PATIENT_VISIT]): optional
         PATHWAY (List[PPG_PCG_PATHWAY]): required
     """
+
+    structure_id = 'PPG_PCG'
+    version = '2.5.1'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('PID', _PID, 3, 1, 1, 'segment'),
+        Member('PATIENT_VISIT', _PPG_PCG_PATIENT_VISIT, 4, 0, 1, 'group'),
+        Member('PATHWAY', _PPG_PCG_PATHWAY, 5, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('PID', _PID, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('PATIENT_VISIT', _PPG_PCG_PATIENT_VISIT, 4, 0, 1, 'group')),
+            Particle('member', (1, 5), 1, None, member=Member('PATHWAY', _PPG_PCG_PATHWAY, 5, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

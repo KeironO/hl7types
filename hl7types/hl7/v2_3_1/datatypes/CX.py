@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .HD import HD
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CX(HL7Model):
+class CX(HL7Composite):
     """Extended composite id with check digit (S2.8.12).
 
     Attributes
@@ -42,6 +42,9 @@ class CX(HL7Model):
         CX.6 (opt) - assigning facility (HD)
     """
 
+    datatype_id = 'CX'
+    version = '2.3.1'
+
     cx_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -51,6 +54,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.1",
         title="ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_2: Optional[str] = Field(
@@ -62,6 +66,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.2",
         title="check digit",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_3: Optional[str] = Field(
@@ -73,6 +78,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.3",
         title="code identifying the check digit scheme employed",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_4: Optional[HD] = Field(
@@ -84,6 +90,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.4",
         title="assigning authority",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_5: Optional[str] = Field(
@@ -95,6 +102,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.5",
         title="identifier type code",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cx_6: Optional[HD] = Field(
@@ -106,6 +114,7 @@ class CX(HL7Model):
         ),
         serialization_alias="CX.6",
         title="assigning facility",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cx_2", mode='before')

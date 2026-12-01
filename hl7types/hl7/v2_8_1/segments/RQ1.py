@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 
-class RQ1(HL7Model):
+class RQ1(HL7Segment):
     """Requisition Detail-1 (S4.11.2).
 
     Attributes
@@ -41,6 +41,9 @@ class RQ1(HL7Model):
         RQ1.7 - Substitute Allowed (ID) O S4.11.2.7 | 0136 - Yes/no Indicator
     """
 
+    segment_id = 'RQ1'
+    version = '2.8.1'
+
     rq1_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -51,6 +54,7 @@ class RQ1(HL7Model):
         serialization_alias="RQ1.1",
         title="Anticipated Price",
         description="O | Item #00285",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rq1_2: Optional[CWE] = Field(
@@ -63,6 +67,7 @@ class RQ1(HL7Model):
         serialization_alias="RQ1.2",
         title="Manufacturer Identifier",
         description="C | Item #00286 | Table 0385 - Manufacturer Identifier",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rq1_3: Optional[str] = Field(
@@ -75,6 +80,7 @@ class RQ1(HL7Model):
         serialization_alias="RQ1.3",
         title="Manufacturer's Catalog",
         description="C | Item #00287",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rq1_4: Optional[CWE] = Field(
@@ -87,6 +93,7 @@ class RQ1(HL7Model):
         serialization_alias="RQ1.4",
         title="Vendor ID",
         description="C | Item #00288 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rq1_5: Optional[str] = Field(
@@ -99,6 +106,7 @@ class RQ1(HL7Model):
         serialization_alias="RQ1.5",
         title="Vendor Catalog",
         description="C | Item #00289",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rq1_6: Optional[str] = Field(
@@ -111,6 +119,7 @@ class RQ1(HL7Model):
         serialization_alias="RQ1.6",
         title="Taxable",
         description="O | Item #00290 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rq1_7: Optional[str] = Field(
@@ -123,6 +132,7 @@ class RQ1(HL7Model):
         serialization_alias="RQ1.7",
         title="Substitute Allowed",
         description="O | Item #00291 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

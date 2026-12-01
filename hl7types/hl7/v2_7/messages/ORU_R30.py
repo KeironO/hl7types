@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 from ..segments.NTE import NTE
@@ -41,7 +41,7 @@ _SFT = SFT
 _UAC = UAC
 
 
-class ORU_R30(HL7Model):
+class ORU_R30(HL7Message):
     """ORU - Unsolicited Point-Of-Care Observation Message Without Existing Order - Pla (S5.7.3.0).
 
     Attributes:
@@ -59,6 +59,43 @@ class ORU_R30(HL7Model):
         TIMING_QTY (Optional[List[ORU_R30_TIMING_QTY]]): optional
         OBSERVATION (List[ORU_R30_OBSERVATION]): required
     """
+
+    structure_id = 'ORU_R30'
+    version = '2.7'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('UAC', _UAC, 3, 0, 1, 'segment'),
+        Member('PID', _PID, 4, 1, 1, 'segment'),
+        Member('PD1', _PD1, 5, 0, 1, 'segment'),
+        Member('PRT', _PRT, 6, 0, None, 'segment'),
+        Member('PATIENT_OBSERVATION', _ORU_R30_PATIENT_OBSERVATION, 7, 0, None, 'group'),
+        Member('VISIT', _ORU_R30_VISIT, 8, 0, 1, 'group'),
+        Member('ORC', _ORC, 9, 1, 1, 'segment'),
+        Member('OBR', _OBR, 10, 1, 1, 'segment'),
+        Member('NTE', _NTE, 11, 0, None, 'segment'),
+        Member('TIMING_QTY', _ORU_R30_TIMING_QTY, 12, 0, None, 'group'),
+        Member('OBSERVATION', _ORU_R30_OBSERVATION, 13, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('UAC', _UAC, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('PID', _PID, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('PD1', _PD1, 5, 0, 1, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('PRT', _PRT, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('PATIENT_OBSERVATION', _ORU_R30_PATIENT_OBSERVATION, 7, 0, None, 'group')),
+            Particle('member', (1, 8), 0, 1, member=Member('VISIT', _ORU_R30_VISIT, 8, 0, 1, 'group')),
+            Particle('member', (1, 9), 1, 1, member=Member('ORC', _ORC, 9, 1, 1, 'segment')),
+            Particle('member', (1, 10), 1, 1, member=Member('OBR', _OBR, 10, 1, 1, 'segment')),
+            Particle('member', (1, 11), 0, None, member=Member('NTE', _NTE, 11, 0, None, 'segment')),
+            Particle('member', (1, 12), 0, None, member=Member('PRT', _PRT, 12, 0, None, 'segment')),
+            Particle('member', (1, 13), 0, None, member=Member('TIMING_QTY', _ORU_R30_TIMING_QTY, 13, 0, None, 'group')),
+            Particle('member', (1, 14), 1, None, member=Member('OBSERVATION', _ORU_R30_OBSERVATION, 14, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

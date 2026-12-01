@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.PD1 import PD1
@@ -27,7 +27,7 @@ _PID = PID
 _PRT = PRT
 
 
-class OUL_R22_PATIENT(HL7Model):
+class OUL_R22_PATIENT(HL7Group):
     """HL7 v2 OUL_R22.PATIENT group.
 
     Attributes:
@@ -38,6 +38,28 @@ class OUL_R22_PATIENT(HL7Model):
         PATIENT_OBSERVATION (Optional[List[OUL_R22_PATIENT_OBSERVATION]]): optional
         VISIT (Optional[OUL_R22_VISIT]): optional
     """
+
+    group_name = 'OUL_R22.PATIENT'
+    version = '2.7.1'
+    declared_members = (
+        Member('PID', _PID, 1, 1, 1, 'segment'),
+        Member('PD1', _PD1, 2, 0, 1, 'segment'),
+        Member('PRT', _PRT, 3, 0, None, 'segment'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+        Member('PATIENT_OBSERVATION', _OUL_R22_PATIENT_OBSERVATION, 5, 0, None, 'group'),
+        Member('VISIT', _OUL_R22_VISIT, 6, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PID', _PID, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('PD1', _PD1, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('PRT', _PRT, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('PATIENT_OBSERVATION', _OUL_R22_PATIENT_OBSERVATION, 5, 0, None, 'group')),
+            Particle('member', (1, 6), 0, 1, member=Member('VISIT', _OUL_R22_VISIT, 6, 0, 1, 'group')),
+        )),
+    )
 
     PID: _PID = Field(
         title="PID",

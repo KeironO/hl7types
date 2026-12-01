@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.PL import PL
 
 
-class LCC(HL7Model):
+class LCC(HL7Segment):
     """Location Charge Code (S8.9.6).
 
     Attributes
@@ -33,6 +33,9 @@ class LCC(HL7Model):
         LCC.4 - Charge Code (CE) R rep S8.9.6.4 | 0132 - Transaction Code
     """
 
+    segment_id = 'LCC'
+    version = '2.5'
+
     lcc_1: PL = Field(
         validation_alias=AliasChoices(
             "lcc_1",
@@ -42,6 +45,7 @@ class LCC(HL7Model):
         serialization_alias="LCC.1",
         title="Primary Key Value - LCC",
         description="R | Item #00979",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'PL', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     lcc_2: CE = Field(
@@ -53,6 +57,7 @@ class LCC(HL7Model):
         serialization_alias="LCC.2",
         title="Location Department",
         description="R | Item #00964 | Table 0264 - Location Department",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     lcc_3: Optional[List[CE]] = Field(
@@ -65,6 +70,7 @@ class LCC(HL7Model):
         serialization_alias="LCC.3",
         title="Accommodation Type",
         description="O | Item #00980 | Table 0129 - Accommodation code",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     lcc_4: List[CE] = Field(
@@ -77,6 +83,7 @@ class LCC(HL7Model):
         serialization_alias="LCC.4",
         title="Charge Code",
         description="R | Item #00981 | Table 0132 - Transaction Code",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

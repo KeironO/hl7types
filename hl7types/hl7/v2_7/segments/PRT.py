@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -25,7 +25,7 @@ from ..datatypes.XTN import XTN
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class PRT(HL7Model):
+class PRT(HL7Segment):
     """Participation Information (S7.4.4).
 
     Attributes
@@ -76,6 +76,9 @@ class PRT(HL7Model):
         PRT.15 - Participant Telecommunication Address (XTN) O rep S7.4.4.15
     """
 
+    segment_id = 'PRT'
+    version = '2.7'
+
     prt_1: Optional[EI] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -86,6 +89,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.1",
         title="Participation Instance ID",
         description="C | Item #02379",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prt_2: str = Field(
@@ -99,6 +103,7 @@ class PRT(HL7Model):
         description=(
             "R | Item #00816 | Table 0287 - Problem/Goal Action Code | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     prt_3: Optional[CWE] = Field(
@@ -111,6 +116,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.3",
         title="Action Reason",
         description="O | Item #02380",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prt_4: CWE = Field(
@@ -122,6 +128,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.4",
         title="Participation",
         description="R | Item #02381 | Table 0912 - Participation",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     prt_5: Optional[List[XCN]] = Field(
@@ -134,6 +141,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.5",
         title="Participation Person",
         description="C | Item #02382",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prt_6: Optional[CWE] = Field(
@@ -146,6 +154,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.6",
         title="Participation Person Provider Type",
         description="C | Item #02383",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prt_7: Optional[CWE] = Field(
@@ -158,6 +167,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.7",
         title="Participant Organization Unit Type",
         description="C | Item #02384 | Table 0406 - Organization Unit Type",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prt_8: Optional[List[XON]] = Field(
@@ -170,6 +180,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.8",
         title="Participation Organization",
         description="C | Item #02385",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prt_9: Optional[List[PL]] = Field(
@@ -182,6 +193,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.9",
         title="Participant Location",
         description="C | Item #02386",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prt_10: Optional[List[EI]] = Field(
@@ -194,6 +206,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.10",
         title="Participation Device",
         description="C | Item #02348",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prt_11: Optional[str] = Field(
@@ -206,6 +219,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.11",
         title="Participation Begin Date/Time (arrival time)",
         description="O | Item #02387",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prt_12: Optional[str] = Field(
@@ -218,6 +232,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.12",
         title="Participation End Date/Time (departure time)",
         description="O | Item #02388",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prt_13: Optional[CWE] = Field(
@@ -230,6 +245,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.13",
         title="Participation Qualitative Duration",
         description="O | Item #02389",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prt_14: Optional[List[XAD]] = Field(
@@ -242,6 +258,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.14",
         title="Participation Address",
         description="C | Item #02390",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prt_15: Optional[List[XTN]] = Field(
@@ -254,6 +271,7 @@ class PRT(HL7Model):
         serialization_alias="PRT.15",
         title="Participant Telecommunication Address",
         description="O | Item #02391",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("prt_11", "prt_12", mode='before')

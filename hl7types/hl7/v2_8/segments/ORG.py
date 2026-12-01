@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.CX import CX
@@ -20,7 +20,7 @@ from ..datatypes.DR import DR
 _RE_SI = re.compile(r'\d*')
 
 
-class ORG(HL7Model):
+class ORG(HL7Segment):
     """Practitioner Organization Unit (S15.4.5).
 
     Attributes
@@ -65,6 +65,9 @@ class ORG(HL7Model):
         ORG.13 - Cost Center Code (CWE) O rep S15.4.5.13 | 0539 - Cost Center Code
     """
 
+    segment_id = 'ORG'
+    version = '2.8'
+
     org_1: str = Field(
         validation_alias=AliasChoices(
             "org_1",
@@ -74,6 +77,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.1",
         title="Set ID - ORG",
         description="R | Item #01459 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     org_2: Optional[CWE] = Field(
@@ -86,6 +90,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.2",
         title="Organization Unit Code",
         description="O | Item #01460 | Table 0405 - Organization Unit",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_3: Optional[CWE] = Field(
@@ -98,6 +103,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.3",
         title="Organization Unit Type Code",
         description="O | Item #01625 | Table 0474 - Organization Unit Type",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_4: Optional[str] = Field(
@@ -110,6 +116,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.4",
         title="Primary Org Unit Indicator",
         description="O | Item #01462 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_5: Optional[CX] = Field(
@@ -122,6 +129,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.5",
         title="Practitioner Org Unit Identifier",
         description="O | Item #01463",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_6: Optional[CWE] = Field(
@@ -136,6 +144,7 @@ class ORG(HL7Model):
         description=(
             "O | Item #01464 | Table 0452 - Health Care Provider Type Code"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_7: Optional[CWE] = Field(
@@ -150,6 +159,7 @@ class ORG(HL7Model):
         description=(
             "O | Item #01614 | Table 0453 - Health Care Provider Classification"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_8: Optional[CWE] = Field(
@@ -165,6 +175,7 @@ class ORG(HL7Model):
             "O | Item #01615 | Table 0454 - Health Care Provider Area of "
             "Specialization"
         ),
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_9: Optional[DR] = Field(
@@ -177,6 +188,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.9",
         title="Effective Date Range",
         description="O | Item #01465",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_10: Optional[CWE] = Field(
@@ -189,6 +201,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.10",
         title="Employment Status Code",
         description="O | Item #01276 | Table 0066 - Employment Status",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_11: Optional[str] = Field(
@@ -201,6 +214,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.11",
         title="Board Approval Indicator",
         description="O | Item #01467 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_12: Optional[str] = Field(
@@ -213,6 +227,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.12",
         title="Primary Care Physician Indicator",
         description="O | Item #01468 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     org_13: Optional[List[CWE]] = Field(
@@ -225,6 +240,7 @@ class ORG(HL7Model):
         serialization_alias="ORG.13",
         title="Cost Center Code",
         description="O | Item #01891 | Table 0539 - Cost Center Code",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("org_1", mode='before')

@@ -10,8 +10,8 @@ from __future__ import annotations
 import re
 
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
@@ -19,7 +19,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class NDS(HL7Model):
+class NDS(HL7Segment):
     """Notification Detail (S13.4.7).
 
     Attributes
@@ -37,6 +37,9 @@ class NDS(HL7Model):
         NDS.4 - Notification Code (CWE) R S13.4.7.4 | 9999 - no table for CE
     """
 
+    segment_id = 'NDS'
+    version = '2.7.1'
+
     nds_1: str = Field(
         validation_alias=AliasChoices(
             "nds_1",
@@ -46,6 +49,7 @@ class NDS(HL7Model):
         serialization_alias="NDS.1",
         title="Notification Reference Number",
         description="R | Item #01398",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     nds_2: str = Field(
@@ -57,6 +61,7 @@ class NDS(HL7Model):
         serialization_alias="NDS.2",
         title="Notification Date/Time",
         description="R | Item #01399",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     nds_3: CWE = Field(
@@ -68,6 +73,7 @@ class NDS(HL7Model):
         serialization_alias="NDS.3",
         title="Notification Alert Severity",
         description="R | Item #01400 | Table 0367 - Alert Level",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     nds_4: CWE = Field(
@@ -79,6 +85,7 @@ class NDS(HL7Model):
         serialization_alias="NDS.4",
         title="Notification Code",
         description="R | Item #01401 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("nds_1", mode='before')

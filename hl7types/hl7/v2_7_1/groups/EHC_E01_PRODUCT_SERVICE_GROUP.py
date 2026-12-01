@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.LOC import LOC
 from ..segments.PSG import PSG
@@ -29,7 +29,7 @@ _PSG = PSG
 _ROL = ROL
 
 
-class EHC_E01_PRODUCT_SERVICE_GROUP(HL7Model):
+class EHC_E01_PRODUCT_SERVICE_GROUP(HL7Group):
     """HL7 v2 EHC_E01.PRODUCT_SERVICE_GROUP group.
 
     Attributes:
@@ -41,6 +41,30 @@ class EHC_E01_PRODUCT_SERVICE_GROUP(HL7Model):
         PROCEDURE (Optional[List[EHC_E01_PROCEDURE]]): optional
         INVOICE_PROCESSING (Optional[List[EHC_E01_INVOICE_PROCESSING]]): optional
     """
+
+    group_name = 'EHC_E01.PRODUCT_SERVICE_GROUP'
+    version = '2.7.1'
+    declared_members = (
+        Member('PSG', _PSG, 1, 1, 1, 'segment'),
+        Member('LOC', _LOC, 2, 0, None, 'segment'),
+        Member('ROL', _ROL, 3, 0, None, 'segment'),
+        Member('PATIENT_INFO', _EHC_E01_PATIENT_INFO, 4, 0, None, 'group'),
+        Member('PRODUCT_SERVICE_LINE_ITEM', _EHC_E01_PRODUCT_SERVICE_LINE_ITEM, 5, 1, None, 'group'),
+        Member('PROCEDURE', _EHC_E01_PROCEDURE, 6, 0, None, 'group'),
+        Member('INVOICE_PROCESSING', _EHC_E01_INVOICE_PROCESSING, 7, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PSG', _PSG, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('LOC', _LOC, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ROL', _ROL, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('PATIENT_INFO', _EHC_E01_PATIENT_INFO, 4, 0, None, 'group')),
+            Particle('member', (1, 5), 1, None, member=Member('PRODUCT_SERVICE_LINE_ITEM', _EHC_E01_PRODUCT_SERVICE_LINE_ITEM, 5, 1, None, 'group')),
+            Particle('member', (1, 6), 0, None, member=Member('PROCEDURE', _EHC_E01_PROCEDURE, 6, 0, None, 'group')),
+            Particle('member', (1, 7), 0, None, member=Member('INVOICE_PROCESSING', _EHC_E01_INVOICE_PROCESSING, 7, 0, None, 'group')),
+        )),
+    )
 
     PSG: _PSG = Field(
         title="PSG",

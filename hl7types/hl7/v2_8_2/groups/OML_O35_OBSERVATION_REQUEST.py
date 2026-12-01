@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.DG1 import DG1
 from ..segments.NTE import NTE
@@ -33,7 +33,7 @@ _SGT = SGT
 _TCD = TCD
 
 
-class OML_O35_OBSERVATION_REQUEST(HL7Model):
+class OML_O35_OBSERVATION_REQUEST(HL7Group):
     """HL7 v2 OML_O35.OBSERVATION_REQUEST group.
 
     Attributes:
@@ -47,6 +47,34 @@ class OML_O35_OBSERVATION_REQUEST(HL7Model):
         PRIOR_RESULT (Optional[List[OML_O35_PRIOR_RESULT]]): optional
         SGT (Optional[SGT]): Segment Group Trailer, optional
     """
+
+    group_name = 'OML_O35.OBSERVATION_REQUEST'
+    version = '2.8.2'
+    declared_members = (
+        Member('OBR', _OBR, 1, 1, 1, 'segment'),
+        Member('TCD', _TCD, 2, 0, 1, 'segment'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('PRT', _PRT, 4, 0, None, 'segment'),
+        Member('DG1', _DG1, 5, 0, None, 'segment'),
+        Member('OBSERVATION', _OML_O35_OBSERVATION, 6, 0, None, 'group'),
+        Member('SGH', _SGH, 7, 0, 1, 'segment'),
+        Member('PRIOR_RESULT', _OML_O35_PRIOR_RESULT, 8, 0, None, 'group'),
+        Member('SGT', _SGT, 9, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBR', _OBR, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('TCD', _TCD, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('PRT', _PRT, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('DG1', _DG1, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('OBSERVATION', _OML_O35_OBSERVATION, 6, 0, None, 'group')),
+            Particle('member', (1, 7), 0, 1, member=Member('SGH', _SGH, 7, 0, 1, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('PRIOR_RESULT', _OML_O35_PRIOR_RESULT, 8, 0, None, 'group')),
+            Particle('member', (1, 9), 0, 1, member=Member('SGT', _SGT, 9, 0, 1, 'segment')),
+        )),
+    )
 
     OBR: _OBR = Field(
         title="OBR",

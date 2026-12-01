@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class CM_OCD(HL7Model):
+class CM_OCD(HL7Composite):
     """Occurence.
 
     Attributes
@@ -30,6 +30,9 @@ class CM_OCD(HL7Model):
         CM_OCD.2 (opt) - occurrence date (DT)
     """
 
+    datatype_id = 'CM_OCD'
+    version = '2.3'
+
     cm_ocd_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -39,6 +42,7 @@ class CM_OCD(HL7Model):
         ),
         serialization_alias="CM_OCD.1",
         title="occurrence code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_ocd_2: Optional[str] = Field(
@@ -50,6 +54,7 @@ class CM_OCD(HL7Model):
         ),
         serialization_alias="CM_OCD.2",
         title="occurrence date",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cm_ocd_2", mode='before')

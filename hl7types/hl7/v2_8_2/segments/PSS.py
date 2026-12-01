@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.EI import EI
@@ -19,7 +19,7 @@ from ..datatypes.EI import EI
 _RE_SI = re.compile(r'\d*')
 
 
-class PSS(HL7Model):
+class PSS(HL7Segment):
     """Product/Service Section (S16.4.4).
 
     Attributes
@@ -40,6 +40,9 @@ class PSS(HL7Model):
         PSS.5 - Section Description or Heading (ST) R S16.4.4.5
     """
 
+    segment_id = 'PSS'
+    version = '2.8.2'
+
     pss_1: EI = Field(
         validation_alias=AliasChoices(
             "pss_1",
@@ -49,6 +52,7 @@ class PSS(HL7Model):
         serialization_alias="PSS.1",
         title="Provider Product/Service Section Number",
         description="R | Item #01946",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pss_2: Optional[EI] = Field(
@@ -61,6 +65,7 @@ class PSS(HL7Model):
         serialization_alias="PSS.2",
         title="Payer Product/Service Section Number",
         description="O | Item #01947",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pss_3: str = Field(
@@ -72,6 +77,7 @@ class PSS(HL7Model):
         serialization_alias="PSS.3",
         title="Product/Service Section Sequence Number",
         description="R | Item #01948 | LEN:4",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pss_4: CP = Field(
@@ -83,6 +89,7 @@ class PSS(HL7Model):
         serialization_alias="PSS.4",
         title="Billed Amount",
         description="R | Item #01949",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CP', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pss_5: str = Field(
@@ -94,6 +101,7 @@ class PSS(HL7Model):
         serialization_alias="PSS.5",
         title="Section Description or Heading",
         description="R | Item #02043",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("pss_3", mode='before')

@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
 
 
-class CTI(HL7Model):
+class CTI(HL7Segment):
     """Clinical Trial Identification (S7.8.4).
 
     Attributes
@@ -30,6 +30,9 @@ class CTI(HL7Model):
         CTI.3 - Study Scheduled Time Point (CWE) O S7.8.3.1 | 9999 - no table for CE
     """
 
+    segment_id = 'CTI'
+    version = '2.6'
+
     cti_1: EI = Field(
         validation_alias=AliasChoices(
             "cti_1",
@@ -39,6 +42,7 @@ class CTI(HL7Model):
         serialization_alias="CTI.1",
         title="Sponsor Study ID",
         description="R | Item #01011",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cti_2: Optional[CWE] = Field(
@@ -51,6 +55,7 @@ class CTI(HL7Model):
         serialization_alias="CTI.2",
         title="Study Phase Identifier",
         description="C | Item #01022",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cti_3: Optional[CWE] = Field(
@@ -63,6 +68,7 @@ class CTI(HL7Model):
         serialization_alias="CTI.3",
         title="Study Scheduled Time Point",
         description="O | Item #01055 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 
 
-class JCC(HL7Model):
+class JCC(HL7Composite):
     """Job code/class (S2.A.37).
 
     Attributes
@@ -29,6 +29,9 @@ class JCC(HL7Model):
         JCC.3 (opt) - Job Description Text (TX)
     """
 
+    datatype_id = 'JCC'
+    version = '2.8.1'
+
     jcc_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -38,6 +41,7 @@ class JCC(HL7Model):
         ),
         serialization_alias="JCC.1",
         title="Job Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     jcc_2: Optional[CWE] = Field(
@@ -49,6 +53,7 @@ class JCC(HL7Model):
         ),
         serialization_alias="JCC.2",
         title="Job Class",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     jcc_3: Optional[str] = Field(
@@ -60,6 +65,7 @@ class JCC(HL7Model):
         ),
         serialization_alias="JCC.3",
         title="Job Description Text",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

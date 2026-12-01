@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CM_RMC(HL7Model):
+class CM_RMC(HL7Composite):
     """Room coverage.
 
     Attributes
@@ -31,6 +31,9 @@ class CM_RMC(HL7Model):
         CM_RMC.3 (opt) - coverage amount (NM)
     """
 
+    datatype_id = 'CM_RMC'
+    version = '2.2'
+
     cm_rmc_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -40,6 +43,7 @@ class CM_RMC(HL7Model):
         ),
         serialization_alias="CM_RMC.1",
         title="room type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_rmc_2: Optional[str] = Field(
@@ -51,6 +55,7 @@ class CM_RMC(HL7Model):
         ),
         serialization_alias="CM_RMC.2",
         title="amount type",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_rmc_3: Optional[str] = Field(
@@ -62,6 +67,7 @@ class CM_RMC(HL7Model):
         ),
         serialization_alias="CM_RMC.3",
         title="coverage amount",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cm_rmc_3", mode='before')

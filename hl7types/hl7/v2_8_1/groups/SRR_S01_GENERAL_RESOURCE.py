@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AIG import AIG
 from ..segments.NTE import NTE
@@ -18,13 +18,27 @@ _AIG = AIG
 _NTE = NTE
 
 
-class SRR_S01_GENERAL_RESOURCE(HL7Model):
+class SRR_S01_GENERAL_RESOURCE(HL7Group):
     """HL7 v2 SRR_S01.GENERAL_RESOURCE group.
 
     Attributes:
         AIG (AIG): Appointment Information - General Resource, required
         NTE (Optional[List[NTE]]): Notes and Comments, optional
     """
+
+    group_name = 'SRR_S01.GENERAL_RESOURCE'
+    version = '2.8.1'
+    declared_members = (
+        Member('AIG', _AIG, 1, 1, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('AIG', _AIG, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+        )),
+    )
 
     AIG: _AIG = Field(
         title="AIG",

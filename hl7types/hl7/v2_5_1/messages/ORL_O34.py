@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.ERR import ERR
 from ..segments.MSA import MSA
@@ -27,7 +27,7 @@ _ORL_O34_RESPONSE = ORL_O34_RESPONSE
 _SFT = SFT
 
 
-class ORL_O34(HL7Model):
+class ORL_O34(HL7Message):
     """ORL - Laboratory order response message to a multiple order related to single sp (S4.4.11).
 
     Attributes:
@@ -38,6 +38,28 @@ class ORL_O34(HL7Model):
         NTE (Optional[List[NTE]]): Notes and Comments, optional
         RESPONSE (Optional[ORL_O34_RESPONSE]): optional
     """
+
+    structure_id = 'ORL_O34'
+    version = '2.5.1'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('MSA', _MSA, 2, 1, 1, 'segment'),
+        Member('ERR', _ERR, 3, 0, None, 'segment'),
+        Member('SFT', _SFT, 4, 0, None, 'segment'),
+        Member('NTE', _NTE, 5, 0, None, 'segment'),
+        Member('RESPONSE', _ORL_O34_RESPONSE, 6, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('MSA', _MSA, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ERR', _ERR, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('SFT', _SFT, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('NTE', _NTE, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, 1, member=Member('RESPONSE', _ORL_O34_RESPONSE, 6, 0, 1, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

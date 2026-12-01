@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CK import CK
 
 
-class BLG(HL7Model):
+class BLG(HL7Segment):
     """Billing Segment (S4.3.2).
 
     Attributes
@@ -29,6 +29,9 @@ class BLG(HL7Model):
         BLG.3 - Account ID (CK) O S4.3.2.3
     """
 
+    segment_id = 'BLG'
+    version = '2.3'
+
     blg_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -39,6 +42,7 @@ class BLG(HL7Model):
         serialization_alias="BLG.1",
         title="When to Charge",
         description="O | Item #00234 | Table 0100 - When to Charge",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     blg_2: Optional[str] = Field(
@@ -51,6 +55,7 @@ class BLG(HL7Model):
         serialization_alias="BLG.2",
         title="Charge Type",
         description="O | Item #00235 | Table 0122 - Charge Type | LEN:50",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     blg_3: Optional[CK] = Field(
@@ -63,6 +68,7 @@ class BLG(HL7Model):
         serialization_alias="BLG.3",
         title="Account ID",
         description="O | Item #00236",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CK', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

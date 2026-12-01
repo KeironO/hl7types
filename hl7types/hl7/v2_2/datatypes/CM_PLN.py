@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CM_PLN(HL7Model):
+class CM_PLN(HL7Composite):
     """Practitioner id numbers.
 
     Attributes
@@ -27,6 +27,9 @@ class CM_PLN(HL7Model):
         CM_PLN.3 (opt) - state/other qualifiying info (ST)
     """
 
+    datatype_id = 'CM_PLN'
+    version = '2.2'
+
     cm_pln_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -36,6 +39,7 @@ class CM_PLN(HL7Model):
         ),
         serialization_alias="CM_PLN.1",
         title="ID number",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_pln_2: Optional[str] = Field(
@@ -47,6 +51,7 @@ class CM_PLN(HL7Model):
         ),
         serialization_alias="CM_PLN.2",
         title="type of ID number (ID)",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_pln_3: Optional[str] = Field(
@@ -58,6 +63,7 @@ class CM_PLN(HL7Model):
         ),
         serialization_alias="CM_PLN.3",
         title="state/other qualifiying info",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

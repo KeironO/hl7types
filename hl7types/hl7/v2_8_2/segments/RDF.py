@@ -11,14 +11,14 @@ import re
 
 from typing import List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.RCD import RCD
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RDF(HL7Model):
+class RDF(HL7Segment):
     """Table Row Definition (S5.5.7).
 
     Attributes
@@ -30,6 +30,9 @@ class RDF(HL7Model):
         RDF.2 - Column Description (RCD) R rep S5.5.7.2 | 0440 - Data Types
     """
 
+    segment_id = 'RDF'
+    version = '2.8.2'
+
     rdf_1: str = Field(
         validation_alias=AliasChoices(
             "rdf_1",
@@ -39,6 +42,7 @@ class RDF(HL7Model):
         serialization_alias="RDF.1",
         title="Number of Columns per Row",
         description="R | Item #00701",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rdf_2: List[RCD] = Field(
@@ -51,6 +55,7 @@ class RDF(HL7Model):
         serialization_alias="RDF.2",
         title="Column Description",
         description="R | Item #00702 | Table 0440 - Data Types",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'RCD', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     @field_validator("rdf_1", mode='before')

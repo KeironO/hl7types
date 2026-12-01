@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.EVN import EVN
 from ..segments.MSH import MSH
@@ -33,7 +33,7 @@ _SFT = SFT
 _UAC = UAC
 
 
-class BAR_P01(HL7Model):
+class BAR_P01(HL7Message):
     """BAR/ACK - Add patient accounts (S6.4.1).
 
     Attributes:
@@ -47,6 +47,34 @@ class BAR_P01(HL7Model):
         ROL (Optional[List[ROL]]): Role, optional
         VISIT (List[BAR_P01_VISIT]): required
     """
+
+    structure_id = 'BAR_P01'
+    version = '2.8'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('UAC', _UAC, 3, 0, 1, 'segment'),
+        Member('EVN', _EVN, 4, 1, 1, 'segment'),
+        Member('PID', _PID, 5, 1, 1, 'segment'),
+        Member('PD1', _PD1, 6, 0, 1, 'segment'),
+        Member('PRT', _PRT, 7, 0, None, 'segment'),
+        Member('ROL', _ROL, 8, 0, None, 'segment'),
+        Member('VISIT', _BAR_P01_VISIT, 9, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('UAC', _UAC, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('EVN', _EVN, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('PID', _PID, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 0, 1, member=Member('PD1', _PD1, 6, 0, 1, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('PRT', _PRT, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('ROL', _ROL, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 1, None, member=Member('VISIT', _BAR_P01_VISIT, 9, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

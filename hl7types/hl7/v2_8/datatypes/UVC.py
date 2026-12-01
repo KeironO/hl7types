@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 from .MO import MO
@@ -19,7 +19,7 @@ from .MO import MO
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class UVC(HL7Model):
+class UVC(HL7Composite):
     """Ub value code and amount (S2.A.80).
 
     Attributes
@@ -37,6 +37,9 @@ class UVC(HL7Model):
         UVC.4 (opt) - Non-Monetary Value Amount / Units (CWE)
     """
 
+    datatype_id = 'UVC'
+    version = '2.8'
+
     uvc_1: CWE = Field(
         validation_alias=AliasChoices(
             "uvc_1",
@@ -45,6 +48,7 @@ class UVC(HL7Model):
         ),
         serialization_alias="UVC.1",
         title="Value Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     uvc_2: Optional[MO] = Field(
@@ -56,6 +60,7 @@ class UVC(HL7Model):
         ),
         serialization_alias="UVC.2",
         title="Value Amount",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     uvc_3: Optional[str] = Field(
@@ -67,6 +72,7 @@ class UVC(HL7Model):
         ),
         serialization_alias="UVC.3",
         title="Non-Monetary Value Amount / Quantity",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     uvc_4: Optional[CWE] = Field(
@@ -78,6 +84,7 @@ class UVC(HL7Model):
         ),
         serialization_alias="UVC.4",
         title="Non-Monetary Value Amount / Units",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("uvc_3", mode='before')

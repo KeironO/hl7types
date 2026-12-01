@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CQ import CQ
 from ..datatypes.TS import TS
@@ -19,7 +19,7 @@ from ..datatypes.TS import TS
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class PSH(HL7Model):
+class PSH(HL7Segment):
     """Product Summary Header (S7.12.4).
 
     Attributes
@@ -67,6 +67,9 @@ class PSH(HL7Model):
         PSH.14 - Number of Product Experience Reports Filed by Distributor (NM) O rep S7.12.4.14
     """
 
+    segment_id = 'PSH'
+    version = '2.4'
+
     psh_1: str = Field(
         validation_alias=AliasChoices(
             "psh_1",
@@ -76,6 +79,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.1",
         title="Report Type",
         description="R | Item #01233 | LEN:60",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psh_2: Optional[str] = Field(
@@ -88,6 +92,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.2",
         title="Report Form Identifier",
         description="O | Item #01297 | LEN:60",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_3: TS = Field(
@@ -99,6 +104,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.3",
         title="Report Date",
         description="R | Item #01235",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psh_4: Optional[TS] = Field(
@@ -111,6 +117,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.4",
         title="Report Interval Start Date",
         description="O | Item #01236",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_5: Optional[TS] = Field(
@@ -123,6 +130,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.5",
         title="Report Interval End Date",
         description="O | Item #01237",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_6: Optional[CQ] = Field(
@@ -135,6 +143,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.6",
         title="Quantity Manufactured",
         description="O | Item #01238",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_7: Optional[CQ] = Field(
@@ -147,6 +156,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.7",
         title="Quantity Distributed",
         description="O | Item #01239",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_8: Optional[str] = Field(
@@ -159,6 +169,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.8",
         title="Quantity Distributed Method",
         description="O | Item #01240 | Table 0329 - Quantity method | LEN:1",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_9: Optional[str] = Field(
@@ -171,6 +182,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.9",
         title="Quantity Distributed Comment",
         description="O | Item #01241",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_10: Optional[CQ] = Field(
@@ -183,6 +195,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.10",
         title="Quantity in Use",
         description="O | Item #01242",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_11: Optional[str] = Field(
@@ -195,6 +208,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.11",
         title="Quantity in Use Method",
         description="O | Item #01243 | Table 0329 - Quantity method | LEN:1",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_12: Optional[str] = Field(
@@ -207,6 +221,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.12",
         title="Quantity in Use Comment",
         description="O | Item #01244",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psh_13: Optional[List[str]] = Field(
@@ -219,6 +234,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.13",
         title="Number of Product Experience Reports Filed by Facility",
         description="O | Item #01245 | LEN:2",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     psh_14: Optional[List[str]] = Field(
@@ -231,6 +247,7 @@ class PSH(HL7Model):
         serialization_alias="PSH.14",
         title="Number of Product Experience Reports Filed by Distributor",
         description="O | Item #01246 | LEN:2",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("psh_13", "psh_14", mode='before')

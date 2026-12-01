@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class ADD(HL7Model):
+class ADD(HL7Segment):
     """Addendum (S2.14.1).
 
     Attributes
@@ -20,6 +20,9 @@ class ADD(HL7Model):
     add_1 : str | None
         ADD.1 - Addendum Continuation Pointer (ST) O S2.14.1.1
     """
+
+    segment_id = 'ADD'
+    version = '2.7'
 
     add_1: Optional[str] = Field(
         default=None,
@@ -31,6 +34,7 @@ class ADD(HL7Model):
         serialization_alias="ADD.1",
         title="Addendum Continuation Pointer",
         description="O | Item #00066",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

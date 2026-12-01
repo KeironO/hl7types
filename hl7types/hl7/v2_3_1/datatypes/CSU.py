@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CSU(HL7Model):
+class CSU(HL7Composite):
     """Channel sensitivity/units.
 
     Attributes
@@ -43,6 +43,9 @@ class CSU(HL7Model):
         CSU.7 (opt) - alternate unit of measure coding system (IS)
     """
 
+    datatype_id = 'CSU'
+    version = '2.3.1'
+
     csu_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -52,6 +55,7 @@ class CSU(HL7Model):
         ),
         serialization_alias="CSU.1",
         title="channel sensitivity",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csu_2: Optional[str] = Field(
@@ -63,6 +67,7 @@ class CSU(HL7Model):
         ),
         serialization_alias="CSU.2",
         title="unit of measure identifier",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csu_3: Optional[str] = Field(
@@ -74,6 +79,7 @@ class CSU(HL7Model):
         ),
         serialization_alias="CSU.3",
         title="unit of measure description",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csu_4: Optional[str] = Field(
@@ -85,6 +91,7 @@ class CSU(HL7Model):
         ),
         serialization_alias="CSU.4",
         title="unit of measure coding system",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csu_5: Optional[str] = Field(
@@ -96,6 +103,7 @@ class CSU(HL7Model):
         ),
         serialization_alias="CSU.5",
         title="alternate unit of measure identifier",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csu_6: Optional[str] = Field(
@@ -107,6 +115,7 @@ class CSU(HL7Model):
         ),
         serialization_alias="CSU.6",
         title="alternate unit of measure description",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csu_7: Optional[str] = Field(
@@ -118,6 +127,7 @@ class CSU(HL7Model):
         ),
         serialization_alias="CSU.7",
         title="alternate unit of measure coding system",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("csu_1", mode='before')

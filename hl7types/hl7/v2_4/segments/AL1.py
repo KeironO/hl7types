@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class AL1(HL7Model):
+class AL1(HL7Segment):
     """Patient allergy information (S3.4.6).
 
     Attributes
@@ -42,6 +42,9 @@ class AL1(HL7Model):
         AL1.6 - Identification Date (DT) O S3.4.6.6
     """
 
+    segment_id = 'AL1'
+    version = '2.4'
+
     al1_1: CE = Field(
         validation_alias=AliasChoices(
             "al1_1",
@@ -51,6 +54,7 @@ class AL1(HL7Model):
         serialization_alias="AL1.1",
         title="Set ID - AL1",
         description="R | Item #00203",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     al1_2: Optional[CE] = Field(
@@ -63,6 +67,7 @@ class AL1(HL7Model):
         serialization_alias="AL1.2",
         title="Allergen Type Code",
         description="O | Item #00204 | Table 0127 - Allergen type",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     al1_3: CE = Field(
@@ -74,6 +79,7 @@ class AL1(HL7Model):
         serialization_alias="AL1.3",
         title="Allergen Code/Mnemonic/Description",
         description="R | Item #00205",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     al1_4: Optional[CE] = Field(
@@ -86,6 +92,7 @@ class AL1(HL7Model):
         serialization_alias="AL1.4",
         title="Allergy Severity Code",
         description="O | Item #00206 | Table 0128 - Allergy severity",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     al1_5: Optional[List[str]] = Field(
@@ -98,6 +105,7 @@ class AL1(HL7Model):
         serialization_alias="AL1.5",
         title="Allergy Reaction Code",
         description="O | Item #00207 | LEN:15",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     al1_6: Optional[str] = Field(
@@ -110,6 +118,7 @@ class AL1(HL7Model):
         serialization_alias="AL1.6",
         title="Identification Date",
         description="O | Item #00208 | LEN:8",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("al1_6", mode='before')

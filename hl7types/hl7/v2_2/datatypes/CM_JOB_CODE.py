@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CM_JOB_CODE(HL7Model):
+class CM_JOB_CODE(HL7Composite):
     """Berufsbezeichnung.
 
     Attributes
@@ -24,6 +24,9 @@ class CM_JOB_CODE(HL7Model):
         CM_JOB_CODE.2 (opt) - employee classification (ID)
     """
 
+    datatype_id = 'CM_JOB_CODE'
+    version = '2.2'
+
     cm_job_code_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -33,6 +36,7 @@ class CM_JOB_CODE(HL7Model):
         ),
         serialization_alias="CM_JOB_CODE.1",
         title="job code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_job_code_2: Optional[str] = Field(
@@ -44,6 +48,7 @@ class CM_JOB_CODE(HL7Model):
         ),
         serialization_alias="CM_JOB_CODE.2",
         title="employee classification",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

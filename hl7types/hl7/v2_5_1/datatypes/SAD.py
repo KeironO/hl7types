@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class SAD(HL7Model):
+class SAD(HL7Composite):
     """Street address (S2.A.1.67).
 
     Attributes
@@ -27,6 +27,9 @@ class SAD(HL7Model):
         SAD.3 (opt) - Dwelling Number (ST)
     """
 
+    datatype_id = 'SAD'
+    version = '2.5.1'
+
     sad_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -36,6 +39,7 @@ class SAD(HL7Model):
         ),
         serialization_alias="SAD.1",
         title="Street or Mailing Address",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sad_2: Optional[str] = Field(
@@ -47,6 +51,7 @@ class SAD(HL7Model):
         ),
         serialization_alias="SAD.2",
         title="Street Name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sad_3: Optional[str] = Field(
@@ -58,6 +63,7 @@ class SAD(HL7Model):
         ),
         serialization_alias="SAD.3",
         title="Dwelling Number",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

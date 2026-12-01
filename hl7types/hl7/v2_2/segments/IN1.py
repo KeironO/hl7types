@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.AD import AD
 from ..datatypes.CE import CE
@@ -23,7 +23,7 @@ _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class IN1(HL7Model):
+class IN1(HL7Segment):
     """INSURANCE (S6.4.5).
 
     Attributes
@@ -167,6 +167,9 @@ class IN1(HL7Model):
         IN1.46 - Prior insurance plan ID (ID) NA S6.4.5.46 | 0072 - INS. PLAN ID
     """
 
+    segment_id = 'IN1'
+    version = '2.2'
+
     in1_1: str = Field(
         validation_alias=AliasChoices(
             "in1_1",
@@ -176,6 +179,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.1",
         title="Set ID - insurance",
         description="R | Item #00426 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     in1_2: str = Field(
@@ -187,6 +191,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.2",
         title="Insurance plan ID",
         description="R | Item #00368 | Table 0072 - INS. PLAN ID | LEN:8",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     in1_3: str = Field(
@@ -198,6 +203,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.3",
         title="Insurance company ID",
         description="R | Item #00428 | LEN:9",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     in1_4: Optional[str] = Field(
@@ -210,6 +216,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.4",
         title="Insurance company name",
         description="NA | Item #00429 | LEN:45",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_5: Optional[AD] = Field(
@@ -222,6 +229,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.5",
         title="Insurance company address",
         description="NA | Item #00430",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_6: Optional[PN] = Field(
@@ -234,6 +242,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.6",
         title="Insurance company contact pers",
         description="NA | Item #00431",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'PN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_7: Optional[List[str]] = Field(
@@ -246,6 +255,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.7",
         title="Insurance company phone number",
         description="NA | Item #00432 | LEN:40",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     in1_8: Optional[str] = Field(
@@ -258,6 +268,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.8",
         title="Group number",
         description="NA | Item #00433 | LEN:12",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_9: Optional[str] = Field(
@@ -270,6 +281,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.9",
         title="Group name",
         description="NA | Item #00434 | LEN:35",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_10: Optional[str] = Field(
@@ -282,6 +294,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.10",
         title="Insured's group employer ID",
         description="NA | Item #00435 | LEN:12",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_11: Optional[str] = Field(
@@ -294,6 +307,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.11",
         title="Insured's group employer name",
         description="NA | Item #00436 | LEN:45",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_12: Optional[str] = Field(
@@ -306,6 +320,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.12",
         title="Plan effective date",
         description="NA | Item #00437 | LEN:8",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_13: Optional[str] = Field(
@@ -318,6 +333,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.13",
         title="Plan expiration date",
         description="NA | Item #00438 | LEN:8",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_14: Optional[str] = Field(
@@ -330,6 +346,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.14",
         title="Authorization information",
         description="NA | Item #00439",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_15: Optional[str] = Field(
@@ -342,6 +359,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.15",
         title="Plan type",
         description="NA | Item #00440 | Table 0086 - INS. PLAN TYPE | LEN:5",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_16: Optional[PN] = Field(
@@ -354,6 +372,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.16",
         title="Name of insured",
         description="NA | Item #00441",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'PN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_17: Optional[str] = Field(
@@ -366,6 +385,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.17",
         title="Insured's relationship to patient",
         description="NA | Item #00442 | Table 0063 - RELATIONSHIP | LEN:2",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_18: Optional[str] = Field(
@@ -378,6 +398,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.18",
         title="Insured's date of birth",
         description="NA | Item #00443 | LEN:8",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_19: Optional[AD] = Field(
@@ -390,6 +411,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.19",
         title="Insured's address",
         description="NA | Item #00444",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_20: Optional[str] = Field(
@@ -404,6 +426,7 @@ class IN1(HL7Model):
         description=(
             "NA | Item #00445 | Table 0135 - ASSIGNMENT OF BENEFITS | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_21: Optional[str] = Field(
@@ -418,6 +441,7 @@ class IN1(HL7Model):
         description=(
             "NA | Item #00446 | Table 0173 - COORDINATION OF BENEFITS | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_22: Optional[str] = Field(
@@ -430,6 +454,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.22",
         title="Coordination of benefits - priority",
         description="NA | Item #00447 | LEN:2",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_23: Optional[str] = Field(
@@ -442,6 +467,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.23",
         title="Notice of admission code",
         description="NA | Item #00448 | Table 0136 - Y/N Indicator | LEN:2",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_24: Optional[str] = Field(
@@ -454,6 +480,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.24",
         title="Notice of admission date",
         description="NA | Item #00449 | LEN:8",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_25: Optional[str] = Field(
@@ -466,6 +493,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.25",
         title="Report of eligibility code",
         description="NA | Item #00450 | LEN:4",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_26: Optional[str] = Field(
@@ -478,6 +506,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.26",
         title="Report of eligibility date",
         description="NA | Item #00451 | LEN:8",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_27: Optional[str] = Field(
@@ -492,6 +521,7 @@ class IN1(HL7Model):
         description=(
             "NA | Item #00452 | Table 0093 - RELEASE OF INFORMATION | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_28: Optional[str] = Field(
@@ -504,6 +534,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.28",
         title="Pre-admit certification (PAC)",
         description="NA | Item #00453 | LEN:15",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_29: Optional[TS] = Field(
@@ -516,6 +547,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.29",
         title="Verification date / time",
         description="NA | Item #00454",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_30: Optional[str] = Field(
@@ -528,6 +560,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.30",
         title="Verification by",
         description="NA | Item #00455",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_31: Optional[str] = Field(
@@ -542,6 +575,7 @@ class IN1(HL7Model):
         description=(
             "NA | Item #00456 | Table 0098 - TYPE OF AGREEMENT CODE | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_32: Optional[str] = Field(
@@ -554,6 +588,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.32",
         title="Billing status",
         description="NA | Item #00457 | Table 0022 - BILLING STATUS | LEN:2",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_33: Optional[str] = Field(
@@ -566,6 +601,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.33",
         title="Lifetime reserve days",
         description="NA | Item #00458 | LEN:4",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_34: Optional[str] = Field(
@@ -578,6 +614,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.34",
         title="Delay before lifetime reserve days",
         description="NA | Item #00459 | LEN:4",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_35: Optional[str] = Field(
@@ -592,6 +629,7 @@ class IN1(HL7Model):
         description=(
             "NA | Item #00460 | Table 0042 - INS. COMPANY PLAN CODE | LEN:8"
         ),
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_36: Optional[str] = Field(
@@ -604,6 +642,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.36",
         title="Policy number",
         description="NA | Item #00461 | LEN:15",
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_37: Optional[str] = Field(
@@ -616,6 +655,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.37",
         title="Policy deductible",
         description="NA | Item #00462 | LEN:12",
+        json_schema_extra={"hl7_position": 37, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_38: Optional[str] = Field(
@@ -628,6 +668,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.38",
         title="Policy limit - amount",
         description="NA | Item #00463 | LEN:12",
+        json_schema_extra={"hl7_position": 38, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_39: Optional[str] = Field(
@@ -640,6 +681,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.39",
         title="Policy limit - days",
         description="NA | Item #00464 | LEN:4",
+        json_schema_extra={"hl7_position": 39, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_40: Optional[str] = Field(
@@ -652,6 +694,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.40",
         title="Room rate - semi-private",
         description="NA | Item #00465 | LEN:12",
+        json_schema_extra={"hl7_position": 40, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_41: Optional[str] = Field(
@@ -664,6 +707,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.41",
         title="Room rate - private",
         description="NA | Item #00466 | LEN:12",
+        json_schema_extra={"hl7_position": 41, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_42: Optional[CE] = Field(
@@ -676,6 +720,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.42",
         title="Insured's employment status",
         description="NA | Item #00467 | Table 0066 - EMPLOYMENT STATUS",
+        json_schema_extra={"hl7_position": 42, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_43: Optional[str] = Field(
@@ -688,6 +733,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.43",
         title="Insured's sex",
         description="NA | Item #00468 | Table 0001 - SEX | LEN:1",
+        json_schema_extra={"hl7_position": 43, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_44: Optional[AD] = Field(
@@ -700,6 +746,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.44",
         title="Insured's employer address",
         description="NA | Item #00469",
+        json_schema_extra={"hl7_position": 44, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_45: Optional[str] = Field(
@@ -712,6 +759,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.45",
         title="Verification status",
         description="NA | Item #00470 | LEN:2",
+        json_schema_extra={"hl7_position": 45, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     in1_46: Optional[str] = Field(
@@ -724,6 +772,7 @@ class IN1(HL7Model):
         serialization_alias="IN1.46",
         title="Prior insurance plan ID",
         description="NA | Item #00471 | Table 0072 - INS. PLAN ID | LEN:8",
+        json_schema_extra={"hl7_position": 46, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("in1_1", mode='before')

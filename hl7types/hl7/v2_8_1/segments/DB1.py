@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.CX import CX
@@ -20,7 +20,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class DB1(HL7Model):
+class DB1(HL7Segment):
     """Disability (S3.4.12).
 
     Attributes
@@ -50,6 +50,9 @@ class DB1(HL7Model):
         DB1.8 - Disability Unable to Work Date (DT) O S3.4.12.8
     """
 
+    segment_id = 'DB1'
+    version = '2.8.1'
+
     db1_1: str = Field(
         validation_alias=AliasChoices(
             "db1_1",
@@ -59,6 +62,7 @@ class DB1(HL7Model):
         serialization_alias="DB1.1",
         title="Set ID - DB1",
         description="R | Item #01283 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     db1_2: Optional[CWE] = Field(
@@ -71,6 +75,7 @@ class DB1(HL7Model):
         serialization_alias="DB1.2",
         title="Disabled Person Code",
         description="O | Item #01284 | Table 0334 - Disabled Person Code",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     db1_3: Optional[List[CX]] = Field(
@@ -83,6 +88,7 @@ class DB1(HL7Model):
         serialization_alias="DB1.3",
         title="Disabled Person Identifier",
         description="O | Item #01285",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     db1_4: Optional[str] = Field(
@@ -95,6 +101,7 @@ class DB1(HL7Model):
         serialization_alias="DB1.4",
         title="Disability Indicator",
         description="O | Item #01286 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     db1_5: Optional[str] = Field(
@@ -107,6 +114,7 @@ class DB1(HL7Model):
         serialization_alias="DB1.5",
         title="Disability Start Date",
         description="O | Item #01287",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     db1_6: Optional[str] = Field(
@@ -119,6 +127,7 @@ class DB1(HL7Model):
         serialization_alias="DB1.6",
         title="Disability End Date",
         description="O | Item #01288",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     db1_7: Optional[str] = Field(
@@ -131,6 +140,7 @@ class DB1(HL7Model):
         serialization_alias="DB1.7",
         title="Disability Return to Work Date",
         description="O | Item #01289",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     db1_8: Optional[str] = Field(
@@ -143,6 +153,7 @@ class DB1(HL7Model):
         serialization_alias="DB1.8",
         title="Disability Unable to Work Date",
         description="O | Item #01290",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("db1_1", mode='before')

@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class URS(HL7Model):
+class URS(HL7Segment):
     """UNSOLICITED SELECTION (S5.3.6).
 
     Attributes
@@ -33,6 +33,9 @@ class URS(HL7Model):
         URS.5 - R/U OTHER RESULTS SUBJECT DEFINI (ST) O rep
     """
 
+    segment_id = 'URS'
+    version = '2.1'
+
     urs_1: List[str] = Field(
         min_length=1,
         validation_alias=AliasChoices(
@@ -43,6 +46,7 @@ class URS(HL7Model):
         serialization_alias="URS.1",
         title="R/U WHERE SUBJECT DEFINITION",
         description="R | Item #00608 | LEN:20",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     urs_2: Optional[str] = Field(
@@ -55,6 +59,7 @@ class URS(HL7Model):
         serialization_alias="URS.2",
         title="R/U WHEN DATA START DATE/TIME",
         description="O | Item #00609 | LEN:19",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     urs_3: Optional[str] = Field(
@@ -67,6 +72,7 @@ class URS(HL7Model):
         serialization_alias="URS.3",
         title="R/U WHEN DATA END DATE/TIME",
         description="O | Item #00610 | LEN:19",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     urs_4: Optional[List[str]] = Field(
@@ -79,6 +85,7 @@ class URS(HL7Model):
         serialization_alias="URS.4",
         title="R/U WHAT USER QUALIFIER",
         description="O | Item #00611 | LEN:20",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     urs_5: Optional[List[str]] = Field(
@@ -91,6 +98,7 @@ class URS(HL7Model):
         serialization_alias="URS.5",
         title="R/U OTHER RESULTS SUBJECT DEFINI",
         description="O | Item #00612 | LEN:20",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

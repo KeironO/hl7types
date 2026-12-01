@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.XAD import XAD
@@ -22,7 +22,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class OM1(HL7Model):
+class OM1(HL7Segment):
     """General Segment (S8.8.8).
 
     Attributes
@@ -181,6 +181,9 @@ class OM1(HL7Model):
         OM1.51 - Other Names (ST) O rep S8.8.8.51
     """
 
+    segment_id = 'OM1'
+    version = '2.8'
+
     om1_1: str = Field(
         validation_alias=AliasChoices(
             "om1_1",
@@ -190,6 +193,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.1",
         title="Sequence Number - Test/Observation Master File",
         description="R | Item #00586",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     om1_2: CWE = Field(
@@ -201,6 +205,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.2",
         title="Producer's Service/Test/Observation ID",
         description="R | Item #00587 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     om1_3: Optional[List[str]] = Field(
@@ -213,6 +218,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.3",
         title="Permitted Data Types",
         description="O | Item #00588 | Table 0125 - Value Type | LEN:3",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_4: str = Field(
@@ -224,6 +230,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.4",
         title="Specimen Required",
         description="R | Item #00589 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     om1_5: CWE = Field(
@@ -235,6 +242,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.5",
         title="Producer ID",
         description="R | Item #00590 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     om1_6: Optional[str] = Field(
@@ -247,6 +255,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.6",
         title="Observation Description",
         description="O | Item #00591",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_7: Optional[List[CWE]] = Field(
@@ -259,6 +268,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.7",
         title="Other Service/Test/Observation IDs for the Observation",
         description="O | Item #00592 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_8: Optional[List[str]] = Field(
@@ -271,6 +281,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.8",
         title="Other Names",
         description="O | Item #00593",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_9: Optional[str] = Field(
@@ -283,6 +294,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.9",
         title="Preferred Report Name for the Observation",
         description="O | Item #00594",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_10: Optional[str] = Field(
@@ -295,6 +307,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.10",
         title="Preferred Short Name or Mnemonic for the Observation",
         description="O | Item #00595 | LEN:8",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_11: Optional[str] = Field(
@@ -307,6 +320,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.11",
         title="Preferred Long Name for the Observation",
         description="O | Item #00596",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_12: Optional[str] = Field(
@@ -319,6 +333,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.12",
         title="Orderability",
         description="O | Item #00597 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_13: Optional[List[CWE]] = Field(
@@ -331,6 +346,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.13",
         title="Identity of Instrument Used to Perform this Study",
         description="O | Item #00598 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_14: Optional[List[CWE]] = Field(
@@ -343,6 +359,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.14",
         title="Coded Representation of Method",
         description="O | Item #00599 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_15: Optional[str] = Field(
@@ -355,6 +372,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.15",
         title="Portable Device Indicator",
         description="O | Item #00600 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_16: Optional[List[CWE]] = Field(
@@ -367,6 +385,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.16",
         title="Observation Producing Department/Section",
         description="O | Item #00601 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_17: Optional[XTN] = Field(
@@ -379,6 +398,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.17",
         title="Telephone Number of Section",
         description="O | Item #00602",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_18: CWE = Field(
@@ -392,6 +412,7 @@ class OM1(HL7Model):
         description=(
             "R | Item #00603 | Table 0174 - Nature of Service/Test/Observation"
         ),
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     om1_19: Optional[CWE] = Field(
@@ -404,6 +425,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.19",
         title="Report Subheader",
         description="O | Item #00604 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_20: Optional[str] = Field(
@@ -416,6 +438,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.20",
         title="Report Display Order",
         description="O | Item #00605",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_21: Optional[str] = Field(
@@ -430,6 +453,7 @@ class OM1(HL7Model):
             "Date/Time Stamp for Any Change in Definition for the Observation"
         ),
         description="O | Item #00606",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_22: Optional[str] = Field(
@@ -442,6 +466,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.22",
         title="Effective Date/Time of Change",
         description="O | Item #00607",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_23: Optional[str] = Field(
@@ -454,6 +479,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.23",
         title="Typical Turn-Around Time",
         description="O | Item #00608",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_24: Optional[str] = Field(
@@ -466,6 +492,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.24",
         title="Processing Time",
         description="O | Item #00609",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_25: Optional[List[str]] = Field(
@@ -480,6 +507,7 @@ class OM1(HL7Model):
         description=(
             "O | Item #00610 | Table 0168 - Processing Priority | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_26: Optional[str] = Field(
@@ -492,6 +520,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.26",
         title="Reporting Priority",
         description="O | Item #00611 | Table 0169 - Reporting Priority | LEN:1",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_27: Optional[List[CWE]] = Field(
@@ -504,6 +533,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.27",
         title="Outside Site(s) Where Observation May Be Performed",
         description="O | Item #00612 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_28: Optional[List[XAD]] = Field(
@@ -516,6 +546,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.28",
         title="Address of Outside Site(s)",
         description="O | Item #00613",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_29: Optional[XTN] = Field(
@@ -528,6 +559,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.29",
         title="Phone Number of Outside Site",
         description="O | Item #00614",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_30: Optional[CWE] = Field(
@@ -540,6 +572,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.30",
         title="Confidentiality Code",
         description="O | Item #00615 | Table 0177 - Confidentiality Code",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_31: Optional[List[CWE]] = Field(
@@ -552,6 +585,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.31",
         title="Observations Required to Interpret this Observation",
         description="O | Item #00616 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_32: Optional[str] = Field(
@@ -564,6 +598,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.32",
         title="Interpretation of Observations",
         description="O | Item #00617",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_33: Optional[List[CWE]] = Field(
@@ -576,6 +611,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.33",
         title="Contraindications to Observations",
         description="O | Item #00618 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_34: Optional[List[CWE]] = Field(
@@ -588,6 +624,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.34",
         title="Reflex Tests/Observations",
         description="O | Item #00619 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_35: Optional[List[str]] = Field(
@@ -600,6 +637,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.35",
         title="Rules that Trigger Reflex Testing",
         description="O | Item #00620",
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_36: Optional[List[CWE]] = Field(
@@ -612,6 +650,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.36",
         title="Fixed Canned Message",
         description="O | Item #00621 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_37: Optional[List[str]] = Field(
@@ -624,6 +663,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.37",
         title="Patient Preparation",
         description="O | Item #00622",
+        json_schema_extra={"hl7_position": 37, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_38: Optional[CWE] = Field(
@@ -636,6 +676,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.38",
         title="Procedure Medication",
         description="O | Item #00623 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 38, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_39: Optional[str] = Field(
@@ -648,6 +689,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.39",
         title="Factors that may Affect the Observation",
         description="O | Item #00624",
+        json_schema_extra={"hl7_position": 39, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_40: Optional[List[str]] = Field(
@@ -660,6 +702,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.40",
         title="Service/Test/Observation Performance Schedule",
         description="O | Item #00625",
+        json_schema_extra={"hl7_position": 40, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om1_41: Optional[str] = Field(
@@ -672,6 +715,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.41",
         title="Description of Test Methods",
         description="O | Item #00626",
+        json_schema_extra={"hl7_position": 41, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_42: Optional[CWE] = Field(
@@ -684,6 +728,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.42",
         title="Kind of Quantity Observed",
         description="O | Item #00937 | Table 0254 - Kind of Quantity",
+        json_schema_extra={"hl7_position": 42, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_43: Optional[CWE] = Field(
@@ -696,6 +741,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.43",
         title="Point Versus Interval",
         description="O | Item #00938 | Table 0255 - Duration Categories",
+        json_schema_extra={"hl7_position": 43, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_44: Optional[str] = Field(
@@ -708,6 +754,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.44",
         title="Challenge Information",
         description="O | Item #00939 | Table 0256 - Time Delay Post Challenge",
+        json_schema_extra={"hl7_position": 44, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_45: Optional[CWE] = Field(
@@ -720,6 +767,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.45",
         title="Relationship Modifier",
         description="O | Item #00940 | Table 0258 - Relationship Modifier",
+        json_schema_extra={"hl7_position": 45, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_46: Optional[CWE] = Field(
@@ -732,6 +780,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.46",
         title="Target Anatomic Site Of Test",
         description="O | Item #00941 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 46, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_47: Optional[CWE] = Field(
@@ -744,6 +793,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.47",
         title="Modality of Imaging Measurement",
         description="O | Item #00942 | Table 0910 - Acquisition Modality",
+        json_schema_extra={"hl7_position": 47, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_48: Optional[str] = Field(
@@ -756,6 +806,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.48",
         title="Exclusive Test",
         description="O | Item #03310 | Table 0919 - Exclusive Test | LEN:1",
+        json_schema_extra={"hl7_position": 48, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_49: Optional[str] = Field(
@@ -770,6 +821,7 @@ class OM1(HL7Model):
         description=(
             "O | Item #00257 | Table 0074 - Diagnostic Service Section ID | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 49, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_50: Optional[CWE] = Field(
@@ -782,6 +834,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.50",
         title="Taxonomic Classification Code",
         description="O | Item #01539",
+        json_schema_extra={"hl7_position": 50, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om1_51: Optional[List[str]] = Field(
@@ -794,6 +847,7 @@ class OM1(HL7Model):
         serialization_alias="OM1.51",
         title="Other Names",
         description="O | Item #03399",
+        json_schema_extra={"hl7_position": 51, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("om1_1", "om1_23", "om1_24", mode='before')

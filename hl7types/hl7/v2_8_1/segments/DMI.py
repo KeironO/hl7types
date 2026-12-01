@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.NR import NR
@@ -19,7 +19,7 @@ from ..datatypes.NR import NR
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class DMI(HL7Model):
+class DMI(HL7Segment):
     """DRG Master File Information (S8.13.2).
 
     Attributes
@@ -40,6 +40,9 @@ class DMI(HL7Model):
         DMI.5 - Relative Weight (NM) C S8.13.2.5
     """
 
+    segment_id = 'DMI'
+    version = '2.8.1'
+
     dmi_1: Optional[CNE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -50,6 +53,7 @@ class DMI(HL7Model):
         serialization_alias="DMI.1",
         title="Diagnostic Related Group",
         description="O | Item #00382 | Table 0055 - Diagnosis Related Group",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dmi_2: Optional[CNE] = Field(
@@ -62,6 +66,7 @@ class DMI(HL7Model):
         serialization_alias="DMI.2",
         title="Major Diagnostic Category",
         description="C | Item #00381 | Table 0118 - Major Diagnostic Category",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dmi_3: Optional[NR] = Field(
@@ -74,6 +79,7 @@ class DMI(HL7Model):
         serialization_alias="DMI.3",
         title="Lower and Upper Trim Points",
         description="C | Item #02231",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dmi_4: Optional[str] = Field(
@@ -86,6 +92,7 @@ class DMI(HL7Model):
         serialization_alias="DMI.4",
         title="Average Length of Stay",
         description="C | Item #02232",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dmi_5: Optional[str] = Field(
@@ -98,6 +105,7 @@ class DMI(HL7Model):
         serialization_alias="DMI.5",
         title="Relative Weight",
         description="C | Item #02233",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("dmi_4", "dmi_5", mode='before')

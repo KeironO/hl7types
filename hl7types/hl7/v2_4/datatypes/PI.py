@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class PI(HL7Model):
+class PI(HL7Composite):
     """Person identifier (S11).
 
     Attributes
@@ -27,6 +27,9 @@ class PI(HL7Model):
         PI.3 (opt) - other qualifying info (ST)
     """
 
+    datatype_id = 'PI'
+    version = '2.4'
+
     pi_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -36,6 +39,7 @@ class PI(HL7Model):
         ),
         serialization_alias="PI.1",
         title="ID number (ST)",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pi_2: Optional[str] = Field(
@@ -47,6 +51,7 @@ class PI(HL7Model):
         ),
         serialization_alias="PI.2",
         title="type of ID number (IS)",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pi_3: Optional[str] = Field(
@@ -58,6 +63,7 @@ class PI(HL7Model):
         ),
         serialization_alias="PI.3",
         title="other qualifying info",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

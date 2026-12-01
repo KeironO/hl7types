@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class AUI(HL7Model):
+class AUI(HL7Composite):
     """Authorization information (S2.A.2).
 
     Attributes
@@ -31,6 +31,9 @@ class AUI(HL7Model):
         AUI.3 (opt) - Source (ST)
     """
 
+    datatype_id = 'AUI'
+    version = '2.7.1'
+
     aui_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -40,6 +43,7 @@ class AUI(HL7Model):
         ),
         serialization_alias="AUI.1",
         title="Authorization Number",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aui_2: Optional[str] = Field(
@@ -51,6 +55,7 @@ class AUI(HL7Model):
         ),
         serialization_alias="AUI.2",
         title="Date",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aui_3: Optional[str] = Field(
@@ -62,6 +67,7 @@ class AUI(HL7Model):
         ),
         serialization_alias="AUI.3",
         title="Source",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("aui_2", mode='before')

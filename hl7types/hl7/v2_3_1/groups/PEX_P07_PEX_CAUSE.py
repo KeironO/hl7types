@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.OBX import OBX
@@ -31,7 +31,7 @@ _PEX_P07_STUDY = PEX_P07_STUDY
 _PRB = PRB
 
 
-class PEX_P07_PEX_CAUSE(HL7Model):
+class PEX_P07_PEX_CAUSE(HL7Group):
     """HL7 v2 PEX_P07.PEX_CAUSE group.
 
     Attributes:
@@ -44,6 +44,32 @@ class PEX_P07_PEX_CAUSE(HL7Model):
         ASSOCIATED_PERSON (Optional[PEX_P07_ASSOCIATED_PERSON]): optional
         STUDY (Optional[List[PEX_P07_STUDY]]): optional
     """
+
+    group_name = 'PEX_P07.PEX_CAUSE'
+    version = '2.3.1'
+    declared_members = (
+        Member('PCR', _PCR, 1, 1, 1, 'segment'),
+        Member('RX_ORDER', _PEX_P07_RX_ORDER, 2, 0, 1, 'group'),
+        Member('RX_ADMINISTRATION', _PEX_P07_RX_ADMINISTRATION, 3, 0, None, 'group'),
+        Member('PRB', _PRB, 4, 0, None, 'segment'),
+        Member('OBX', _OBX, 5, 0, None, 'segment'),
+        Member('NTE', _NTE, 6, 0, None, 'segment'),
+        Member('ASSOCIATED_PERSON', _PEX_P07_ASSOCIATED_PERSON, 7, 0, 1, 'group'),
+        Member('STUDY', _PEX_P07_STUDY, 8, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PCR', _PCR, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('RX_ORDER', _PEX_P07_RX_ORDER, 2, 0, 1, 'group')),
+            Particle('member', (1, 3), 0, None, member=Member('RX_ADMINISTRATION', _PEX_P07_RX_ADMINISTRATION, 3, 0, None, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('PRB', _PRB, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('OBX', _OBX, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('NTE', _NTE, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, 1, member=Member('ASSOCIATED_PERSON', _PEX_P07_ASSOCIATED_PERSON, 7, 0, 1, 'group')),
+            Particle('member', (1, 8), 0, None, member=Member('STUDY', _PEX_P07_STUDY, 8, 0, None, 'group')),
+        )),
+    )
 
     PCR: _PCR = Field(
         title="PCR",

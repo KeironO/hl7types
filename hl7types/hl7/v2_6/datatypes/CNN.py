@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CNN(HL7Model):
+class CNN(HL7Composite):
     """Composite id number and name simplified (S2.A.9).
 
     Attributes
@@ -51,6 +51,9 @@ class CNN(HL7Model):
         CNN.11 (opt) - Assigning Authority  - Universal ID Type (ID)
     """
 
+    datatype_id = 'CNN'
+    version = '2.6'
+
     cnn_1: Optional[str] = Field(
         default=None,
         max_length=15,
@@ -61,6 +64,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.1",
         title="ID Number",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_2: Optional[str] = Field(
@@ -73,6 +77,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.2",
         title="Family Name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_3: Optional[str] = Field(
@@ -85,6 +90,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.3",
         title="Given Name",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_4: Optional[str] = Field(
@@ -97,6 +103,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.4",
         title="Second and Further Given Names or Initials Thereof",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_5: Optional[str] = Field(
@@ -109,6 +116,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.5",
         title="Suffix (e.g., JR or III)",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_6: Optional[str] = Field(
@@ -121,6 +129,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.6",
         title="Prefix (e.g., DR)",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_7: Optional[str] = Field(
@@ -133,6 +142,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.7",
         title="Degree (e.g., MD",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_8: Optional[str] = Field(
@@ -145,6 +155,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.8",
         title="Source Table",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_9: Optional[str] = Field(
@@ -157,6 +168,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.9",
         title="Assigning Authority   - Namespace ID",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_10: Optional[str] = Field(
@@ -169,6 +181,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.10",
         title="Assigning Authority  - Universal ID",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cnn_11: Optional[str] = Field(
@@ -181,6 +194,7 @@ class CNN(HL7Model):
         ),
         serialization_alias="CNN.11",
         title="Assigning Authority  - Universal ID Type",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

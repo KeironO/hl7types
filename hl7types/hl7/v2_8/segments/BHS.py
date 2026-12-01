@@ -11,15 +11,15 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.HD import HD
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class BHS(HL7Model):
+class BHS(HL7Segment):
     """Batch Header (S2.14.2).
 
     Attributes
@@ -67,6 +67,9 @@ class BHS(HL7Model):
         BHS.14 - Batch Receiving Network Address (HD) O S2.14.2.14
     """
 
+    segment_id = 'BHS'
+    version = '2.8'
+
     bhs_1: str = Field(
         default="|",
         validation_alias=AliasChoices(
@@ -77,6 +80,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.1",
         title="Batch Field Separator",
         description="R | Item #00081 | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bhs_2: str = Field(
@@ -89,6 +93,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.2",
         title="Batch Encoding Characters",
         description="R | Item #00082 | LEN:5",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bhs_3: Optional[HD] = Field(
@@ -101,6 +106,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.3",
         title="Batch Sending Application",
         description="O | Item #00083",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_4: Optional[HD] = Field(
@@ -113,6 +119,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.4",
         title="Batch Sending Facility",
         description="O | Item #00084",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_5: Optional[HD] = Field(
@@ -125,6 +132,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.5",
         title="Batch Receiving Application",
         description="O | Item #00085",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_6: Optional[HD] = Field(
@@ -137,6 +145,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.6",
         title="Batch Receiving Facility",
         description="O | Item #00086",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_7: Optional[str] = Field(
@@ -149,6 +158,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.7",
         title="Batch Creation Date/Time",
         description="O | Item #00087",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_8: Optional[str] = Field(
@@ -161,6 +171,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.8",
         title="Batch Security",
         description="O | Item #00088",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_9: Optional[str] = Field(
@@ -173,6 +184,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.9",
         title="Batch Name/ID/Type",
         description="O | Item #00089",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_10: Optional[str] = Field(
@@ -185,6 +197,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.10",
         title="Batch Comment",
         description="O | Item #00090",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_11: Optional[str] = Field(
@@ -197,6 +210,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.11",
         title="Batch Control ID",
         description="O | Item #00091",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_12: Optional[str] = Field(
@@ -209,6 +223,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.12",
         title="Reference Batch Control ID",
         description="O | Item #00092",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_13: Optional[HD] = Field(
@@ -221,6 +236,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.13",
         title="Batch Sending Network Address",
         description="O | Item #02271",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bhs_14: Optional[HD] = Field(
@@ -233,6 +249,7 @@ class BHS(HL7Model):
         serialization_alias="BHS.14",
         title="Batch Receiving Network Address",
         description="O | Item #02272",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("bhs_7", mode='before')

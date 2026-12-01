@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 from ..segments.PID import PID
@@ -25,7 +25,7 @@ _PPR_PC1_PROBLEM = PPR_PC1_PROBLEM
 _SFT = SFT
 
 
-class PPR_PC1(HL7Model):
+class PPR_PC1(HL7Message):
     """PPR - PC/ problem add (S12.3.2).
 
     Attributes:
@@ -35,6 +35,26 @@ class PPR_PC1(HL7Model):
         PATIENT_VISIT (Optional[PPR_PC1_PATIENT_VISIT]): optional
         PROBLEM (List[PPR_PC1_PROBLEM]): required
     """
+
+    structure_id = 'PPR_PC1'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('PID', _PID, 3, 1, 1, 'segment'),
+        Member('PATIENT_VISIT', _PPR_PC1_PATIENT_VISIT, 4, 0, 1, 'group'),
+        Member('PROBLEM', _PPR_PC1_PROBLEM, 5, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('PID', _PID, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('PATIENT_VISIT', _PPR_PC1_PATIENT_VISIT, 4, 0, 1, 'group')),
+            Particle('member', (1, 5), 1, None, member=Member('PROBLEM', _PPR_PC1_PROBLEM, 5, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

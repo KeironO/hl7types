@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class MO(HL7Model):
+class MO(HL7Composite):
     """Money (S2.A.41).
 
     Attributes
@@ -28,6 +28,9 @@ class MO(HL7Model):
         MO.2 (opt) - Denomination (ID)
     """
 
+    datatype_id = 'MO'
+    version = '2.6'
+
     mo_1: Optional[str] = Field(
         default=None,
         max_length=16,
@@ -38,6 +41,7 @@ class MO(HL7Model):
         ),
         serialization_alias="MO.1",
         title="Quantity",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mo_2: Optional[str] = Field(
@@ -50,6 +54,7 @@ class MO(HL7Model):
         ),
         serialization_alias="MO.2",
         title="Denomination",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("mo_1", mode='before')

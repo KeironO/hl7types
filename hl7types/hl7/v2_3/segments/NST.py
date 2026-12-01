@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class NST(HL7Model):
+class NST(HL7Segment):
     """Statistics (SC.2.2).
 
     Attributes
@@ -69,6 +69,9 @@ class NST(HL7Model):
         NST.15 - Network Errors (NM) NA SC.2.2.15
     """
 
+    segment_id = 'NST'
+    version = '2.3'
+
     nst_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -79,6 +82,7 @@ class NST(HL7Model):
         serialization_alias="NST.1",
         title="Statistics Available",
         description="O | Item #01173 | Table 0125 - Value Type | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_2: Optional[str] = Field(
@@ -91,6 +95,7 @@ class NST(HL7Model):
         serialization_alias="NST.2",
         title="Source Identifier",
         description="NA | Item #01174 | LEN:30",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_3: Optional[str] = Field(
@@ -103,6 +108,7 @@ class NST(HL7Model):
         serialization_alias="NST.3",
         title="Source Type",
         description="NA | Item #01175 | LEN:3",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_4: Optional[TS] = Field(
@@ -115,6 +121,7 @@ class NST(HL7Model):
         serialization_alias="NST.4",
         title="Statistics Start",
         description="NA | Item #01176",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_5: Optional[TS] = Field(
@@ -127,6 +134,7 @@ class NST(HL7Model):
         serialization_alias="NST.5",
         title="Statistics End",
         description="NA | Item #01177",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_6: Optional[str] = Field(
@@ -139,6 +147,7 @@ class NST(HL7Model):
         serialization_alias="NST.6",
         title="Receive Character Count",
         description="NA | Item #01178 | LEN:10",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_7: Optional[str] = Field(
@@ -151,6 +160,7 @@ class NST(HL7Model):
         serialization_alias="NST.7",
         title="Send Character Count",
         description="NA | Item #01179 | LEN:10",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_8: Optional[str] = Field(
@@ -163,6 +173,7 @@ class NST(HL7Model):
         serialization_alias="NST.8",
         title="Messages Received",
         description="NA | Item #01180 | LEN:10",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_9: Optional[str] = Field(
@@ -175,6 +186,7 @@ class NST(HL7Model):
         serialization_alias="NST.9",
         title="Messages Sent",
         description="NA | Item #01181 | LEN:10",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_10: Optional[str] = Field(
@@ -187,6 +199,7 @@ class NST(HL7Model):
         serialization_alias="NST.10",
         title="Checksum Errors Received",
         description="NA | Item #01182 | LEN:10",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_11: Optional[str] = Field(
@@ -199,6 +212,7 @@ class NST(HL7Model):
         serialization_alias="NST.11",
         title="Length Errors Received",
         description="NA | Item #01183 | LEN:10",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_12: Optional[str] = Field(
@@ -211,6 +225,7 @@ class NST(HL7Model):
         serialization_alias="NST.12",
         title="Other Errors Received",
         description="NA | Item #01184 | LEN:10",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_13: Optional[str] = Field(
@@ -223,6 +238,7 @@ class NST(HL7Model):
         serialization_alias="NST.13",
         title="Connect Timeouts",
         description="NA | Item #01185 | LEN:10",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_14: Optional[str] = Field(
@@ -235,6 +251,7 @@ class NST(HL7Model):
         serialization_alias="NST.14",
         title="Receive Timeouts",
         description="NA | Item #01186 | LEN:10",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     nst_15: Optional[str] = Field(
@@ -247,6 +264,7 @@ class NST(HL7Model):
         serialization_alias="NST.15",
         title="Network Errors",
         description="NA | Item #01187 | LEN:10",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("nst_6", "nst_7", "nst_8", "nst_9", "nst_10", "nst_11", "nst_12", "nst_13", "nst_14", "nst_15", mode='before')

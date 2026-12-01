@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class NA(HL7Model):
+class NA(HL7Composite):
     """Numeric array (S2.A.1.45).
 
     Attributes
@@ -34,6 +34,9 @@ class NA(HL7Model):
         NA.4 (opt) - Value4 (NM)
     """
 
+    datatype_id = 'NA'
+    version = '2.5.1'
+
     na_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -43,6 +46,7 @@ class NA(HL7Model):
         ),
         serialization_alias="NA.1",
         title="Value1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     na_2: Optional[str] = Field(
@@ -54,6 +58,7 @@ class NA(HL7Model):
         ),
         serialization_alias="NA.2",
         title="Value2",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     na_3: Optional[str] = Field(
@@ -65,6 +70,7 @@ class NA(HL7Model):
         ),
         serialization_alias="NA.3",
         title="Value3",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     na_4: Optional[str] = Field(
@@ -76,6 +82,7 @@ class NA(HL7Model):
         ),
         serialization_alias="NA.4",
         title="Value4",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("na_1", "na_2", "na_3", "na_4", mode='before')

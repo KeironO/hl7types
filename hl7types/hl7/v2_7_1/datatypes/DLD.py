@@ -11,15 +11,15 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class DLD(HL7Model):
+class DLD(HL7Composite):
     """Discharge location and date (S2.A.17).
 
     Attributes
@@ -31,6 +31,9 @@ class DLD(HL7Model):
         DLD.2 (opt) - Effective Date (DTM)
     """
 
+    datatype_id = 'DLD'
+    version = '2.7.1'
+
     dld_1: CWE = Field(
         validation_alias=AliasChoices(
             "dld_1",
@@ -39,6 +42,7 @@ class DLD(HL7Model):
         ),
         serialization_alias="DLD.1",
         title="Discharge to Location",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dld_2: Optional[str] = Field(
@@ -50,6 +54,7 @@ class DLD(HL7Model):
         ),
         serialization_alias="DLD.2",
         title="Effective Date",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("dld_2", mode='before')

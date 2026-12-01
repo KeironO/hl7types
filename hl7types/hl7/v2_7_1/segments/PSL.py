@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.CQ import CQ
@@ -27,7 +27,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class PSL(HL7Model):
+class PSL(HL7Segment):
     """Product/Service Line Item (S16.4.6).
 
     Attributes
@@ -177,6 +177,9 @@ class PSL(HL7Model):
         PSL.48 - Comment (ST) O S16.4.6.48
     """
 
+    segment_id = 'PSL'
+    version = '2.7.1'
+
     psl_1: EI = Field(
         validation_alias=AliasChoices(
             "psl_1",
@@ -186,6 +189,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.1",
         title="Provider Product/Service Line Item Number",
         description="R | Item #01955",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psl_2: Optional[EI] = Field(
@@ -198,6 +202,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.2",
         title="Payer Product/Service Line Item Number",
         description="O | Item #01956",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_3: str = Field(
@@ -209,6 +214,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.3",
         title="Product/Service Line Item Sequence Number",
         description="R | Item #01957 | LEN:4",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psl_4: Optional[EI] = Field(
@@ -221,6 +227,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.4",
         title="Provider Tracking ID",
         description="O | Item #01958",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_5: Optional[EI] = Field(
@@ -233,6 +240,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.5",
         title="Payer Tracking ID",
         description="O | Item #01959",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_6: CWE = Field(
@@ -244,6 +252,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.6",
         title="Product/Service Line Item Status",
         description="R | Item #01960 | Table 0559 - Product/Service Status",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psl_7: CWE = Field(
@@ -255,6 +264,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.7",
         title="Product/Service Code",
         description="R | Item #01961 | Table 0879 - Product/Service Code",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psl_8: Optional[List[CWE]] = Field(
@@ -269,6 +279,7 @@ class PSL(HL7Model):
         description=(
             "O | Item #01962 | Table 0880 - Product/Service Code Modifier"
         ),
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 5},
     )
 
     psl_9: Optional[str] = Field(
@@ -281,6 +292,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.9",
         title="Product/Service Code Description",
         description="O | Item #01963",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_10: Optional[str] = Field(
@@ -293,6 +305,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.10",
         title="Product/Service Effective Date",
         description="C | Item #01964",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_11: Optional[str] = Field(
@@ -305,6 +318,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.11",
         title="Product/Service Expiration Date",
         description="O | Item #01965",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_12: Optional[CQ] = Field(
@@ -317,6 +331,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.12",
         title="Product/Service Quantity",
         description="C | Item #01966 | Table 0560 - Quantity Units",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_13: Optional[CP] = Field(
@@ -329,6 +344,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.13",
         title="Product/Service Unit Cost",
         description="C | Item #01967",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_14: Optional[str] = Field(
@@ -341,6 +357,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.14",
         title="Number of Items per Unit",
         description="C | Item #01968",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_15: Optional[CP] = Field(
@@ -353,6 +370,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.15",
         title="Product/Service Gross Amount",
         description="C | Item #01969",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_16: Optional[CP] = Field(
@@ -365,6 +383,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.16",
         title="Product/Service Billed Amount",
         description="C | Item #01970",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_17: Optional[List[CWE]] = Field(
@@ -379,6 +398,7 @@ class PSL(HL7Model):
         description=(
             "O | Item #01971 | Table 0561 - Product/Services Clarification Codes"
         ),
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 20},
     )
 
     psl_18: Optional[List[str]] = Field(
@@ -391,6 +411,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.18",
         title="Product/Service Clarification Code Value",
         description="O | Item #01972",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 20},
     )
 
     psl_19: Optional[List[EI]] = Field(
@@ -403,6 +424,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.19",
         title="Health Document Reference Identifier",
         description="O | Item #01973",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 5},
     )
 
     psl_20: Optional[List[CWE]] = Field(
@@ -417,6 +439,7 @@ class PSL(HL7Model):
         description=(
             "O | Item #01974 | Table 0562 - Processing Consideration Codes"
         ),
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 20},
     )
 
     psl_21: str = Field(
@@ -430,6 +453,7 @@ class PSL(HL7Model):
         description=(
             "R | Item #01975 | Table 0532 - Expanded Yes/no Indicator | LEN:4"
         ),
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     psl_22: Optional[CWE] = Field(
@@ -442,6 +466,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.22",
         title="Related Product/Service Code Indicator",
         description="O | Item #01976 | Table 0879 - Product/Service Code",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_23: Optional[CP] = Field(
@@ -454,6 +479,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.23",
         title="Product/Service Amount for Physician",
         description="O | Item #01977",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_24: Optional[str] = Field(
@@ -466,6 +492,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.24",
         title="Product/Service Cost Factor",
         description="O | Item #01978",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_25: Optional[CX] = Field(
@@ -478,6 +505,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.25",
         title="Cost Center",
         description="O | Item #01933",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_26: Optional[DR] = Field(
@@ -490,6 +518,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.26",
         title="Billing Period",
         description="O | Item #01980",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_27: Optional[str] = Field(
@@ -502,6 +531,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.27",
         title="Days without Billing",
         description="O | Item #01981",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_28: Optional[str] = Field(
@@ -514,6 +544,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.28",
         title="Session-No",
         description="O | Item #01982 | LEN:4",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_29: Optional[XCN] = Field(
@@ -526,6 +557,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.29",
         title="Executing Physician ID",
         description="O | Item #01983",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_30: Optional[XCN] = Field(
@@ -538,6 +570,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.30",
         title="Responsible Physician ID",
         description="O | Item #01984",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_31: Optional[CWE] = Field(
@@ -550,6 +583,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.31",
         title="Role Executing Physician",
         description="O | Item #01985 | Table 0881 - Role Executing Physician",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_32: Optional[CWE] = Field(
@@ -564,6 +598,7 @@ class PSL(HL7Model):
         description=(
             "O | Item #01986 | Table 0882 - Medical Role Executing Physician"
         ),
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_33: Optional[CWE] = Field(
@@ -576,6 +611,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.33",
         title="Side of body",
         description="O | Item #01987 | Table 0894 - Side of body",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_34: Optional[str] = Field(
@@ -588,6 +624,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.34",
         title="Number of TP's PP",
         description="O | Item #01988",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_35: Optional[CP] = Field(
@@ -600,6 +637,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.35",
         title="TP-Value PP",
         description="O | Item #01989",
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_36: Optional[str] = Field(
@@ -612,6 +650,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.36",
         title="Internal Scaling Factor PP",
         description="O | Item #01990",
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_37: Optional[str] = Field(
@@ -624,6 +663,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.37",
         title="External Scaling Factor PP",
         description="O | Item #01991",
+        json_schema_extra={"hl7_position": 37, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_38: Optional[CP] = Field(
@@ -636,6 +676,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.38",
         title="Amount PP",
         description="O | Item #01992",
+        json_schema_extra={"hl7_position": 38, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_39: Optional[str] = Field(
@@ -648,6 +689,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.39",
         title="Number of TP's Technical Part",
         description="O | Item #01993",
+        json_schema_extra={"hl7_position": 39, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_40: Optional[CP] = Field(
@@ -660,6 +702,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.40",
         title="TP-Value Technical Part",
         description="O | Item #01994",
+        json_schema_extra={"hl7_position": 40, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_41: Optional[str] = Field(
@@ -672,6 +715,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.41",
         title="Internal Scaling Factor Technical Part",
         description="O | Item #01995",
+        json_schema_extra={"hl7_position": 41, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_42: Optional[str] = Field(
@@ -684,6 +728,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.42",
         title="External Scaling Factor Technical Part",
         description="O | Item #01996",
+        json_schema_extra={"hl7_position": 42, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_43: Optional[CP] = Field(
@@ -696,6 +741,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.43",
         title="Amount Technical Part",
         description="O | Item #01997",
+        json_schema_extra={"hl7_position": 43, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_44: Optional[CP] = Field(
@@ -708,6 +754,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.44",
         title="Total Amount Professional Part + Technical Part",
         description="O | Item #01998",
+        json_schema_extra={"hl7_position": 44, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_45: Optional[str] = Field(
@@ -720,6 +767,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.45",
         title="VAT-Rate",
         description="O | Item #01999",
+        json_schema_extra={"hl7_position": 45, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_46: Optional[str] = Field(
@@ -732,6 +780,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.46",
         title="Main-Service",
         description="O | Item #02000 | LEN:20",
+        json_schema_extra={"hl7_position": 46, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_47: Optional[str] = Field(
@@ -744,6 +793,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.47",
         title="Validation",
         description="O | Item #02001 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 47, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     psl_48: Optional[str] = Field(
@@ -756,6 +806,7 @@ class PSL(HL7Model):
         serialization_alias="PSL.48",
         title="Comment",
         description="O | Item #02002",
+        json_schema_extra={"hl7_position": 48, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("psl_3", mode='before')

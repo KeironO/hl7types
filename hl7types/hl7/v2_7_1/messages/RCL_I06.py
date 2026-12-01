@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.AL1 import AL1
 from ..segments.DG1 import DG1
@@ -43,7 +43,7 @@ _SFT = SFT
 _UAC = UAC
 
 
-class RCL_I06(HL7Model):
+class RCL_I06(HL7Message):
     """RQC/RCL - Request/receipt of clinical data listing (S11.2.6).
 
     Attributes:
@@ -62,6 +62,44 @@ class RCL_I06(HL7Model):
         DSP (Optional[List[DSP]]): Display Data, optional
         DSC (Optional[DSC]): Continuation Pointer, optional
     """
+
+    structure_id = 'RCL_I06'
+    version = '2.7.1'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('UAC', _UAC, 3, 0, 1, 'segment'),
+        Member('MSA', _MSA, 4, 1, 1, 'segment'),
+        Member('QRD', _QRD, 5, 1, 1, 'segment'),
+        Member('QRF', _QRF, 6, 0, 1, 'segment'),
+        Member('PROVIDER', _RCL_I06_PROVIDER, 7, 1, None, 'group'),
+        Member('PID', _PID, 8, 1, 1, 'segment'),
+        Member('DG1', _DG1, 9, 0, None, 'segment'),
+        Member('DRG', _DRG, 10, 0, None, 'segment'),
+        Member('AL1', _AL1, 11, 0, None, 'segment'),
+        Member('NTE', _NTE, 12, 0, None, 'segment'),
+        Member('DSP', _DSP, 13, 0, None, 'segment'),
+        Member('DSC', _DSC, 14, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('UAC', _UAC, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('MSA', _MSA, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('QRD', _QRD, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 0, 1, member=Member('QRF', _QRF, 6, 0, 1, 'segment')),
+            Particle('member', (1, 7), 1, None, member=Member('PROVIDER', _RCL_I06_PROVIDER, 7, 1, None, 'group')),
+            Particle('member', (1, 8), 1, 1, member=Member('PID', _PID, 8, 1, 1, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('DG1', _DG1, 9, 0, None, 'segment')),
+            Particle('member', (1, 10), 0, None, member=Member('DRG', _DRG, 10, 0, None, 'segment')),
+            Particle('member', (1, 11), 0, None, member=Member('AL1', _AL1, 11, 0, None, 'segment')),
+            Particle('member', (1, 12), 0, None, member=Member('NTE', _NTE, 12, 0, None, 'segment')),
+            Particle('member', (1, 13), 0, None, member=Member('DSP', _DSP, 13, 0, None, 'segment')),
+            Particle('member', (1, 14), 0, 1, member=Member('DSC', _DSC, 14, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

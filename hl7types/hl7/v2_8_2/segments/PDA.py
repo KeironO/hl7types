@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.DR import DR
@@ -22,7 +22,7 @@ from ..datatypes.XCN import XCN
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class PDA(HL7Model):
+class PDA(HL7Segment):
     """Patient Death and Autopsy (S3.4.13).
 
     Attributes
@@ -55,6 +55,9 @@ class PDA(HL7Model):
         PDA.9 - Coroner Indicator (ID) O S3.4.13.9 | 0136 - Yes/no Indicator
     """
 
+    segment_id = 'PDA'
+    version = '2.8.2'
+
     pda_1: Optional[List[CWE]] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -65,6 +68,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.1",
         title="Death Cause Code",
         description="O | Item #01574",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pda_2: Optional[PL] = Field(
@@ -77,6 +81,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.2",
         title="Death Location",
         description="O | Item #01575",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pda_3: Optional[str] = Field(
@@ -89,6 +94,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.3",
         title="Death Certified Indicator",
         description="O | Item #01576 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pda_4: Optional[str] = Field(
@@ -101,6 +107,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.4",
         title="Death Certificate Signed Date/Time",
         description="O | Item #01577",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pda_5: Optional[XCN] = Field(
@@ -113,6 +120,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.5",
         title="Death Certified By",
         description="O | Item #01578",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pda_6: Optional[str] = Field(
@@ -125,6 +133,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.6",
         title="Autopsy Indicator",
         description="O | Item #01579 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pda_7: Optional[DR] = Field(
@@ -137,6 +146,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.7",
         title="Autopsy Start and End Date/Time",
         description="O | Item #01580",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pda_8: Optional[XCN] = Field(
@@ -149,6 +159,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.8",
         title="Autopsy Performed By",
         description="O | Item #01581",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pda_9: Optional[str] = Field(
@@ -161,6 +172,7 @@ class PDA(HL7Model):
         serialization_alias="PDA.9",
         title="Coroner Indicator",
         description="O | Item #01582 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pda_4", mode='before')

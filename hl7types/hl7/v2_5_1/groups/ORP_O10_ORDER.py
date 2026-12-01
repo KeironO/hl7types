@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ORC import ORC
 
@@ -21,7 +21,7 @@ _ORP_O10_ORDER_DETAIL = ORP_O10_ORDER_DETAIL
 _ORP_O10_TIMING = ORP_O10_TIMING
 
 
-class ORP_O10_ORDER(HL7Model):
+class ORP_O10_ORDER(HL7Group):
     """HL7 v2 ORP_O10.ORDER group.
 
     Attributes:
@@ -29,6 +29,22 @@ class ORP_O10_ORDER(HL7Model):
         TIMING (Optional[List[ORP_O10_TIMING]]): optional
         ORDER_DETAIL (Optional[ORP_O10_ORDER_DETAIL]): optional
     """
+
+    group_name = 'ORP_O10.ORDER'
+    version = '2.5.1'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _ORP_O10_TIMING, 2, 0, None, 'group'),
+        Member('ORDER_DETAIL', _ORP_O10_ORDER_DETAIL, 3, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _ORP_O10_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, 1, member=Member('ORDER_DETAIL', _ORP_O10_ORDER_DETAIL, 3, 0, 1, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

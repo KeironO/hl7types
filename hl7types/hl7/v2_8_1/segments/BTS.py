@@ -11,12 +11,12 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class BTS(HL7Model):
+class BTS(HL7Segment):
     """Batch Trailer (S2.14.3).
 
     Attributes
@@ -31,6 +31,9 @@ class BTS(HL7Model):
         BTS.3 - Batch Totals (NM) O rep S2.14.3.3
     """
 
+    segment_id = 'BTS'
+    version = '2.8.1'
+
     bts_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -41,6 +44,7 @@ class BTS(HL7Model):
         serialization_alias="BTS.1",
         title="Batch Message Count",
         description="O | Item #00093",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bts_2: Optional[str] = Field(
@@ -53,6 +57,7 @@ class BTS(HL7Model):
         serialization_alias="BTS.2",
         title="Batch Comment",
         description="O | Item #00090",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bts_3: Optional[List[str]] = Field(
@@ -65,6 +70,7 @@ class BTS(HL7Model):
         serialization_alias="BTS.3",
         title="Batch Totals",
         description="O | Item #00095",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("bts_3", mode='before')

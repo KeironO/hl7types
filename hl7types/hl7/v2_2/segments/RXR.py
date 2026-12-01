@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 
-class RXR(HL7Model):
+class RXR(HL7Segment):
     """PHARMACY ROUTE (S4.8.3).
 
     Attributes
@@ -32,6 +32,9 @@ class RXR(HL7Model):
         RXR.4 - Administration Method (CE) NA S4.8.3.4 | 0165 - ADMINISTRATION METHOD
     """
 
+    segment_id = 'RXR'
+    version = '2.2'
+
     rxr_1: CE = Field(
         validation_alias=AliasChoices(
             "rxr_1",
@@ -41,6 +44,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.1",
         title="Route",
         description="R | Item #00309 | Table 0162 - ROUTE OF ADMINISTRATION",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxr_2: Optional[CE] = Field(
@@ -53,6 +57,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.2",
         title="Site",
         description="NA | Item #00310 | Table 0163 - ADMINISTRIVE SITE",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxr_3: Optional[CE] = Field(
@@ -65,6 +70,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.3",
         title="Administration Device",
         description="NA | Item #00311 | Table 0164 - ADMINISTRATION DEVICE",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxr_4: Optional[CE] = Field(
@@ -77,6 +83,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.4",
         title="Administration Method",
         description="NA | Item #00312 | Table 0165 - ADMINISTRATION METHOD",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

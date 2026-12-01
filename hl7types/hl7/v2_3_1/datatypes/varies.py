@@ -8,11 +8,14 @@ Type: Datatype
 from __future__ import annotations
 
 from pydantic import ConfigDict
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class varies(HL7Model):
+class varies(HL7Composite):
     """HL7 v2 varies data type."""
+
+    datatype_id = 'varies'
+    version = '2.3.1'
 
     pass
 

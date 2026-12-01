@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.RXA import RXA
 from ..segments.RXR import RXR
@@ -18,13 +18,27 @@ _RXA = RXA
 _RXR = RXR
 
 
-class PEX_P07_ASSOCIATED_RX_ADMIN(HL7Model):
+class PEX_P07_ASSOCIATED_RX_ADMIN(HL7Group):
     """HL7 v2 PEX_P07.ASSOCIATED_RX_ADMIN group.
 
     Attributes:
         RXA (RXA): Pharmacy administration segment, required
         RXR (Optional[RXR]): Pharmacy route segment, optional
     """
+
+    group_name = 'PEX_P07.ASSOCIATED_RX_ADMIN'
+    version = '2.3'
+    declared_members = (
+        Member('RXA', _RXA, 1, 1, 1, 'segment'),
+        Member('RXR', _RXR, 2, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('RXA', _RXA, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('RXR', _RXR, 2, 0, 1, 'segment')),
+        )),
+    )
 
     RXA: _RXA = Field(
         title="RXA",

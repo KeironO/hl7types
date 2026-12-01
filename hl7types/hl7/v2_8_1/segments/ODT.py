@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 
-class ODT(HL7Model):
+class ODT(HL7Segment):
     """Diet Tray Instructions (S4.8.2).
 
     Attributes
@@ -29,6 +29,9 @@ class ODT(HL7Model):
         ODT.3 - Text Instruction (ST) O S4.8.1.4
     """
 
+    segment_id = 'ODT'
+    version = '2.8.1'
+
     odt_1: CWE = Field(
         validation_alias=AliasChoices(
             "odt_1",
@@ -38,6 +41,7 @@ class ODT(HL7Model):
         serialization_alias="ODT.1",
         title="Tray Type",
         description="R | Item #00273 | Table 0160 - Tray Type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     odt_2: Optional[List[CWE]] = Field(
@@ -50,6 +54,7 @@ class ODT(HL7Model):
         serialization_alias="ODT.2",
         title="Service Period",
         description="O | Item #00270 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 10},
     )
 
     odt_3: Optional[str] = Field(
@@ -62,6 +67,7 @@ class ODT(HL7Model):
         serialization_alias="ODT.3",
         title="Text Instruction",
         description="O | Item #00272",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

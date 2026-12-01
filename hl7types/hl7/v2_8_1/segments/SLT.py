@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.EI import EI
 
 
-class SLT(HL7Model):
+class SLT(HL7Segment):
     """Sterilization Lot (S17.7.2).
 
     Attributes
@@ -35,6 +35,9 @@ class SLT(HL7Model):
         SLT.5 - Bar Code (ST) O S17.7.2.5
     """
 
+    segment_id = 'SLT'
+    version = '2.8.1'
+
     slt_1: Optional[EI] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -45,6 +48,7 @@ class SLT(HL7Model):
         serialization_alias="SLT.1",
         title="Device Number",
         description="O | Item #02094",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     slt_2: Optional[str] = Field(
@@ -57,6 +61,7 @@ class SLT(HL7Model):
         serialization_alias="SLT.2",
         title="Device Name",
         description="O | Item #02280",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     slt_3: Optional[EI] = Field(
@@ -69,6 +74,7 @@ class SLT(HL7Model):
         serialization_alias="SLT.3",
         title="Lot Number",
         description="O | Item #02095",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     slt_4: Optional[EI] = Field(
@@ -81,6 +87,7 @@ class SLT(HL7Model):
         serialization_alias="SLT.4",
         title="Item Identifier",
         description="O | Item #02096",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     slt_5: Optional[str] = Field(
@@ -93,6 +100,7 @@ class SLT(HL7Model):
         serialization_alias="SLT.5",
         title="Bar Code",
         description="O | Item #02097",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

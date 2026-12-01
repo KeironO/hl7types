@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.ACC import ACC
 from ..segments.AL1 import AL1
@@ -55,7 +55,7 @@ _SFT = SFT
 _UAC = UAC
 
 
-class ADT_A16(HL7Model):
+class ADT_A16(HL7Message):
     """ADT/ACK -  Pending discharge (S3.3.1).
 
     Attributes:
@@ -80,6 +80,58 @@ class ADT_A16(HL7Model):
         INSURANCE (Optional[List[ADT_A16_INSURANCE]]): optional
         ACC (Optional[ACC]): Accident, optional
     """
+
+    structure_id = 'ADT_A16'
+    version = '2.6'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('UAC', _UAC, 3, 0, 1, 'segment'),
+        Member('EVN', _EVN, 4, 1, 1, 'segment'),
+        Member('PID', _PID, 5, 1, 1, 'segment'),
+        Member('PD1', _PD1, 6, 0, 1, 'segment'),
+        Member('ARV', _ARV, 7, 0, None, 'segment'),
+        Member('ROL', _ROL, 8, 0, None, 'segment'),
+        Member('NK1', _NK1, 9, 0, None, 'segment'),
+        Member('PV1', _PV1, 10, 1, 1, 'segment'),
+        Member('PV2', _PV2, 11, 0, 1, 'segment'),
+        Member('DB1', _DB1, 12, 0, None, 'segment'),
+        Member('OBX', _OBX, 13, 0, None, 'segment'),
+        Member('AL1', _AL1, 14, 0, None, 'segment'),
+        Member('DG1', _DG1, 15, 0, None, 'segment'),
+        Member('DRG', _DRG, 16, 0, 1, 'segment'),
+        Member('PROCEDURE', _ADT_A16_PROCEDURE, 17, 0, None, 'group'),
+        Member('GT1', _GT1, 18, 0, None, 'segment'),
+        Member('INSURANCE', _ADT_A16_INSURANCE, 19, 0, None, 'group'),
+        Member('ACC', _ACC, 20, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('UAC', _UAC, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('EVN', _EVN, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('PID', _PID, 5, 1, 1, 'segment')),
+            Particle('member', (1, 6), 0, 1, member=Member('PD1', _PD1, 6, 0, 1, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('ARV', _ARV, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('ROL', _ROL, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('NK1', _NK1, 9, 0, None, 'segment')),
+            Particle('member', (1, 10), 1, 1, member=Member('PV1', _PV1, 10, 1, 1, 'segment')),
+            Particle('member', (1, 11), 0, 1, member=Member('PV2', _PV2, 11, 0, 1, 'segment')),
+            Particle('member', (1, 12), 0, None, member=Member('ARV', _ARV, 12, 0, None, 'segment')),
+            Particle('member', (1, 13), 0, None, member=Member('ROL', _ROL, 13, 0, None, 'segment')),
+            Particle('member', (1, 14), 0, None, member=Member('DB1', _DB1, 14, 0, None, 'segment')),
+            Particle('member', (1, 15), 0, None, member=Member('OBX', _OBX, 15, 0, None, 'segment')),
+            Particle('member', (1, 16), 0, None, member=Member('AL1', _AL1, 16, 0, None, 'segment')),
+            Particle('member', (1, 17), 0, None, member=Member('DG1', _DG1, 17, 0, None, 'segment')),
+            Particle('member', (1, 18), 0, 1, member=Member('DRG', _DRG, 18, 0, 1, 'segment')),
+            Particle('member', (1, 19), 0, None, member=Member('PROCEDURE', _ADT_A16_PROCEDURE, 19, 0, None, 'group')),
+            Particle('member', (1, 20), 0, None, member=Member('GT1', _GT1, 20, 0, None, 'segment')),
+            Particle('member', (1, 21), 0, None, member=Member('INSURANCE', _ADT_A16_INSURANCE, 21, 0, None, 'group')),
+            Particle('member', (1, 22), 0, 1, member=Member('ACC', _ACC, 22, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

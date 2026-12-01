@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTI import CTI
 from ..segments.NTE import NTE
@@ -27,7 +27,7 @@ _OUL_R22_OBXTCDSIDNTE_SUPPGRP = OUL_R22_OBXTCDSIDNTE_SUPPGRP
 _OUL_R22_TIMING_QTY = OUL_R22_TIMING_QTY
 
 
-class OUL_R22_ORDER(HL7Model):
+class OUL_R22_ORDER(HL7Group):
     """HL7 v2 OUL_R22.ORDER group.
 
     Attributes:
@@ -38,6 +38,28 @@ class OUL_R22_ORDER(HL7Model):
         OBXTCDSIDNTE_SUPPGRP (Optional[List[OUL_R22_OBXTCDSIDNTE_SUPPGRP]]): optional
         CTI (Optional[List[CTI]]): Clinical Trial Identification, optional
     """
+
+    group_name = 'OUL_R22.ORDER'
+    version = '2.5.1'
+    declared_members = (
+        Member('OBR', _OBR, 1, 1, 1, 'segment'),
+        Member('ORC', _ORC, 2, 0, 1, 'segment'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('TIMING_QTY', _OUL_R22_TIMING_QTY, 4, 0, None, 'group'),
+        Member('OBXTCDSIDNTE_SUPPGRP', _OUL_R22_OBXTCDSIDNTE_SUPPGRP, 5, 0, None, 'group'),
+        Member('CTI', _CTI, 6, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBR', _OBR, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('ORC', _ORC, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('TIMING_QTY', _OUL_R22_TIMING_QTY, 4, 0, None, 'group')),
+            Particle('member', (1, 5), 0, None, member=Member('OBXTCDSIDNTE_SUPPGRP', _OUL_R22_OBXTCDSIDNTE_SUPPGRP, 5, 0, None, 'group')),
+            Particle('member', (1, 6), 0, None, member=Member('CTI', _CTI, 6, 0, None, 'segment')),
+        )),
+    )
 
     OBR: _OBR = Field(
         title="OBR",

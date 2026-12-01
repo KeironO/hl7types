@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTD import CTD
 from ..segments.IVC import IVC
@@ -25,7 +25,7 @@ _NTE = NTE
 _PYE = PYE
 
 
-class EHC_E02_INVOICE_INFORMATION(HL7Model):
+class EHC_E02_INVOICE_INFORMATION(HL7Group):
     """HL7 v2 EHC_E02.INVOICE_INFORMATION group.
 
     Attributes:
@@ -35,6 +35,26 @@ class EHC_E02_INVOICE_INFORMATION(HL7Model):
         NTE (Optional[List[NTE]]): Notes and Comments, optional
         PRODUCT_SERVICE_SECTION (Optional[List[EHC_E02_PRODUCT_SERVICE_SECTION]]): optional
     """
+
+    group_name = 'EHC_E02.INVOICE_INFORMATION'
+    version = '2.7'
+    declared_members = (
+        Member('IVC', _IVC, 1, 0, 1, 'segment'),
+        Member('PYE', _PYE, 2, 0, 1, 'segment'),
+        Member('CTD', _CTD, 3, 0, None, 'segment'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+        Member('PRODUCT_SERVICE_SECTION', _EHC_E02_PRODUCT_SERVICE_SECTION, 5, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('choice', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('IVC', _IVC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('PYE', _PYE, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('CTD', _CTD, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('PRODUCT_SERVICE_SECTION', _EHC_E02_PRODUCT_SERVICE_SECTION, 5, 0, None, 'group')),
+        )),
+    )
 
     IVC: Optional[_IVC] = Field(
         default=None,

@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
 
-class ACC(HL7Model):
+class ACC(HL7Segment):
     """ACCIDENT (S6.4.8).
 
     Attributes
@@ -29,6 +29,9 @@ class ACC(HL7Model):
         ACC.3 - Accident location (ST) NA S6.4.8.3
     """
 
+    segment_id = 'ACC'
+    version = '2.2'
+
     acc_1: Optional[TS] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -39,6 +42,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.1",
         title="Accident date / time",
         description="NA | Item #00527",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_2: Optional[str] = Field(
@@ -51,6 +55,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.2",
         title="Accident code",
         description="NA | Item #00528 | Table 0050 - ACCIDENT CODE | LEN:2",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     acc_3: Optional[str] = Field(
@@ -63,6 +68,7 @@ class ACC(HL7Model):
         serialization_alias="ACC.3",
         title="Accident location",
         description="NA | Item #00529 | LEN:25",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

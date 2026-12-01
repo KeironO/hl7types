@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -23,7 +23,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class BUI(HL7Model):
+class BUI(HL7Segment):
     """Blood Unit Information (S4.17.2).
 
     Attributes
@@ -65,6 +65,9 @@ class BUI(HL7Model):
         BUI.12 - Transport Temperature Units (CNE) R S4.17.2.12 | 0931 - Temperature Units
     """
 
+    segment_id = 'BUI'
+    version = '2.8'
+
     bui_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -75,6 +78,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.1",
         title="Set ID - BUI",
         description="O | Item #03373 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bui_2: EI = Field(
@@ -86,6 +90,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.2",
         title="Blood Unit Identifier",
         description="R | Item #03374",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_3: CWE = Field(
@@ -97,6 +102,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.3",
         title="Blood Unit Type",
         description="R | Item #03375 | Table 0566 - Blood Unit Type",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_4: str = Field(
@@ -108,6 +114,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.4",
         title="Blood Unit Weight",
         description="R | Item #03376",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_5: CNE = Field(
@@ -119,6 +126,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.5",
         title="Weight Units",
         description="R | Item #03377 | Table 0929 - Weight Units",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_6: str = Field(
@@ -130,6 +138,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.6",
         title="Blood Unit Volume",
         description="R | Item #03378",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_7: CNE = Field(
@@ -141,6 +150,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.7",
         title="Volume Units",
         description="R | Item #03379 | Table 0930 - Volume Units",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_8: str = Field(
@@ -152,6 +162,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.8",
         title="Container Catalog Number",
         description="R | Item #03380",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_9: str = Field(
@@ -163,6 +174,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.9",
         title="Container Lot Number",
         description="R | Item #03381",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_10: XON = Field(
@@ -174,6 +186,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.10",
         title="Container Manufacturer",
         description="R | Item #03382",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XON', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_11: NR = Field(
@@ -185,6 +198,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.11",
         title="Transport Temperature",
         description="R | Item #03383",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'NR', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bui_12: CNE = Field(
@@ -196,6 +210,7 @@ class BUI(HL7Model):
         serialization_alias="BUI.12",
         title="Transport Temperature Units",
         description="R | Item #03384 | Table 0931 - Temperature Units",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("bui_1", mode='before')

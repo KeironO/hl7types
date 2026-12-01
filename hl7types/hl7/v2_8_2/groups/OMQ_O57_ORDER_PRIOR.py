@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.CTD import CTD
 from ..segments.NTE import NTE
@@ -29,7 +29,7 @@ _ORC = ORC
 _PRT = PRT
 
 
-class OMQ_O57_ORDER_PRIOR(HL7Model):
+class OMQ_O57_ORDER_PRIOR(HL7Group):
     """HL7 v2 OMQ_O57.ORDER_PRIOR group.
 
     Attributes:
@@ -41,6 +41,31 @@ class OMQ_O57_ORDER_PRIOR(HL7Model):
         CTD (Optional[CTD]): Contact Data, optional
         OBSERVATION_PRIOR (List[OMQ_O57_OBSERVATION_PRIOR]): required
     """
+
+    group_name = 'OMQ_O57.ORDER_PRIOR'
+    version = '2.8.2'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+        Member('OBR', _OBR, 3, 1, 1, 'segment'),
+        Member('TIMING_PRIOR', _OMQ_O57_TIMING_PRIOR, 4, 0, None, 'group'),
+        Member('NTE', _NTE, 5, 0, None, 'segment'),
+        Member('CTD', _CTD, 6, 0, 1, 'segment'),
+        Member('OBSERVATION_PRIOR', _OMQ_O57_OBSERVATION_PRIOR, 7, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('OBR', _OBR, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('TIMING_PRIOR', _OMQ_O57_TIMING_PRIOR, 4, 0, None, 'group')),
+            Particle('member', (1, 5), 0, None, member=Member('NTE', _NTE, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('PRT', _PRT, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, 1, member=Member('CTD', _CTD, 7, 0, 1, 'segment')),
+            Particle('member', (1, 8), 1, None, member=Member('OBSERVATION_PRIOR', _OMQ_O57_OBSERVATION_PRIOR, 8, 1, None, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

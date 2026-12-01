@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class XAD(HL7Model):
+class XAD(HL7Composite):
     """Extended address (S2.8.45).
 
     Attributes
@@ -48,6 +48,9 @@ class XAD(HL7Model):
         XAD.10 (opt) - census tract (IS)
     """
 
+    datatype_id = 'XAD'
+    version = '2.3'
+
     xad_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -57,6 +60,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.1",
         title="street address",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_2: Optional[str] = Field(
@@ -68,6 +72,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.2",
         title="other designation",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_3: Optional[str] = Field(
@@ -79,6 +84,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.3",
         title="city",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_4: Optional[str] = Field(
@@ -90,6 +96,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.4",
         title="state or province",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_5: Optional[str] = Field(
@@ -101,6 +108,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.5",
         title="zip or postal code",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_6: Optional[str] = Field(
@@ -112,6 +120,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.6",
         title="country",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_7: Optional[str] = Field(
@@ -123,6 +132,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.7",
         title="address type",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_8: Optional[str] = Field(
@@ -134,6 +144,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.8",
         title="other geographic designation",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_9: Optional[str] = Field(
@@ -145,6 +156,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.9",
         title="county/parish code",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xad_10: Optional[str] = Field(
@@ -156,6 +168,7 @@ class XAD(HL7Model):
         ),
         serialization_alias="XAD.10",
         title="census tract",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

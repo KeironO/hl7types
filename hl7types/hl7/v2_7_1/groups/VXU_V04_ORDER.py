@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ORC import ORC
 from ..segments.RXA import RXA
@@ -25,7 +25,7 @@ _VXU_V04_OBSERVATION = VXU_V04_OBSERVATION
 _VXU_V04_TIMING = VXU_V04_TIMING
 
 
-class VXU_V04_ORDER(HL7Model):
+class VXU_V04_ORDER(HL7Group):
     """HL7 v2 VXU_V04.ORDER group.
 
     Attributes:
@@ -35,6 +35,26 @@ class VXU_V04_ORDER(HL7Model):
         RXR (Optional[RXR]): Pharmacy/Treatment Route, optional
         OBSERVATION (Optional[List[VXU_V04_OBSERVATION]]): optional
     """
+
+    group_name = 'VXU_V04.ORDER'
+    version = '2.7.1'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _VXU_V04_TIMING, 2, 0, None, 'group'),
+        Member('RXA', _RXA, 3, 1, 1, 'segment'),
+        Member('RXR', _RXR, 4, 0, 1, 'segment'),
+        Member('OBSERVATION', _VXU_V04_OBSERVATION, 5, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _VXU_V04_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 1, 1, member=Member('RXA', _RXA, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('RXR', _RXR, 4, 0, 1, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('OBSERVATION', _VXU_V04_OBSERVATION, 5, 0, None, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

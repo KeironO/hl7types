@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.PAC import PAC
 from ..segments.PRT import PRT
@@ -21,7 +21,7 @@ _PAC = PAC
 _PRT = PRT
 
 
-class OSM_R26_PACKAGE(HL7Model):
+class OSM_R26_PACKAGE(HL7Group):
     """HL7 v2 OSM_R26.PACKAGE group.
 
     Attributes:
@@ -29,6 +29,22 @@ class OSM_R26_PACKAGE(HL7Model):
         PRT (Optional[List[PRT]]): Participation Information, optional
         SPECIMEN (Optional[List[OSM_R26_SPECIMEN]]): optional
     """
+
+    group_name = 'OSM_R26.PACKAGE'
+    version = '2.7.1'
+    declared_members = (
+        Member('PAC', _PAC, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+        Member('SPECIMEN', _OSM_R26_SPECIMEN, 3, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PAC', _PAC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('SPECIMEN', _OSM_R26_SPECIMEN, 3, 0, None, 'group')),
+        )),
+    )
 
     PAC: _PAC = Field(
         title="PAC",

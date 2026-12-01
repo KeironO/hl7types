@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 from ..segments.NTE import NTE
@@ -27,7 +27,7 @@ _SFT = SFT
 _UAC = UAC
 
 
-class OMQ_O57(HL7Model):
+class OMQ_O57(HL7Message):
     """HL7 v2 OMQ_O57 message.
 
     Attributes:
@@ -38,6 +38,28 @@ class OMQ_O57(HL7Model):
         PATIENT (Optional[OMQ_O57_PATIENT]): optional
         ORDER (List[OMQ_O57_ORDER]): required
     """
+
+    structure_id = 'OMQ_O57'
+    version = '2.8.2'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('UAC', _UAC, 3, 0, 1, 'segment'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+        Member('PATIENT', _OMQ_O57_PATIENT, 5, 0, 1, 'group'),
+        Member('ORDER', _OMQ_O57_ORDER, 6, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('UAC', _UAC, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('PATIENT', _OMQ_O57_PATIENT, 5, 0, 1, 'group')),
+            Particle('member', (1, 6), 1, None, member=Member('ORDER', _OMQ_O57_ORDER, 6, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

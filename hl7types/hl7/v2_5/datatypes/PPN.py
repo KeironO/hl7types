@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 from .CWE import CWE
@@ -19,7 +19,7 @@ from .HD import HD
 from .TS import TS
 
 
-class PPN(HL7Model):
+class PPN(HL7Composite):
     """Performing person time stamp (S2.A.55).
 
     Attributes
@@ -97,6 +97,9 @@ class PPN(HL7Model):
         PPN.24 (opt) - Assigning Agency or Department (CWE)
     """
 
+    datatype_id = 'PPN'
+    version = '2.5'
+
     ppn_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -106,6 +109,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.1",
         title="ID Number",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_2: Optional[FN] = Field(
@@ -117,6 +121,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.2",
         title="Family Name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'FN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_3: Optional[str] = Field(
@@ -128,6 +133,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.3",
         title="Given Name",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_4: Optional[str] = Field(
@@ -139,6 +145,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.4",
         title="Second and Further Given Names or Initials Thereof",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_5: Optional[str] = Field(
@@ -150,6 +157,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.5",
         title="Suffix (e.g., JR or III)",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_6: Optional[str] = Field(
@@ -161,6 +169,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.6",
         title="Prefix (e.g., DR)",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_7: Optional[str] = Field(
@@ -172,6 +181,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.7",
         title="Degree (e.g., MD)",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_8: Optional[str] = Field(
@@ -183,6 +193,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.8",
         title="Source Table",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_9: Optional[HD] = Field(
@@ -194,6 +205,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.9",
         title="Assigning Authority",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_10: Optional[str] = Field(
@@ -205,6 +217,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.10",
         title="Name Type Code",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_11: Optional[str] = Field(
@@ -216,6 +229,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.11",
         title="Identifier Check Digit",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_12: Optional[str] = Field(
@@ -227,6 +241,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.12",
         title="Check Digit Scheme",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_13: Optional[str] = Field(
@@ -238,6 +253,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.13",
         title="Identifier Type Code",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_14: Optional[HD] = Field(
@@ -249,6 +265,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.14",
         title="Assigning Facility",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_15: Optional[TS] = Field(
@@ -260,6 +277,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.15",
         title="Date/Time Action Performed",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_16: Optional[str] = Field(
@@ -271,6 +289,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.16",
         title="Name Representation Code",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_17: Optional[CE] = Field(
@@ -282,6 +301,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.17",
         title="Name Context",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_18: Optional[DR] = Field(
@@ -293,6 +313,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.18",
         title="Name Validity Range",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_19: Optional[str] = Field(
@@ -304,6 +325,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.19",
         title="Name Assembly Order",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_20: Optional[TS] = Field(
@@ -315,6 +337,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.20",
         title="Effective Date",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_21: Optional[TS] = Field(
@@ -326,6 +349,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.21",
         title="Expiration Date",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_22: Optional[str] = Field(
@@ -337,6 +361,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.22",
         title="Professional Suffix",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_23: Optional[CWE] = Field(
@@ -348,6 +373,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.23",
         title="Assigning Jurisdiction",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ppn_24: Optional[CWE] = Field(
@@ -359,6 +385,7 @@ class PPN(HL7Model):
         ),
         serialization_alias="PPN.24",
         title="Assigning Agency or Department",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

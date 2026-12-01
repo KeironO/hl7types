@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CQ import CQ
 from ..datatypes.CWE import CWE
@@ -20,7 +20,7 @@ from ..datatypes.CWE import CWE
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class PCR(HL7Model):
+class PCR(HL7Segment):
     """Possible Causal Relationship (S7.12.3).
 
     Attributes
@@ -95,6 +95,9 @@ class PCR(HL7Model):
         PCR.23 - Indirect Exposure Mechanism (ID) O rep S7.12.3.23 | 0253 - Indirect Exposure Mechanism
     """
 
+    segment_id = 'PCR'
+    version = '2.7.1'
+
     pcr_1: CWE = Field(
         validation_alias=AliasChoices(
             "pcr_1",
@@ -104,6 +107,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.1",
         title="Implicated Product",
         description="R | Item #01098 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pcr_2: Optional[str] = Field(
@@ -116,6 +120,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.2",
         title="Generic Product",
         description="O | Item #01099 | Table 0249 - Generic Product",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_3: Optional[CWE] = Field(
@@ -128,6 +133,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.3",
         title="Product Class",
         description="O | Item #01100 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_4: Optional[CQ] = Field(
@@ -140,6 +146,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.4",
         title="Total Duration Of Therapy",
         description="O | Item #01101",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_5: Optional[str] = Field(
@@ -152,6 +159,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.5",
         title="Product Manufacture Date",
         description="O | Item #01102",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_6: Optional[str] = Field(
@@ -164,6 +172,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.6",
         title="Product Expiration Date",
         description="O | Item #01103",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_7: Optional[str] = Field(
@@ -176,6 +185,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.7",
         title="Product Implantation Date",
         description="O | Item #01104",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_8: Optional[str] = Field(
@@ -188,6 +198,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.8",
         title="Product Explantation Date",
         description="O | Item #01105",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_9: Optional[CWE] = Field(
@@ -200,6 +211,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.9",
         title="Single Use Device",
         description="O | Item #01106 | Table 0244 - Single Use Device",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_10: Optional[CWE] = Field(
@@ -212,6 +224,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.10",
         title="Indication For Product Use",
         description="O | Item #01107 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_11: Optional[CWE] = Field(
@@ -224,6 +237,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.11",
         title="Product Problem",
         description="O | Item #01108 | Table 0245 - Product Problem",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_12: Optional[List[str]] = Field(
@@ -236,6 +250,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.12",
         title="Product Serial/Lot Number",
         description="O | Item #01109",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 3},
     )
 
     pcr_13: Optional[CWE] = Field(
@@ -250,6 +265,7 @@ class PCR(HL7Model):
         description=(
             "O | Item #01110 | Table 0246 - Product Available for Inspection"
         ),
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_14: Optional[CWE] = Field(
@@ -262,6 +278,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.14",
         title="Product Evaluation Performed",
         description="O | Item #01111 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_15: Optional[CWE] = Field(
@@ -274,6 +291,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.15",
         title="Product Evaluation Status",
         description="O | Item #01112 | Table 0247 - Status of Evaluation",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_16: Optional[CWE] = Field(
@@ -286,6 +304,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.16",
         title="Product Evaluation Results",
         description="O | Item #01113 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_17: Optional[str] = Field(
@@ -298,6 +317,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.17",
         title="Evaluated Product Source",
         description="O | Item #01114 | Table 0248 - Product Source | LEN:1",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_18: Optional[str] = Field(
@@ -310,6 +330,7 @@ class PCR(HL7Model):
         serialization_alias="PCR.18",
         title="Date Product Returned To Manufacturer",
         description="O | Item #01115",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_19: Optional[str] = Field(
@@ -325,6 +346,7 @@ class PCR(HL7Model):
             "O | Item #01116 | Table 0242 - Primary Observer's Qualification | "
             "LEN:1"
         ),
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_20: Optional[str] = Field(
@@ -339,6 +361,7 @@ class PCR(HL7Model):
         description=(
             "O | Item #01117 | Table 0250 - Relatedness Assessment | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pcr_21: Optional[List[str]] = Field(
@@ -354,6 +377,7 @@ class PCR(HL7Model):
             "O | Item #01118 | Table 0251 - Action Taken in Response to the Event "
             "| LEN:2"
         ),
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 6},
     )
 
     pcr_22: Optional[List[str]] = Field(
@@ -368,6 +392,7 @@ class PCR(HL7Model):
         description=(
             "O | Item #01119 | Table 0252 - Causality Observations | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 6},
     )
 
     pcr_23: Optional[List[str]] = Field(
@@ -382,6 +407,7 @@ class PCR(HL7Model):
         description=(
             "O | Item #01120 | Table 0253 - Indirect Exposure Mechanism | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 3},
     )
 
     @field_validator("pcr_5", "pcr_6", "pcr_7", "pcr_8", "pcr_18", mode='before')

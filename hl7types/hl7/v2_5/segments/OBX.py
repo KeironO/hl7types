@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.EI import EI
@@ -22,7 +22,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OBX(HL7Model):
+class OBX(HL7Segment):
     """Observation/Result (S7.4.2).
 
     Attributes
@@ -85,6 +85,9 @@ class OBX(HL7Model):
         OBX.19 - Date/Time of the Analysis (TS) O S7.4.2.19
     """
 
+    segment_id = 'OBX'
+    version = '2.5'
+
     obx_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -95,6 +98,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.1",
         title="Set ID - OBX",
         description="O | Item #00569 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_2: Optional[str] = Field(
@@ -107,6 +111,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.2",
         title="Value Type",
         description="C | Item #00570 | Table 0125 - Value type | LEN:2",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_3: CE = Field(
@@ -118,6 +123,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.3",
         title="Observation Identifier",
         description="R | Item #00571",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     obx_4: Optional[str] = Field(
@@ -130,6 +136,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.4",
         title="Observation Sub-ID",
         description="C | Item #00572 | LEN:20",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_5: Optional[List[str]] = Field(
@@ -142,6 +149,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.5",
         title="Observation Value",
         description="C | Item #00573",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'var', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obx_6: Optional[CE] = Field(
@@ -154,6 +162,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.6",
         title="Units",
         description="O | Item #00574",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_7: Optional[str] = Field(
@@ -166,6 +175,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.7",
         title="References Range",
         description="O | Item #00575 | LEN:60",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_8: Optional[List[str]] = Field(
@@ -178,6 +188,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.8",
         title="Abnormal Flags",
         description="O | Item #00576 | Table 0078 - Abnormal flags | LEN:5",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obx_9: Optional[str] = Field(
@@ -190,6 +201,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.9",
         title="Probability",
         description="O | Item #00577 | LEN:5",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_10: Optional[List[str]] = Field(
@@ -204,6 +216,7 @@ class OBX(HL7Model):
         description=(
             "O | Item #00578 | Table 0080 - Nature of Abnormal Testing | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obx_11: str = Field(
@@ -218,6 +231,7 @@ class OBX(HL7Model):
             "R | Item #00579 | Table 0085 - Observation result status codes "
             "interpretation | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     obx_12: Optional[TS] = Field(
@@ -230,6 +244,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.12",
         title="Effective Date of Reference Range",
         description="O | Item #00580",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_13: Optional[str] = Field(
@@ -242,6 +257,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.13",
         title="User Defined Access Checks",
         description="O | Item #00581 | LEN:20",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_14: Optional[TS] = Field(
@@ -254,6 +270,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.14",
         title="Date/Time of the Observation",
         description="O | Item #00582",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_15: Optional[CE] = Field(
@@ -266,6 +283,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.15",
         title="Producer's ID",
         description="O | Item #00583",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     obx_16: Optional[List[XCN]] = Field(
@@ -278,6 +296,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.16",
         title="Responsible Observer",
         description="O | Item #00584",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obx_17: Optional[List[CE]] = Field(
@@ -290,6 +309,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.17",
         title="Observation Method",
         description="O | Item #00936",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obx_18: Optional[List[EI]] = Field(
@@ -302,6 +322,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.18",
         title="Equipment Instance Identifier",
         description="O | Item #01479",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     obx_19: Optional[TS] = Field(
@@ -314,6 +335,7 @@ class OBX(HL7Model):
         serialization_alias="OBX.19",
         title="Date/Time of the Analysis",
         description="O | Item #01480",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("obx_1", mode='before')

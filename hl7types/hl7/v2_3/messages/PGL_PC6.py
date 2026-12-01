@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 from ..segments.PID import PID
@@ -23,7 +23,7 @@ _PGL_PC6_PATIENT_VISIT = PGL_PC6_PATIENT_VISIT
 _PID = PID
 
 
-class PGL_PC6(HL7Model):
+class PGL_PC6(HL7Message):
     """PGL - PC/Goal Add.
 
     Attributes:
@@ -32,6 +32,24 @@ class PGL_PC6(HL7Model):
         PATIENT_VISIT (Optional[PGL_PC6_PATIENT_VISIT]): optional
         GOAL (List[PGL_PC6_GOAL]): required
     """
+
+    structure_id = 'PGL_PC6'
+    version = '2.3'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('PID', _PID, 2, 1, 1, 'segment'),
+        Member('PATIENT_VISIT', _PGL_PC6_PATIENT_VISIT, 3, 0, 1, 'group'),
+        Member('GOAL', _PGL_PC6_GOAL, 4, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('PID', _PID, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('PATIENT_VISIT', _PGL_PC6_PATIENT_VISIT, 3, 0, 1, 'group')),
+            Particle('member', (1, 4), 1, None, member=Member('GOAL', _PGL_PC6_GOAL, 4, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

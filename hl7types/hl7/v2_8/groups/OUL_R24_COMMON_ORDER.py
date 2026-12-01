@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ORC import ORC
 from ..segments.PRT import PRT
@@ -21,7 +21,7 @@ _OUL_R24_ORDER_DOCUMENT = OUL_R24_ORDER_DOCUMENT
 _PRT = PRT
 
 
-class OUL_R24_COMMON_ORDER(HL7Model):
+class OUL_R24_COMMON_ORDER(HL7Group):
     """HL7 v2 OUL_R24.COMMON_ORDER group.
 
     Attributes:
@@ -29,6 +29,22 @@ class OUL_R24_COMMON_ORDER(HL7Model):
         PRT (Optional[List[PRT]]): Participation Information, optional
         ORDER_DOCUMENT (Optional[OUL_R24_ORDER_DOCUMENT]): optional
     """
+
+    group_name = 'OUL_R24.COMMON_ORDER'
+    version = '2.8'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+        Member('ORDER_DOCUMENT', _OUL_R24_ORDER_DOCUMENT, 3, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('ORDER_DOCUMENT', _OUL_R24_ORDER_DOCUMENT, 3, 0, 1, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 from .MOP import MOP
 
 
-class PTA(HL7Model):
+class PTA(HL7Composite):
     """Policy type and amount (S2.A.58).
 
     Attributes
@@ -30,6 +30,9 @@ class PTA(HL7Model):
         PTA.4 (req) - Money or Percentage (MOP)
     """
 
+    datatype_id = 'PTA'
+    version = '2.7'
+
     pta_1: CWE = Field(
         validation_alias=AliasChoices(
             "pta_1",
@@ -38,6 +41,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.1",
         title="Policy Type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pta_2: Optional[CWE] = Field(
@@ -49,6 +53,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.2",
         title="Amount Class",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pta_4: MOP = Field(
@@ -59,6 +64,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.4",
         title="Money or Percentage",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'MOP', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

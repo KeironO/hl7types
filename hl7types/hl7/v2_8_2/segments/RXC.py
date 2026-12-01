@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RXC(HL7Model):
+class RXC(HL7Segment):
     """Pharmacy/Treatment Component Order (S4.A.3).
 
     Attributes
@@ -57,6 +57,9 @@ class RXC(HL7Model):
         RXC.11 - Dispense Units (CWE) C S4.A.3.11 | 9999 - no table for CE
     """
 
+    segment_id = 'RXC'
+    version = '2.8.2'
+
     rxc_1: str = Field(
         validation_alias=AliasChoices(
             "rxc_1",
@@ -66,6 +69,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.1",
         title="RX Component Type",
         description="R | Item #00313 | Table 0166 - RX Component Type | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_2: CWE = Field(
@@ -77,6 +81,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.2",
         title="Component Code",
         description="R | Item #00314 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_3: str = Field(
@@ -88,6 +93,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.3",
         title="Component Amount",
         description="R | Item #00315",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_4: CWE = Field(
@@ -99,6 +105,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.4",
         title="Component Units",
         description="R | Item #00316 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_5: Optional[str] = Field(
@@ -111,6 +118,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.5",
         title="Component Strength",
         description="O | Item #01124",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxc_6: Optional[CWE] = Field(
@@ -123,6 +131,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.6",
         title="Component Strength Units",
         description="O | Item #01125 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxc_7: Optional[List[CWE]] = Field(
@@ -135,6 +144,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.7",
         title="Supplementary Code",
         description="O | Item #01476 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxc_8: Optional[str] = Field(
@@ -147,6 +157,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.8",
         title="Component Drug Strength Volume",
         description="O | Item #01671",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxc_9: Optional[CWE] = Field(
@@ -159,6 +170,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.9",
         title="Component Drug Strength Volume Units",
         description="O | Item #01672 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxc_10: Optional[str] = Field(
@@ -171,6 +183,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.10",
         title="Dispense Amount",
         description="C | Item #03314",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxc_11: Optional[CWE] = Field(
@@ -183,6 +196,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.11",
         title="Dispense Units",
         description="C | Item #03315 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rxc_3", "rxc_5", "rxc_8", "rxc_10", mode='before')

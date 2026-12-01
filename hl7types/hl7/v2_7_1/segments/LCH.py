@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
 from ..datatypes.PL import PL
 
 
-class LCH(HL7Model):
+class LCH(HL7Segment):
     """Location Characteristic (S8.9.3).
 
     Attributes
@@ -37,6 +37,9 @@ class LCH(HL7Model):
         LCH.5 - Location Characteristic Value - LCH (CWE) R S8.9.3.5 | 0136 - Yes/no Indicator
     """
 
+    segment_id = 'LCH'
+    version = '2.7.1'
+
     lch_1: PL = Field(
         validation_alias=AliasChoices(
             "lch_1",
@@ -46,6 +49,7 @@ class LCH(HL7Model):
         serialization_alias="LCH.1",
         title="Primary Key Value - LCH",
         description="R | Item #01305",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'PL', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     lch_2: Optional[str] = Field(
@@ -60,6 +64,7 @@ class LCH(HL7Model):
         description=(
             "O | Item #00763 | Table 0206 - Segment action code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     lch_3: Optional[EI] = Field(
@@ -72,6 +77,7 @@ class LCH(HL7Model):
         serialization_alias="LCH.3",
         title="Segment Unique Key",
         description="O | Item #00764",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     lch_4: CWE = Field(
@@ -83,6 +89,7 @@ class LCH(HL7Model):
         serialization_alias="LCH.4",
         title="Location Characteristic ID",
         description="R | Item #01295 | Table 0324 - Location Characteristic ID",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     lch_5: CWE = Field(
@@ -94,6 +101,7 @@ class LCH(HL7Model):
         serialization_alias="LCH.5",
         title="Location Characteristic Value - LCH",
         description="R | Item #01294 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

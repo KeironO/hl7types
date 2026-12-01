@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.RXA import RXA
 from ..segments.RXR import RXR
@@ -21,7 +21,7 @@ _RXA = RXA
 _RXR = RXR
 
 
-class RAS_O17_ADMINISTRATION(HL7Model):
+class RAS_O17_ADMINISTRATION(HL7Group):
     """HL7 v2 RAS_O17.ADMINISTRATION group.
 
     Attributes:
@@ -29,6 +29,22 @@ class RAS_O17_ADMINISTRATION(HL7Model):
         RXR (RXR): Pharmacy/Treatment Route, required
         OBSERVATION (Optional[List[RAS_O17_OBSERVATION]]): optional
     """
+
+    group_name = 'RAS_O17.ADMINISTRATION'
+    version = '2.5'
+    declared_members = (
+        Member('RXA', _RXA, 1, 1, None, 'segment'),
+        Member('RXR', _RXR, 2, 1, 1, 'segment'),
+        Member('OBSERVATION', _RAS_O17_OBSERVATION, 3, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, None, member=Member('RXA', _RXA, 1, 1, None, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('RXR', _RXR, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('OBSERVATION', _RAS_O17_OBSERVATION, 3, 0, None, 'group')),
+        )),
+    )
 
     RXA: List[_RXA] = Field(
         min_length=1,

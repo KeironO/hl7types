@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class FTS(HL7Model):
+class FTS(HL7Segment):
     """File Trailer (S2.14.7).
 
     Attributes
@@ -28,6 +28,9 @@ class FTS(HL7Model):
         FTS.2 - File Trailer Comment (ST) O S2.14.7.2
     """
 
+    segment_id = 'FTS'
+    version = '2.8.1'
+
     fts_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -38,6 +41,7 @@ class FTS(HL7Model):
         serialization_alias="FTS.1",
         title="File Batch Count",
         description="O | Item #00079",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     fts_2: Optional[str] = Field(
@@ -50,6 +54,7 @@ class FTS(HL7Model):
         serialization_alias="FTS.2",
         title="File Trailer Comment",
         description="O | Item #00080",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("fts_1", mode='before')

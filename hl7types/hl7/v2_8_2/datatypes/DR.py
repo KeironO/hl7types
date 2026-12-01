@@ -11,13 +11,13 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class DR(HL7Model):
+class DR(HL7Composite):
     """Date/time range (S2.A.20).
 
     Attributes
@@ -29,6 +29,9 @@ class DR(HL7Model):
         DR.2 (opt) - Range End Date/Time (DTM)
     """
 
+    datatype_id = 'DR'
+    version = '2.8.2'
+
     dr_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -38,6 +41,7 @@ class DR(HL7Model):
         ),
         serialization_alias="DR.1",
         title="Range Start Date/Time",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dr_2: Optional[str] = Field(
@@ -49,6 +53,7 @@ class DR(HL7Model):
         ),
         serialization_alias="DR.2",
         title="Range End Date/Time",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("dr_1", "dr_2", mode='before')

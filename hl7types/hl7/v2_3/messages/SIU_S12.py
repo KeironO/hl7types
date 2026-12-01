@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MSH import MSH
 from ..segments.NTE import NTE
@@ -25,7 +25,7 @@ _SIU_S12_PATIENT = SIU_S12_PATIENT
 _SIU_S12_RESOURCES = SIU_S12_RESOURCES
 
 
-class SIU_S12(HL7Model):
+class SIU_S12(HL7Message):
     """SIU/ACK - Notification of new appointment booking.
 
     Attributes:
@@ -35,6 +35,26 @@ class SIU_S12(HL7Model):
         PATIENT (Optional[List[SIU_S12_PATIENT]]): optional
         RESOURCES (List[SIU_S12_RESOURCES]): required
     """
+
+    structure_id = 'SIU_S12'
+    version = '2.3'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SCH', _SCH, 2, 1, 1, 'segment'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('PATIENT', _SIU_S12_PATIENT, 4, 0, None, 'group'),
+        Member('RESOURCES', _SIU_S12_RESOURCES, 5, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('SCH', _SCH, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('PATIENT', _SIU_S12_PATIENT, 4, 0, None, 'group')),
+            Particle('member', (1, 5), 1, None, member=Member('RESOURCES', _SIU_S12_RESOURCES, 5, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

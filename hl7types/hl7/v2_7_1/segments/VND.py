@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.EI import EI
@@ -19,7 +19,7 @@ from ..datatypes.EI import EI
 _RE_SI = re.compile(r'\d*')
 
 
-class VND(HL7Model):
+class VND(HL7Segment):
     """Purchasing Vendor (S17.4.4).
 
     Attributes
@@ -40,6 +40,9 @@ class VND(HL7Model):
         VND.5 - Primary Vendor Indicator (CNE) O S17.4.4.5 | 0532 - Expanded Yes/no Indicator
     """
 
+    segment_id = 'VND'
+    version = '2.7.1'
+
     vnd_1: str = Field(
         validation_alias=AliasChoices(
             "vnd_1",
@@ -49,6 +52,7 @@ class VND(HL7Model):
         serialization_alias="VND.1",
         title="Set Id - VND",
         description="R | Item #02217 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     vnd_2: EI = Field(
@@ -60,6 +64,7 @@ class VND(HL7Model):
         serialization_alias="VND.2",
         title="Vendor Identifier",
         description="R | Item #02218",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     vnd_3: Optional[str] = Field(
@@ -72,6 +77,7 @@ class VND(HL7Model):
         serialization_alias="VND.3",
         title="Vendor Name",
         description="O | Item #02276",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     vnd_4: Optional[EI] = Field(
@@ -84,6 +90,7 @@ class VND(HL7Model):
         serialization_alias="VND.4",
         title="Vendor Catalog Number",
         description="O | Item #02219",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     vnd_5: Optional[CNE] = Field(
@@ -96,6 +103,7 @@ class VND(HL7Model):
         serialization_alias="VND.5",
         title="Primary Vendor Indicator",
         description="O | Item #02220 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("vnd_1", mode='before')

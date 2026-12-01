@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .HD import HD
 
 
-class ED(HL7Model):
+class ED(HL7Composite):
     """Encapsulated data (S2.8.14).
 
     Attributes
@@ -35,6 +35,9 @@ class ED(HL7Model):
         ED.5 (opt) - data (ST)
     """
 
+    datatype_id = 'ED'
+    version = '2.3'
+
     ed_1: Optional[HD] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -44,6 +47,7 @@ class ED(HL7Model):
         ),
         serialization_alias="ED.1",
         title="source application",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ed_2: Optional[str] = Field(
@@ -55,6 +59,7 @@ class ED(HL7Model):
         ),
         serialization_alias="ED.2",
         title="type of data",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ed_3: Optional[str] = Field(
@@ -66,6 +71,7 @@ class ED(HL7Model):
         ),
         serialization_alias="ED.3",
         title="data",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ed_4: Optional[str] = Field(
@@ -77,6 +83,7 @@ class ED(HL7Model):
         ),
         serialization_alias="ED.4",
         title="encoding",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ed_5: Optional[str] = Field(
@@ -88,6 +95,7 @@ class ED(HL7Model):
         ),
         serialization_alias="ED.5",
         title="data",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

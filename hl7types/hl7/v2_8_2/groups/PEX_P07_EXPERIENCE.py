@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.PES import PES
 
@@ -19,13 +19,27 @@ _PES = PES
 _PEX_P07_PEX_OBSERVATION = PEX_P07_PEX_OBSERVATION
 
 
-class PEX_P07_EXPERIENCE(HL7Model):
+class PEX_P07_EXPERIENCE(HL7Group):
     """HL7 v2 PEX_P07.EXPERIENCE group.
 
     Attributes:
         PES (PES): Product Experience Sender, required
         PEX_OBSERVATION (List[PEX_P07_PEX_OBSERVATION]): required
     """
+
+    group_name = 'PEX_P07.EXPERIENCE'
+    version = '2.8.2'
+    declared_members = (
+        Member('PES', _PES, 1, 1, 1, 'segment'),
+        Member('PEX_OBSERVATION', _PEX_P07_PEX_OBSERVATION, 2, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PES', _PES, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, None, member=Member('PEX_OBSERVATION', _PEX_P07_PEX_OBSERVATION, 2, 1, None, 'group')),
+        )),
+    )
 
     PES: _PES = Field(
         title="PES",

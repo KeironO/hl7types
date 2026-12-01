@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.AL1 import AL1
 from ..segments.ARV import ARV
@@ -31,7 +31,7 @@ _OMP_O09_PATIENT_VISIT = OMP_O09_PATIENT_VISIT
 _PID = PID
 
 
-class OMP_O09_PATIENT(HL7Model):
+class OMP_O09_PATIENT(HL7Group):
     """HL7 v2 OMP_O09.PATIENT group.
 
     Attributes:
@@ -44,6 +44,32 @@ class OMP_O09_PATIENT(HL7Model):
         GT1 (Optional[GT1]): Guarantor, optional
         AL1 (Optional[List[AL1]]): Patient Allergy Information, optional
     """
+
+    group_name = 'OMP_O09.PATIENT'
+    version = '2.8'
+    declared_members = (
+        Member('PID', _PID, 1, 1, 1, 'segment'),
+        Member('ADDITIONAL_DEMOGRAPHICS', _OMP_O09_ADDITIONAL_DEMOGRAPHICS, 2, 0, 1, 'group'),
+        Member('NTE', _NTE, 3, 0, None, 'segment'),
+        Member('ARV', _ARV, 4, 0, None, 'segment'),
+        Member('PATIENT_VISIT', _OMP_O09_PATIENT_VISIT, 5, 0, 1, 'group'),
+        Member('INSURANCE', _OMP_O09_INSURANCE, 6, 0, None, 'group'),
+        Member('GT1', _GT1, 7, 0, 1, 'segment'),
+        Member('AL1', _AL1, 8, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PID', _PID, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('ADDITIONAL_DEMOGRAPHICS', _OMP_O09_ADDITIONAL_DEMOGRAPHICS, 2, 0, 1, 'group')),
+            Particle('member', (1, 3), 0, None, member=Member('NTE', _NTE, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('ARV', _ARV, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('PATIENT_VISIT', _OMP_O09_PATIENT_VISIT, 5, 0, 1, 'group')),
+            Particle('member', (1, 6), 0, None, member=Member('INSURANCE', _OMP_O09_INSURANCE, 6, 0, None, 'group')),
+            Particle('member', (1, 7), 0, 1, member=Member('GT1', _GT1, 7, 0, 1, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('AL1', _AL1, 8, 0, None, 'segment')),
+        )),
+    )
 
     PID: _PID = Field(
         title="PID",

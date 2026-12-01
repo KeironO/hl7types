@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -29,7 +29,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class ORC(HL7Model):
+class ORC(HL7Segment):
     """Common Order (S4.5.1).
 
     Attributes
@@ -134,6 +134,9 @@ class ORC(HL7Model):
         ORC.34 - Order Workflow Profile (CWE) O rep S4.5.1.34 | 0934 - Order Workflow Profile
     """
 
+    segment_id = 'ORC'
+    version = '2.8'
+
     orc_1: str = Field(
         validation_alias=AliasChoices(
             "orc_1",
@@ -145,6 +148,7 @@ class ORC(HL7Model):
         description=(
             "R | Item #00215 | Table 0119 - Order Control Codes | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     orc_2: Optional[EI] = Field(
@@ -157,6 +161,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.2",
         title="Placer Order Number",
         description="C | Item #00216",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_3: Optional[EI] = Field(
@@ -169,6 +174,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.3",
         title="Filler Order Number",
         description="C | Item #00217",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_4: Optional[EIP] = Field(
@@ -181,6 +187,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.4",
         title="Placer Group Number",
         description="O | Item #00218",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EIP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_5: Optional[str] = Field(
@@ -193,6 +200,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.5",
         title="Order Status",
         description="O | Item #00219 | Table 0038 - Order status | LEN:2",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_6: Optional[str] = Field(
@@ -205,6 +213,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.6",
         title="Response Flag",
         description="O | Item #00220 | Table 0121 - Response Flag | LEN:1",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_8: Optional[EIP] = Field(
@@ -217,6 +226,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.8",
         title="Parent Order",
         description="O | Item #00222",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'EIP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_9: Optional[str] = Field(
@@ -229,6 +239,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.9",
         title="Date/Time of Transaction",
         description="O | Item #00223",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_10: Optional[List[XCN]] = Field(
@@ -241,6 +252,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.10",
         title="Entered By",
         description="O | Item #00224",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_11: Optional[List[XCN]] = Field(
@@ -253,6 +265,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.11",
         title="Verified By",
         description="O | Item #00225",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_12: Optional[List[XCN]] = Field(
@@ -265,6 +278,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.12",
         title="Ordering Provider",
         description="O | Item #00226",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_13: Optional[PL] = Field(
@@ -277,6 +291,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.13",
         title="Enterer's Location",
         description="O | Item #00227",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_14: Optional[List[XTN]] = Field(
@@ -289,6 +304,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.14",
         title="Call Back Phone Number",
         description="O | Item #00228",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 2},
     )
 
     orc_15: Optional[str] = Field(
@@ -301,6 +317,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.15",
         title="Order Effective Date/Time",
         description="O | Item #00229",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_16: Optional[CWE] = Field(
@@ -313,6 +330,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.16",
         title="Order Control Code Reason",
         description="O | Item #00230 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_17: Optional[CWE] = Field(
@@ -325,6 +343,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.17",
         title="Entering Organization",
         description="O | Item #00231 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_18: Optional[CWE] = Field(
@@ -337,6 +356,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.18",
         title="Entering Device",
         description="O | Item #00232 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_19: Optional[List[XCN]] = Field(
@@ -349,6 +369,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.19",
         title="Action By",
         description="O | Item #00233",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_20: Optional[CWE] = Field(
@@ -363,6 +384,7 @@ class ORC(HL7Model):
         description=(
             "O | Item #01310 | Table 0339 - Advanced Beneficiary Notice Code"
         ),
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_21: Optional[List[XON]] = Field(
@@ -375,6 +397,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.21",
         title="Ordering Facility Name",
         description="O | Item #01311",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_22: Optional[List[XAD]] = Field(
@@ -387,6 +410,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.22",
         title="Ordering Facility Address",
         description="O | Item #01312",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_23: Optional[List[XTN]] = Field(
@@ -399,6 +423,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.23",
         title="Ordering Facility Phone Number",
         description="O | Item #01313",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_24: Optional[List[XAD]] = Field(
@@ -411,6 +436,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.24",
         title="Ordering Provider Address",
         description="O | Item #01314",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_25: Optional[CWE] = Field(
@@ -423,6 +449,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.25",
         title="Order Status Modifier",
         description="O | Item #01473 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_26: Optional[CWE] = Field(
@@ -438,6 +465,7 @@ class ORC(HL7Model):
             "C | Item #01641 | Table 0552 - Advanced Beneficiary Notice Override "
             "Reason"
         ),
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_27: Optional[str] = Field(
@@ -450,6 +478,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.27",
         title="Filler's Expected Availability Date/Time",
         description="O | Item #01642",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_28: Optional[CWE] = Field(
@@ -462,6 +491,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.28",
         title="Confidentiality Code",
         description="O | Item #00615 | Table 0177 - Confidentiality Code",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_29: Optional[CWE] = Field(
@@ -474,6 +504,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.29",
         title="Order Type",
         description="O | Item #01643 | Table 0482 - Order Type",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_30: Optional[CNE] = Field(
@@ -486,6 +517,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.30",
         title="Enterer Authorization Mode",
         description="O | Item #01644 | Table 0483 - Authorization Mode",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_31: Optional[CWE] = Field(
@@ -498,6 +530,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.31",
         title="Parent Universal Service Identifier",
         description="O | Item #02287",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_32: Optional[str] = Field(
@@ -510,6 +543,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.32",
         title="Advanced Beneficiary Notice Date",
         description="O | Item #02301",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     orc_33: Optional[List[CX]] = Field(
@@ -522,6 +556,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.33",
         title="Alternate Placer Order Number",
         description="O | Item #03300",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     orc_34: Optional[List[CWE]] = Field(
@@ -534,6 +569,7 @@ class ORC(HL7Model):
         serialization_alias="ORC.34",
         title="Order Workflow Profile",
         description="O | Item #03387 | Table 0934 - Order Workflow Profile",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("orc_9", "orc_15", "orc_27", mode='before')

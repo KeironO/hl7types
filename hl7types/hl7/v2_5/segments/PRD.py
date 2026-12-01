@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.PL import PL
@@ -20,7 +20,7 @@ from ..datatypes.XPN import XPN
 from ..datatypes.XTN import XTN
 
 
-class PRD(HL7Model):
+class PRD(HL7Segment):
     """Provider Data (S11.6.3).
 
     Attributes
@@ -53,6 +53,9 @@ class PRD(HL7Model):
         PRD.9 - Effective End Date of Provider Role (TS) O S11.6.3.9
     """
 
+    segment_id = 'PRD'
+    version = '2.5'
+
     prd_1: List[CE] = Field(
         min_length=1,
         validation_alias=AliasChoices(
@@ -63,6 +66,7 @@ class PRD(HL7Model):
         serialization_alias="PRD.1",
         title="Provider Role",
         description="R | Item #01155 | Table 0286 - Provider role",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     prd_2: Optional[List[XPN]] = Field(
@@ -75,6 +79,7 @@ class PRD(HL7Model):
         serialization_alias="PRD.2",
         title="Provider Name",
         description="O | Item #01156",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'XPN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prd_3: Optional[List[XAD]] = Field(
@@ -87,6 +92,7 @@ class PRD(HL7Model):
         serialization_alias="PRD.3",
         title="Provider Address",
         description="O | Item #01157",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prd_4: Optional[PL] = Field(
@@ -99,6 +105,7 @@ class PRD(HL7Model):
         serialization_alias="PRD.4",
         title="Provider Location",
         description="O | Item #01158",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prd_5: Optional[List[XTN]] = Field(
@@ -111,6 +118,7 @@ class PRD(HL7Model):
         serialization_alias="PRD.5",
         title="Provider Communication Information",
         description="O | Item #01159",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prd_6: Optional[CE] = Field(
@@ -125,6 +133,7 @@ class PRD(HL7Model):
         description=(
             "O | Item #00684 | Table 0185 - Preferred method of contact"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prd_7: Optional[List[PLN]] = Field(
@@ -137,6 +146,7 @@ class PRD(HL7Model):
         serialization_alias="PRD.7",
         title="Provider Identifiers",
         description="O | Item #01162",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'PLN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prd_8: Optional[TS] = Field(
@@ -149,6 +159,7 @@ class PRD(HL7Model):
         serialization_alias="PRD.8",
         title="Effective Start Date of Provider Role",
         description="O | Item #01163",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prd_9: Optional[TS] = Field(
@@ -161,6 +172,7 @@ class PRD(HL7Model):
         serialization_alias="PRD.9",
         title="Effective End Date of Provider Role",
         description="O | Item #01164",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

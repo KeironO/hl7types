@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.EI import EI
@@ -21,7 +21,7 @@ from ..datatypes.SPS import SPS
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class TCC(HL7Model):
+class TCC(HL7Segment):
     """Test Code Configuration (S13.4.9).
 
     Attributes
@@ -69,6 +69,9 @@ class TCC(HL7Model):
         TCC.14 - Processing Type (CE) O S13.4.9.14 | 0388 - Processing type
     """
 
+    segment_id = 'TCC'
+    version = '2.5.1'
+
     tcc_1: CE = Field(
         validation_alias=AliasChoices(
             "tcc_1",
@@ -78,6 +81,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.1",
         title="Universal Service Identifier",
         description="R | Item #00238",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     tcc_2: EI = Field(
@@ -89,6 +93,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.2",
         title="Test Application Identifier",
         description="R | Item #01408",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     tcc_3: Optional[SPS] = Field(
@@ -101,6 +106,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.3",
         title="Specimen Source",
         description="O | Item #00249",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'SPS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_4: Optional[SN] = Field(
@@ -113,6 +119,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.4",
         title="Auto-Dilution Factor Default",
         description="O | Item #01410",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_5: Optional[SN] = Field(
@@ -125,6 +132,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.5",
         title="Rerun Dilution Factor Default",
         description="O | Item #01411",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_6: Optional[SN] = Field(
@@ -137,6 +145,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.6",
         title="Pre-Dilution Factor Default",
         description="O | Item #01412",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_7: Optional[SN] = Field(
@@ -149,6 +158,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.7",
         title="Endogenous Content of Pre-Dilution Diluent",
         description="O | Item #01413",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_8: Optional[str] = Field(
@@ -161,6 +171,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.8",
         title="Inventory Limits Warning Level",
         description="O | Item #01414 | LEN:10",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_9: Optional[str] = Field(
@@ -173,6 +184,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.9",
         title="Automatic Rerun Allowed",
         description="O | Item #01415 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_10: Optional[str] = Field(
@@ -185,6 +197,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.10",
         title="Automatic Repeat Allowed",
         description="O | Item #01416 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_11: Optional[str] = Field(
@@ -197,6 +210,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.11",
         title="Automatic Reflex Allowed",
         description="O | Item #01417 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_12: Optional[SN] = Field(
@@ -209,6 +223,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.12",
         title="Equipment Dynamic Range",
         description="O | Item #01418",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_13: Optional[CE] = Field(
@@ -221,6 +236,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.13",
         title="Units",
         description="O | Item #00574",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcc_14: Optional[CE] = Field(
@@ -233,6 +249,7 @@ class TCC(HL7Model):
         serialization_alias="TCC.14",
         title="Processing Type",
         description="O | Item #01419 | Table 0388 - Processing type",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("tcc_8", mode='before')

@@ -8,13 +8,13 @@ Type: Segment
 from __future__ import annotations
 
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.ED import ED
 
 
-class UAC(HL7Model):
+class UAC(HL7Segment):
     """User Authentication Credential Segment (S2.14.13).
 
     Attributes
@@ -25,6 +25,9 @@ class UAC(HL7Model):
     uac_2 : ED
         UAC.2 - User Authentication Credential (ED) R S2.14.13.2
     """
+
+    segment_id = 'UAC'
+    version = '2.7.1'
 
     uac_1: CWE = Field(
         validation_alias=AliasChoices(
@@ -38,6 +41,7 @@ class UAC(HL7Model):
             "R | Item #02267 | Table 0615 - User Authentication Credential Type "
             "Code"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     uac_2: ED = Field(
@@ -49,6 +53,7 @@ class UAC(HL7Model):
         serialization_alias="UAC.2",
         title="User Authentication Credential",
         description="R | Item #02268",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ED', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

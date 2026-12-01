@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ORC import ORC
 
@@ -21,7 +21,7 @@ _ORL_O34_OBSERVATION_REQUEST = ORL_O34_OBSERVATION_REQUEST
 _ORL_O34_TIMING = ORL_O34_TIMING
 
 
-class ORL_O34_ORDER(HL7Model):
+class ORL_O34_ORDER(HL7Group):
     """HL7 v2 ORL_O34.ORDER group.
 
     Attributes:
@@ -29,6 +29,22 @@ class ORL_O34_ORDER(HL7Model):
         TIMING (Optional[List[ORL_O34_TIMING]]): optional
         OBSERVATION_REQUEST (Optional[ORL_O34_OBSERVATION_REQUEST]): optional
     """
+
+    group_name = 'ORL_O34.ORDER'
+    version = '2.5.1'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _ORL_O34_TIMING, 2, 0, None, 'group'),
+        Member('OBSERVATION_REQUEST', _ORL_O34_OBSERVATION_REQUEST, 3, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _ORL_O34_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, 1, member=Member('OBSERVATION_REQUEST', _ORL_O34_OBSERVATION_REQUEST, 3, 0, 1, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

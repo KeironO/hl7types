@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.DB1 import DB1
 from ..segments.EVN import EVN
@@ -32,7 +32,7 @@ _PV2 = PV2
 _SFT = SFT
 
 
-class ADT_A17(HL7Model):
+class ADT_A17(HL7Message):
     """ADT/ACK -  Swap patients (S3.3.1).
 
     Attributes:
@@ -46,6 +46,40 @@ class ADT_A17(HL7Model):
         DB1 (Optional[List[DB1]]): Disability, optional
         OBX (Optional[List[OBX]]): Observation/Result, optional
     """
+
+    structure_id = 'ADT_A17'
+    version = '2.5'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('EVN', _EVN, 3, 1, 1, 'segment'),
+        Member('PID', _PID, 4, 1, 1, 'segment'),
+        Member('PD1', _PD1, 5, 0, 1, 'segment'),
+        Member('PV1', _PV1, 6, 1, 1, 'segment'),
+        Member('PV2', _PV2, 7, 0, 1, 'segment'),
+        Member('DB1', _DB1, 8, 0, None, 'segment'),
+        Member('OBX', _OBX, 9, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('EVN', _EVN, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('PID', _PID, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('PD1', _PD1, 5, 0, 1, 'segment')),
+            Particle('member', (1, 6), 1, 1, member=Member('PV1', _PV1, 6, 1, 1, 'segment')),
+            Particle('member', (1, 7), 0, 1, member=Member('PV2', _PV2, 7, 0, 1, 'segment')),
+            Particle('member', (1, 8), 0, None, member=Member('DB1', _DB1, 8, 0, None, 'segment')),
+            Particle('member', (1, 9), 0, None, member=Member('OBX', _OBX, 9, 0, None, 'segment')),
+            Particle('member', (1, 10), 1, 1, member=Member('PID', _PID, 10, 1, 1, 'segment')),
+            Particle('member', (1, 11), 0, 1, member=Member('PD1', _PD1, 11, 0, 1, 'segment')),
+            Particle('member', (1, 12), 1, 1, member=Member('PV1', _PV1, 12, 1, 1, 'segment')),
+            Particle('member', (1, 13), 0, 1, member=Member('PV2', _PV2, 13, 0, 1, 'segment')),
+            Particle('member', (1, 14), 0, None, member=Member('DB1', _DB1, 14, 0, None, 'segment')),
+            Particle('member', (1, 15), 0, None, member=Member('OBX', _OBX, 15, 0, None, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

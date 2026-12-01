@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ORC import ORC
 
@@ -19,13 +19,27 @@ _ORC = ORC
 _RRE_O02_ENCODING = RRE_O02_ENCODING
 
 
-class RRE_O02_ORDER(HL7Model):
+class RRE_O02_ORDER(HL7Group):
     """HL7 v2 RRE_O02.ORDER group.
 
     Attributes:
         ORC (ORC): ORC - common order segment, required
         ENCODING (Optional[RRE_O02_ENCODING]): optional
     """
+
+    group_name = 'RRE_O02.ORDER'
+    version = '2.3.1'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('ENCODING', _RRE_O02_ENCODING, 2, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('ENCODING', _RRE_O02_ENCODING, 2, 0, 1, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

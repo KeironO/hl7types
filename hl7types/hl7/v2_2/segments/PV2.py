@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class PV2(HL7Model):
+class PV2(HL7Segment):
     """PATIENT VISIT - additional information (S3.3.4).
 
     Attributes
@@ -51,6 +51,9 @@ class PV2(HL7Model):
         PV2.9 - Expected Discharge Date (DT) NA S3.3.4.9
     """
 
+    segment_id = 'PV2'
+    version = '2.2'
+
     pv2_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -61,6 +64,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.1",
         title="Prior Pending Location",
         description="NA | Item #00181",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv2_2: Optional[CE] = Field(
@@ -73,6 +77,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.2",
         title="Accommodation Code",
         description="NA | Item #00182 | Table 0129 - ACCOMODATION CODE",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv2_3: Optional[CE] = Field(
@@ -85,6 +90,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.3",
         title="Admit Reason",
         description="NA | Item #00183",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv2_4: Optional[CE] = Field(
@@ -97,6 +103,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.4",
         title="Transfer Reason",
         description="NA | Item #00184",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv2_5: Optional[List[str]] = Field(
@@ -109,6 +116,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.5",
         title="Patient Valuables",
         description="NA | Item #00185 | LEN:25",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pv2_6: Optional[str] = Field(
@@ -121,6 +129,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.6",
         title="Patient Valuables Location",
         description="NA | Item #00186 | LEN:25",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv2_7: Optional[str] = Field(
@@ -133,6 +142,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.7",
         title="Visit User Code",
         description="NA | Item #00187 | Table 0130 - VISIT USER CODE | LEN:2",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv2_8: Optional[str] = Field(
@@ -145,6 +155,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.8",
         title="Expected Admit Date",
         description="NA | Item #00188 | LEN:8",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pv2_9: Optional[str] = Field(
@@ -157,6 +168,7 @@ class PV2(HL7Model):
         serialization_alias="PV2.9",
         title="Expected Discharge Date",
         description="NA | Item #00189 | LEN:8",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pv2_8", "pv2_9", mode='before')

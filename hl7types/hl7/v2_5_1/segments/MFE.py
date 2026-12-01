@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
 
-class MFE(HL7Model):
+class MFE(HL7Segment):
     """Master File Entry (S8.5.2).
 
     Attributes
@@ -35,6 +35,9 @@ class MFE(HL7Model):
         MFE.5 - Primary Key Value Type (ID) R rep S8.5.2.5 | 0355 - Primary key value type
     """
 
+    segment_id = 'MFE'
+    version = '2.5.1'
+
     mfe_1: str = Field(
         validation_alias=AliasChoices(
             "mfe_1",
@@ -46,6 +49,7 @@ class MFE(HL7Model):
         description=(
             "R | Item #00664 | Table 0180 - Record-level event code | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfe_2: Optional[str] = Field(
@@ -58,6 +62,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.2",
         title="MFN Control ID",
         description="C | Item #00665 | LEN:20",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfe_3: Optional[TS] = Field(
@@ -70,6 +75,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.3",
         title="Effective Date/Time",
         description="O | Item #00662",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfe_4: List[str] = Field(
@@ -82,6 +88,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.4",
         title="Primary Key Value - MFE",
         description="R | Item #00667 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'var', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     mfe_5: List[str] = Field(
@@ -96,6 +103,7 @@ class MFE(HL7Model):
         description=(
             "R | Item #01319 | Table 0355 - Primary key value type | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

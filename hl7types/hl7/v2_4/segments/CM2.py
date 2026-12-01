@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_SI = re.compile(r'\d*')
 
 
-class CM2(HL7Model):
+class CM2(HL7Segment):
     """Clinical Study Schedule Master (S8.11.4).
 
     Attributes
@@ -36,6 +36,9 @@ class CM2(HL7Model):
         CM2.4 - Events Scheduled This Time Point (CE) R rep S8.11.4.4 | 9999 - for unknown CE data elements
     """
 
+    segment_id = 'CM2'
+    version = '2.4'
+
     cm2_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -46,6 +49,7 @@ class CM2(HL7Model):
         serialization_alias="CM2.1",
         title="Set ID- CM2",
         description="O | Item #01024 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm2_2: CE = Field(
@@ -59,6 +63,7 @@ class CM2(HL7Model):
         description=(
             "R | Item #01025 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cm2_3: Optional[str] = Field(
@@ -71,6 +76,7 @@ class CM2(HL7Model):
         serialization_alias="CM2.3",
         title="Description of Time Point",
         description="O | Item #01026 | LEN:300",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm2_4: List[CE] = Field(
@@ -85,6 +91,7 @@ class CM2(HL7Model):
         description=(
             "R | Item #01027 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     @field_validator("cm2_1", mode='before')

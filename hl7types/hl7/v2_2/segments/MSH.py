@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class MSH(HL7Model):
+class MSH(HL7Segment):
     """MESSAGE HEADER (S2.10.1).
 
     Attributes
@@ -75,6 +75,9 @@ class MSH(HL7Model):
         MSH.17 - Country code (ID) NA S2.10.1.17
     """
 
+    segment_id = 'MSH'
+    version = '2.2'
+
     msh_1: str = Field(
         default="|",
         validation_alias=AliasChoices(
@@ -85,6 +88,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.1",
         title="Field separator",
         description="R | Item #00001 | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     msh_2: str = Field(
@@ -97,6 +101,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.2",
         title="Encoding characters",
         description="R | Item #00002 | LEN:4",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     msh_3: Optional[str] = Field(
@@ -109,6 +114,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.3",
         title="Sending application",
         description="NA | Item #00003 | LEN:15",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_4: Optional[str] = Field(
@@ -121,6 +127,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.4",
         title="Sending facility",
         description="NA | Item #00004 | LEN:20",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_5: Optional[str] = Field(
@@ -133,6 +140,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.5",
         title="Receiving application",
         description="NA | Item #00005 | LEN:30",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_6: Optional[str] = Field(
@@ -145,6 +153,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.6",
         title="Receiving facility",
         description="NA | Item #00006 | LEN:30",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_7: Optional[TS] = Field(
@@ -157,6 +166,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.7",
         title="Date / Time of message",
         description="NA | Item #00007",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_8: Optional[str] = Field(
@@ -169,6 +179,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.8",
         title="Security",
         description="NA | Item #00008 | LEN:40",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_9: str = Field(
@@ -180,6 +191,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.9",
         title="Message type",
         description="R | Item #00009 | Table 0076 - MESSAGE TYPE",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     msh_10: str = Field(
@@ -191,6 +203,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.10",
         title="Message Control ID",
         description="R | Item #00010 | LEN:20",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     msh_11: str = Field(
@@ -202,6 +215,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.11",
         title="Processing ID",
         description="R | Item #00011 | Table 0103 - PROCESSING ID | LEN:1",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     msh_12: str = Field(
@@ -213,6 +227,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.12",
         title="Version ID",
         description="R | Item #00012 | Table 0104 - VERSION ID | LEN:8",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     msh_13: Optional[str] = Field(
@@ -225,6 +240,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.13",
         title="Sequence number",
         description="NA | Item #00013 | LEN:15",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_14: Optional[str] = Field(
@@ -237,6 +253,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.14",
         title="Continuation pointer",
         description="NA | Item #00014 | LEN:180",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_15: Optional[str] = Field(
@@ -252,6 +269,7 @@ class MSH(HL7Model):
             "NA | Item #00015 | Table 0155 - ACCEPT/APPLICATION ACKNOWLEDGEMENT "
             "CONDITIONS | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_16: Optional[str] = Field(
@@ -267,6 +285,7 @@ class MSH(HL7Model):
             "NA | Item #00016 | Table 0155 - ACCEPT/APPLICATION ACKNOWLEDGEMENT "
             "CONDITIONS | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msh_17: Optional[str] = Field(
@@ -279,6 +298,7 @@ class MSH(HL7Model):
         serialization_alias="MSH.17",
         title="Country code",
         description="NA | Item #00017 | LEN:2",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("msh_13", mode='before')

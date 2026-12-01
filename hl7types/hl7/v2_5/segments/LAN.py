@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_SI = re.compile(r'\d*')
 
 
-class LAN(HL7Model):
+class LAN(HL7Segment):
     """Language Detail (S15.4.4).
 
     Attributes
@@ -36,6 +36,9 @@ class LAN(HL7Model):
         LAN.4 - Language Proficiency Code (CE) O S15.4.4.4 | 0404 - Language Proficiency
     """
 
+    segment_id = 'LAN'
+    version = '2.5'
+
     lan_1: str = Field(
         validation_alias=AliasChoices(
             "lan_1",
@@ -45,6 +48,7 @@ class LAN(HL7Model):
         serialization_alias="LAN.1",
         title="Set ID _ LAN",
         description="R | Item #01455 | LEN:60",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     lan_2: CE = Field(
@@ -56,6 +60,7 @@ class LAN(HL7Model):
         serialization_alias="LAN.2",
         title="Language Code",
         description="R | Item #01456 | Table 0296 - Primary Language",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     lan_3: Optional[List[CE]] = Field(
@@ -68,6 +73,7 @@ class LAN(HL7Model):
         serialization_alias="LAN.3",
         title="Language Ability Code",
         description="O | Item #01457 | Table 0403 - Language Ability",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     lan_4: Optional[CE] = Field(
@@ -80,6 +86,7 @@ class LAN(HL7Model):
         serialization_alias="LAN.4",
         title="Language Proficiency Code",
         description="O | Item #01458 | Table 0404 - Language Proficiency",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("lan_1", mode='before')

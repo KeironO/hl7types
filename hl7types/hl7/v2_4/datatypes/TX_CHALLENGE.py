@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class TX_CHALLENGE(HL7Model):
+class TX_CHALLENGE(HL7Composite):
     """Challenge information (S8.7.3.44).
 
     Attributes
@@ -24,6 +24,9 @@ class TX_CHALLENGE(HL7Model):
         TX_CHALLENGE.2 (opt) - ??????????? (TX)
     """
 
+    datatype_id = 'TX_CHALLENGE'
+    version = '2.4'
+
     tx_challenge_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -33,6 +36,7 @@ class TX_CHALLENGE(HL7Model):
         ),
         serialization_alias="TX_CHALLENGE.1",
         title="???????????",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tx_challenge_2: Optional[str] = Field(
@@ -44,6 +48,7 @@ class TX_CHALLENGE(HL7Model):
         ),
         serialization_alias="TX_CHALLENGE.2",
         title="???????????",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

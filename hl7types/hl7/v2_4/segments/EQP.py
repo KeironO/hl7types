@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 
 
-class EQP(HL7Model):
+class EQP(HL7Segment):
     """Equipment/log Service (S13.4.12).
 
     Attributes
@@ -36,6 +36,9 @@ class EQP(HL7Model):
         EQP.5 - Transaction Data (FT) R S13.4.12.5
     """
 
+    segment_id = 'EQP'
+    version = '2.4'
+
     eqp_1: CE = Field(
         validation_alias=AliasChoices(
             "eqp_1",
@@ -45,6 +48,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.1",
         title="Event type",
         description="R | Item #01430 | Table 0450 - Event type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     eqp_2: Optional[str] = Field(
@@ -57,6 +61,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.2",
         title="File Name",
         description="O | Item #01431 | LEN:20",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     eqp_3: TS = Field(
@@ -68,6 +73,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.3",
         title="Start Date/Time",
         description="R | Item #01202",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     eqp_4: Optional[TS] = Field(
@@ -80,6 +86,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.4",
         title="End Date/Time",
         description="O | Item #01432",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     eqp_5: str = Field(
@@ -91,6 +98,7 @@ class EQP(HL7Model):
         serialization_alias="EQP.5",
         title="Transaction Data",
         description="R | Item #01433",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'FT', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -23,7 +23,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class CON(HL7Model):
+class CON(HL7Segment):
     """Consent Segment (S9.7.1).
 
     Attributes
@@ -104,6 +104,9 @@ class CON(HL7Model):
         CON.25 - Relationship to Subject (CWE) R rep S9.7.1.25 | 0548 - Signatory's Relationship to Subject
     """
 
+    segment_id = 'CON'
+    version = '2.7.1'
+
     con_1: str = Field(
         validation_alias=AliasChoices(
             "con_1",
@@ -113,6 +116,7 @@ class CON(HL7Model):
         serialization_alias="CON.1",
         title="Set ID - CON",
         description="R | Item #01776 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     con_2: Optional[CWE] = Field(
@@ -125,6 +129,7 @@ class CON(HL7Model):
         serialization_alias="CON.2",
         title="Consent Type",
         description="O | Item #01777 | Table 0496 - Consent Type",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_3: Optional[str] = Field(
@@ -137,6 +142,7 @@ class CON(HL7Model):
         serialization_alias="CON.3",
         title="Consent Form ID and Version",
         description="O | Item #01778",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_4: Optional[EI] = Field(
@@ -149,6 +155,7 @@ class CON(HL7Model):
         serialization_alias="CON.4",
         title="Consent Form Number",
         description="O | Item #01779",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_5: Optional[List[str]] = Field(
@@ -161,6 +168,7 @@ class CON(HL7Model):
         serialization_alias="CON.5",
         title="Consent Text",
         description="O | Item #01780",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     con_6: Optional[List[str]] = Field(
@@ -173,6 +181,7 @@ class CON(HL7Model):
         serialization_alias="CON.6",
         title="Subject-specific Consent Text",
         description="O | Item #01781",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     con_7: Optional[List[str]] = Field(
@@ -185,6 +194,7 @@ class CON(HL7Model):
         serialization_alias="CON.7",
         title="Consent Background Information",
         description="O | Item #01782",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     con_8: Optional[List[str]] = Field(
@@ -197,6 +207,7 @@ class CON(HL7Model):
         serialization_alias="CON.8",
         title="Subject-specific Consent Background Text",
         description="O | Item #01783",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     con_9: Optional[List[str]] = Field(
@@ -209,6 +220,7 @@ class CON(HL7Model):
         serialization_alias="CON.9",
         title="Consenter-imposed limitations",
         description="O | Item #01784",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     con_10: Optional[CNE] = Field(
@@ -221,6 +233,7 @@ class CON(HL7Model):
         serialization_alias="CON.10",
         title="Consent Mode",
         description="O | Item #01785 | Table 0497 - Consent Mode",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_11: CNE = Field(
@@ -232,6 +245,7 @@ class CON(HL7Model):
         serialization_alias="CON.11",
         title="Consent Status",
         description="R | Item #01786 | Table 0498 - Consent Status",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     con_12: Optional[str] = Field(
@@ -244,6 +258,7 @@ class CON(HL7Model):
         serialization_alias="CON.12",
         title="Consent Discussion Date/Time",
         description="O | Item #01787",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_13: Optional[str] = Field(
@@ -256,6 +271,7 @@ class CON(HL7Model):
         serialization_alias="CON.13",
         title="Consent Decision Date/Time",
         description="O | Item #01788",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_14: Optional[str] = Field(
@@ -268,6 +284,7 @@ class CON(HL7Model):
         serialization_alias="CON.14",
         title="Consent Effective Date/Time",
         description="O | Item #01789",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_15: Optional[str] = Field(
@@ -280,6 +297,7 @@ class CON(HL7Model):
         serialization_alias="CON.15",
         title="Consent End Date/Time",
         description="O | Item #01790",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_16: Optional[str] = Field(
@@ -292,6 +310,7 @@ class CON(HL7Model):
         serialization_alias="CON.16",
         title="Subject Competence Indicator",
         description="O | Item #01791 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_17: Optional[str] = Field(
@@ -304,6 +323,7 @@ class CON(HL7Model):
         serialization_alias="CON.17",
         title="Translator Assistance Indicator",
         description="O | Item #01792 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_18: Optional[CWE] = Field(
@@ -316,6 +336,7 @@ class CON(HL7Model):
         serialization_alias="CON.18",
         title="Language Translated To",
         description="O | Item #01793 | Table 0296 - Primary Language",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_19: Optional[str] = Field(
@@ -328,6 +349,7 @@ class CON(HL7Model):
         serialization_alias="CON.19",
         title="Informational Material Supplied Indicator",
         description="O | Item #01794 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_20: Optional[CWE] = Field(
@@ -340,6 +362,7 @@ class CON(HL7Model):
         serialization_alias="CON.20",
         title="Consent Bypass Reason",
         description="O | Item #01795 | Table 0499 - Consent Bypass Reason",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_21: Optional[str] = Field(
@@ -354,6 +377,7 @@ class CON(HL7Model):
         description=(
             "O | Item #01796 | Table 0500 - Consent Disclosure Level | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_22: Optional[CWE] = Field(
@@ -368,6 +392,7 @@ class CON(HL7Model):
         description=(
             "O | Item #01797 | Table 0501 - Consent Non-Disclosure Reason"
         ),
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_23: Optional[CWE] = Field(
@@ -382,6 +407,7 @@ class CON(HL7Model):
         description=(
             "O | Item #01798 | Table 0502 - Non-Subject Consenter Reason"
         ),
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     con_24: List[XPN] = Field(
@@ -394,6 +420,7 @@ class CON(HL7Model):
         serialization_alias="CON.24",
         title="Consenter ID",
         description="R | Item #01909",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'XPN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     con_25: List[CWE] = Field(
@@ -408,6 +435,7 @@ class CON(HL7Model):
         description=(
             "R | Item #01898 | Table 0548 - Signatory's Relationship to Subject"
         ),
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     @field_validator("con_1", mode='before')

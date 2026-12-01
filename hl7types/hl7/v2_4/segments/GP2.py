@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CP import CP
@@ -19,7 +19,7 @@ from ..datatypes.CP import CP
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class GP2(HL7Model):
+class GP2(HL7Segment):
     """Grouping/Reimbursement - Procedure Line Item (S6.5.16).
 
     Attributes
@@ -67,6 +67,9 @@ class GP2(HL7Model):
         GP2.14 - Pay Rate per Unit (NM) O S6.5.16.14
     """
 
+    segment_id = 'GP2'
+    version = '2.4'
+
     gp2_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -77,6 +80,7 @@ class GP2(HL7Model):
         serialization_alias="GP2.1",
         title="Revenue Code",
         description="O | Item #01600 | Table 0456 - Revenue code | LEN:3",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_2: Optional[str] = Field(
@@ -89,6 +93,7 @@ class GP2(HL7Model):
         serialization_alias="GP2.2",
         title="Number of Service Units",
         description="O | Item #01604 | LEN:7",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_3: Optional[CP] = Field(
@@ -101,6 +106,7 @@ class GP2(HL7Model):
         serialization_alias="GP2.3",
         title="Charge",
         description="O | Item #01605",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_4: Optional[str] = Field(
@@ -115,6 +121,7 @@ class GP2(HL7Model):
         description=(
             "O | Item #01606 | Table 0459 - Reimbursement Action Code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_5: Optional[str] = Field(
@@ -129,6 +136,7 @@ class GP2(HL7Model):
         description=(
             "O | Item #01607 | Table 0460 - Denial or rejection code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_6: Optional[List[str]] = Field(
@@ -141,6 +149,7 @@ class GP2(HL7Model):
         serialization_alias="GP2.6",
         title="OCE Edit Code",
         description="O | Item #01608 | Table 0458 - OCE edit code | LEN:3",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     gp2_7: Optional[CE] = Field(
@@ -156,6 +165,7 @@ class GP2(HL7Model):
             "O | Item #01609 | Table 0466 - Ambulatory payment classification "
             "code"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_8: Optional[List[str]] = Field(
@@ -168,6 +178,7 @@ class GP2(HL7Model):
         serialization_alias="GP2.8",
         title="Modifier Edit Code",
         description="O | Item #01610 | Table 0467 - Modifier edit code | LEN:1",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     gp2_9: Optional[str] = Field(
@@ -182,6 +193,7 @@ class GP2(HL7Model):
         description=(
             "O | Item #01611 | Table 0468 - Payment adjustment code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_10: Optional[str] = Field(
@@ -196,6 +208,7 @@ class GP2(HL7Model):
         description=(
             "O | Item #01617 | Table 0469 - Packaging status code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_11: Optional[CP] = Field(
@@ -208,6 +221,7 @@ class GP2(HL7Model):
         serialization_alias="GP2.11",
         title="Expected HCFA Payment Amount",
         description="O | Item #01618",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_12: Optional[str] = Field(
@@ -222,6 +236,7 @@ class GP2(HL7Model):
         description=(
             "O | Item #01619 | Table 0470 - Reimbursement type code | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_13: Optional[CP] = Field(
@@ -234,6 +249,7 @@ class GP2(HL7Model):
         serialization_alias="GP2.13",
         title="Co-Pay Amount",
         description="O | Item #01620",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gp2_14: Optional[str] = Field(
@@ -246,6 +262,7 @@ class GP2(HL7Model):
         serialization_alias="GP2.14",
         title="Pay Rate per Unit",
         description="O | Item #01621 | LEN:4",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("gp2_2", "gp2_14", mode='before')

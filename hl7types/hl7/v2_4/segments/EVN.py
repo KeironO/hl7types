@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.HD import HD
 from ..datatypes.TS import TS
 from ..datatypes.XCN import XCN
 
 
-class EVN(HL7Model):
+class EVN(HL7Segment):
     """Event Type (S3.4.1).
 
     Attributes
@@ -43,6 +43,9 @@ class EVN(HL7Model):
         EVN.7 - Event Facility (HD) O S3.4.1.7
     """
 
+    segment_id = 'EVN'
+    version = '2.4'
+
     evn_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -53,6 +56,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.1",
         title="Event Type Code",
         description="O | Item #00099 | Table 0003 - Event type | LEN:3",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     evn_2: TS = Field(
@@ -64,6 +68,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.2",
         title="Recorded Date/Time",
         description="R | Item #00100",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     evn_3: Optional[TS] = Field(
@@ -76,6 +81,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.3",
         title="Date/Time Planned Event",
         description="O | Item #00101",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     evn_4: Optional[str] = Field(
@@ -88,6 +94,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.4",
         title="Event Reason Code",
         description="O | Item #00102 | Table 0062 - Event reason | LEN:3",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     evn_5: Optional[List[XCN]] = Field(
@@ -100,6 +107,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.5",
         title="Operator ID",
         description="O | Item #00103 | Table 0188 - Operator ID",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     evn_6: Optional[TS] = Field(
@@ -112,6 +120,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.6",
         title="Event Occurred",
         description="O | Item #01278",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     evn_7: Optional[HD] = Field(
@@ -124,6 +133,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.7",
         title="Event Facility",
         description="O | Item #01534",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

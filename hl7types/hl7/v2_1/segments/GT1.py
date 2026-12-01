@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_SI = re.compile(r'\d*')
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class GT1(HL7Model):
+class GT1(HL7Segment):
     """GUARANTOR (S6.3.4).
 
     Attributes
@@ -84,6 +84,9 @@ class GT1(HL7Model):
         GT1.20 - GUARANTOR EMPLOYMENT STATUS (ID) O | 0066 - EMPLOYMENT STATUS
     """
 
+    segment_id = 'GT1'
+    version = '2.1'
+
     gt1_1: str = Field(
         validation_alias=AliasChoices(
             "gt1_1",
@@ -93,6 +96,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.1",
         title="SET ID - GUARANTOR",
         description="R | Item #00321 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     gt1_2: Optional[str] = Field(
@@ -105,6 +109,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.2",
         title="GUARANTOR NUMBER",
         description="O | Item #00322 | LEN:20",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_3: str = Field(
@@ -116,6 +121,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.3",
         title="GUARANTOR NAME",
         description="R | Item #00323 | LEN:48",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'PN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     gt1_4: Optional[str] = Field(
@@ -128,6 +134,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.4",
         title="GUARANTOR SPOUSE NAME",
         description="O | Item #00707 | LEN:48",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'PN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_5: Optional[str] = Field(
@@ -140,6 +147,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.5",
         title="GUARANTOR ADDRESS",
         description="O | Item #00324 | LEN:106",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_6: Optional[str] = Field(
@@ -152,6 +160,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.6",
         title="GUARANTOR PH. NUM.- HOME",
         description="O | Item #00329 | LEN:40",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_7: Optional[str] = Field(
@@ -164,6 +173,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.7",
         title="GUARANTOR PH. NUM-BUSINESS",
         description="O | Item #00330 | LEN:40",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_8: Optional[str] = Field(
@@ -176,6 +186,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.8",
         title="GUARANTOR DATE OF BIRTH",
         description="O | Item #00331 | LEN:8",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_9: Optional[str] = Field(
@@ -188,6 +199,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.9",
         title="GUARANTOR SEX",
         description="O | Item #00332 | Table 0001 - SEX | LEN:1",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_10: Optional[str] = Field(
@@ -200,6 +212,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.10",
         title="GUARANTOR TYPE",
         description="O | Item #00333 | Table 0068 - GUARANTOR TYPE | LEN:2",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_11: Optional[str] = Field(
@@ -212,6 +225,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.11",
         title="GUARANTOR RELATIONSHIP",
         description="O | Item #00334 | Table 0063 - RELATIONSHIP | LEN:2",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_12: Optional[str] = Field(
@@ -224,6 +238,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.12",
         title="GUARANTOR SSN",
         description="O | Item #00335 | LEN:11",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_13: Optional[str] = Field(
@@ -236,6 +251,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.13",
         title="GUARANTOR DATE - BEGIN",
         description="O | Item #00338 | LEN:8",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_14: Optional[str] = Field(
@@ -248,6 +264,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.14",
         title="GUARANTOR DATE - END",
         description="O | Item #00339 | LEN:8",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_15: Optional[str] = Field(
@@ -260,6 +277,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.15",
         title="GUARANTOR PRIORITY",
         description="O | Item #00340 | LEN:2",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_16: Optional[str] = Field(
@@ -272,6 +290,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.16",
         title="GUARANTOR EMPLOYER NAME",
         description="O | Item #00341 | LEN:45",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_17: Optional[str] = Field(
@@ -284,6 +303,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.17",
         title="GUARANTOR EMPLOYER ADDRESS",
         description="O | Item #00342 | LEN:106",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_18: Optional[str] = Field(
@@ -296,6 +316,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.18",
         title="GUARANTOR EMPLOY PHONE #",
         description="O | Item #00347 | LEN:40",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_19: Optional[str] = Field(
@@ -308,6 +329,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.19",
         title="GUARANTOR EMPLOYEE ID NUM",
         description="O | Item #00391 | LEN:20",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gt1_20: Optional[str] = Field(
@@ -320,6 +342,7 @@ class GT1(HL7Model):
         serialization_alias="GT1.20",
         title="GUARANTOR EMPLOYMENT STATUS",
         description="O | Item #00392 | Table 0066 - EMPLOYMENT STATUS | LEN:2",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("gt1_1", mode='before')

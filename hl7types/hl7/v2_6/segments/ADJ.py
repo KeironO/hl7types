@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.CQ import CQ
@@ -25,7 +25,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class ADJ(HL7Model):
+class ADJ(HL7Segment):
     """Adjustment (S16.4.7).
 
     Attributes
@@ -76,6 +76,9 @@ class ADJ(HL7Model):
         ADJ.15 - Responsible Organization (XON) O S16.4.7.15
     """
 
+    segment_id = 'ADJ'
+    version = '2.6'
+
     adj_1: EI = Field(
         validation_alias=AliasChoices(
             "adj_1",
@@ -85,6 +88,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.1",
         title="Provider Adjustment Number",
         description="R | Item #02003",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     adj_2: EI = Field(
@@ -96,6 +100,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.2",
         title="Payer Adjustment Number",
         description="R | Item #02004",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     adj_3: str = Field(
@@ -107,6 +112,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.3",
         title="Adjustment Sequence Number",
         description="R | Item #02005 | LEN:4",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     adj_4: str = Field(
@@ -120,6 +126,7 @@ class ADJ(HL7Model):
         description=(
             "R | Item #02006 | Table 0564 - Adjustment Category Code | LEN:4"
         ),
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'IS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     adj_5: Optional[CP] = Field(
@@ -132,6 +139,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.5",
         title="Adjustment Amount",
         description="O | Item #02007",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_6: Optional[CQ] = Field(
@@ -144,6 +152,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.6",
         title="Adjustment Quantity",
         description="O | Item #02008 | Table 0560 - Quantity Units",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_7: Optional[CWE] = Field(
@@ -158,6 +167,7 @@ class ADJ(HL7Model):
         description=(
             "C | Item #02009 | Table 0565 - Provider Adjustment Reason Code"
         ),
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_8: Optional[str] = Field(
@@ -170,6 +180,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.8",
         title="Adjustment Description",
         description="O | Item #02010 | LEN:250",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_9: Optional[str] = Field(
@@ -182,6 +193,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.9",
         title="Original Value",
         description="O | Item #02011 | LEN:250",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_10: Optional[str] = Field(
@@ -194,6 +206,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.10",
         title="Substitute Value",
         description="O | Item #02012 | LEN:250",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_11: Optional[str] = Field(
@@ -206,6 +219,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.11",
         title="Adjustment Action",
         description="O | Item #02013 | Table 0569 - Adjustment Action | LEN:4",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_12: Optional[EI] = Field(
@@ -218,6 +232,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.12",
         title="Provider Adjustment Number Cross Reference",
         description="O | Item #02014",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_13: Optional[EI] = Field(
@@ -230,6 +245,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.13",
         title="Provider Product/Service Line Item Number Cross Reference",
         description="O | Item #02015",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     adj_14: str = Field(
@@ -241,6 +257,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.14",
         title="Adjustment Date",
         description="R | Item #02016 | LEN:26",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     adj_15: Optional[XON] = Field(
@@ -253,6 +270,7 @@ class ADJ(HL7Model):
         serialization_alias="ADJ.15",
         title="Responsible Organization",
         description="O | Item #02017",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("adj_3", mode='before')

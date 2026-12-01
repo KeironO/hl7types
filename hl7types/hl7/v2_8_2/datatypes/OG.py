@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OG(HL7Model):
+class OG(HL7Composite):
     """Observation grouper (S2.A.50).
 
     Attributes
@@ -34,6 +34,9 @@ class OG(HL7Model):
         OG.4 (opt) - Identifier (ST)
     """
 
+    datatype_id = 'OG'
+    version = '2.8.2'
+
     og_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -43,6 +46,7 @@ class OG(HL7Model):
         ),
         serialization_alias="OG.1",
         title="Original Sub-Identifier",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     og_2: Optional[str] = Field(
@@ -54,6 +58,7 @@ class OG(HL7Model):
         ),
         serialization_alias="OG.2",
         title="Group",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     og_3: Optional[str] = Field(
@@ -65,6 +70,7 @@ class OG(HL7Model):
         ),
         serialization_alias="OG.3",
         title="Sequence",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     og_4: Optional[str] = Field(
@@ -76,6 +82,7 @@ class OG(HL7Model):
         ),
         serialization_alias="OG.4",
         title="Identifier",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("og_2", "og_3", mode='before')

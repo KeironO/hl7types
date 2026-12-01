@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 
 
-class CSP(HL7Model):
+class CSP(HL7Segment):
     """CSP - clinical study phase segment (S7.7.2).
 
     Attributes
@@ -33,6 +33,9 @@ class CSP(HL7Model):
         CSP.4 - Study Phase Evaluability (CE) C S7.7.2.4
     """
 
+    segment_id = 'CSP'
+    version = '2.3.1'
+
     csp_1: CE = Field(
         validation_alias=AliasChoices(
             "csp_1",
@@ -42,6 +45,7 @@ class CSP(HL7Model):
         serialization_alias="CSP.1",
         title="Study Phase Identifier",
         description="R | Item #01022",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csp_2: TS = Field(
@@ -53,6 +57,7 @@ class CSP(HL7Model):
         serialization_alias="CSP.2",
         title="Date/time Study Phase Began",
         description="R | Item #01052",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csp_3: Optional[TS] = Field(
@@ -65,6 +70,7 @@ class CSP(HL7Model):
         serialization_alias="CSP.3",
         title="Date/time Study Phase Ended",
         description="O | Item #01053",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csp_4: Optional[CE] = Field(
@@ -77,6 +83,7 @@ class CSP(HL7Model):
         serialization_alias="CSP.4",
         title="Study Phase Evaluability",
         description="C | Item #01054",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

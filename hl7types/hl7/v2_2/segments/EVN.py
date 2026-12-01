@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.TS import TS
 
 
-class EVN(HL7Model):
+class EVN(HL7Segment):
     """EVENT TYPE (S3.3.1).
 
     Attributes
@@ -35,6 +35,9 @@ class EVN(HL7Model):
         EVN.5 - Operator ID (ID) NA S3.3.1.5 | 0188 - Operator ID
     """
 
+    segment_id = 'EVN'
+    version = '2.2'
+
     evn_1: str = Field(
         validation_alias=AliasChoices(
             "evn_1",
@@ -44,6 +47,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.1",
         title="Event Type Code",
         description="R | Item #00099 | Table 0003 - EVENT TYPE CODE | LEN:3",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     evn_2: TS = Field(
@@ -55,6 +59,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.2",
         title="Date / time of event",
         description="R | Item #00100",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     evn_3: Optional[TS] = Field(
@@ -67,6 +72,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.3",
         title="Date / time planned event",
         description="NA | Item #00101",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     evn_4: Optional[str] = Field(
@@ -79,6 +85,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.4",
         title="Event Reason Code",
         description="NA | Item #00102 | Table 0062 - EVENT REASON | LEN:3",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     evn_5: Optional[str] = Field(
@@ -91,6 +98,7 @@ class EVN(HL7Model):
         serialization_alias="EVN.5",
         title="Operator ID",
         description="NA | Item #00103 | Table 0188 - Operator ID | LEN:5",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

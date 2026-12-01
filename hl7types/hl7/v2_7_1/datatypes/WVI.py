@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class WVI(HL7Model):
+class WVI(HL7Composite):
     """Channel identifier (S2.A.84).
 
     Attributes
@@ -28,6 +28,9 @@ class WVI(HL7Model):
         WVI.2 (opt) - Channel Name (ST)
     """
 
+    datatype_id = 'WVI'
+    version = '2.7.1'
+
     wvi_1: str = Field(
         validation_alias=AliasChoices(
             "wvi_1",
@@ -36,6 +39,7 @@ class WVI(HL7Model):
         ),
         serialization_alias="WVI.1",
         title="Channel Number",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     wvi_2: Optional[str] = Field(
@@ -47,6 +51,7 @@ class WVI(HL7Model):
         ),
         serialization_alias="WVI.2",
         title="Channel Name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("wvi_1", mode='before')

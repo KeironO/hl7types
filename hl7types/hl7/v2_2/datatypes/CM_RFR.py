@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 
 
-class CM_RFR(HL7Model):
+class CM_RFR(HL7Composite):
     """Reference range.
 
     Attributes
@@ -41,6 +41,9 @@ class CM_RFR(HL7Model):
         CM_RFR.7 (opt) - Text Condition (ST)
     """
 
+    datatype_id = 'CM_RFR'
+    version = '2.2'
+
     cm_rfr_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -50,6 +53,7 @@ class CM_RFR(HL7Model):
         ),
         serialization_alias="CM_RFR.1",
         title="Reference Range",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_rfr_2: Optional[str] = Field(
@@ -61,6 +65,7 @@ class CM_RFR(HL7Model):
         ),
         serialization_alias="CM_RFR.2",
         title="Sex",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_rfr_3: Optional[CE] = Field(
@@ -72,6 +77,7 @@ class CM_RFR(HL7Model):
         ),
         serialization_alias="CM_RFR.3",
         title="Age Range",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_rfr_4: Optional[CE] = Field(
@@ -83,6 +89,7 @@ class CM_RFR(HL7Model):
         ),
         serialization_alias="CM_RFR.4",
         title="Gestational Age Range",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_rfr_5: Optional[str] = Field(
@@ -94,6 +101,7 @@ class CM_RFR(HL7Model):
         ),
         serialization_alias="CM_RFR.5",
         title="Species",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_rfr_6: Optional[str] = Field(
@@ -105,6 +113,7 @@ class CM_RFR(HL7Model):
         ),
         serialization_alias="CM_RFR.6",
         title="Race / Subspecies",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_rfr_7: Optional[str] = Field(
@@ -116,6 +125,7 @@ class CM_RFR(HL7Model):
         ),
         serialization_alias="CM_RFR.7",
         title="Text Condition",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

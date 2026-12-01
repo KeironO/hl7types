@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.SCV import SCV
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class APR(HL7Model):
+class APR(HL7Segment):
     """Appointment Preferences (S10.6.8).
 
     Attributes
@@ -39,6 +39,9 @@ class APR(HL7Model):
         APR.5 - Filler Override Criteria (SCV) O rep S10.6.8.5
     """
 
+    segment_id = 'APR'
+    version = '2.5'
+
     apr_1: Optional[List[SCV]] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -52,6 +55,7 @@ class APR(HL7Model):
             "O | Item #00908 | Table 0294 - Time selection criteria parameter "
             "class codes"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SCV', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     apr_2: Optional[List[SCV]] = Field(
@@ -67,6 +71,7 @@ class APR(HL7Model):
             "O | Item #00909 | Table 0294 - Time selection criteria parameter "
             "class codes"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'SCV', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     apr_3: Optional[List[SCV]] = Field(
@@ -82,6 +87,7 @@ class APR(HL7Model):
             "O | Item #00910 | Table 0294 - Time selection criteria parameter "
             "class codes"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'SCV', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     apr_4: Optional[str] = Field(
@@ -94,6 +100,7 @@ class APR(HL7Model):
         serialization_alias="APR.4",
         title="Slot Spacing Criteria",
         description="O | Item #00911 | LEN:5",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     apr_5: Optional[List[SCV]] = Field(
@@ -106,6 +113,7 @@ class APR(HL7Model):
         serialization_alias="APR.5",
         title="Filler Override Criteria",
         description="O | Item #00912",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'SCV', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("apr_4", mode='before')

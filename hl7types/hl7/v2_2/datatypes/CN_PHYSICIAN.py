@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .AD import AD
 
 
-class CN_PHYSICIAN(HL7Model):
+class CN_PHYSICIAN(HL7Composite):
     """Cn für ärzte.
 
     Attributes
@@ -59,6 +59,9 @@ class CN_PHYSICIAN(HL7Model):
         CN_PHYSICIAN.13 (opt) - E-Mail (ST)
     """
 
+    datatype_id = 'CN_PHYSICIAN'
+    version = '2.2'
+
     cn_physician_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -68,6 +71,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.1",
         title="physician ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_2: Optional[str] = Field(
@@ -79,6 +83,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.2",
         title="familiy name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_3: Optional[str] = Field(
@@ -90,6 +95,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.3",
         title="given name",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_4: Optional[str] = Field(
@@ -101,6 +107,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.4",
         title="middle initial or name",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_5: Optional[str] = Field(
@@ -112,6 +119,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.5",
         title="suffix (e.g. JR or III)",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_6: Optional[str] = Field(
@@ -123,6 +131,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.6",
         title="prefix (e.g. DR)",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_7: Optional[str] = Field(
@@ -134,6 +143,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.7",
         title="degree (e.g. MD)",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_8: Optional[str] = Field(
@@ -145,6 +155,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.8",
         title="source table id",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_9: Optional[AD] = Field(
@@ -156,6 +167,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.9",
         title="Adresse",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'AD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_10: Optional[str] = Field(
@@ -167,6 +179,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.10",
         title="Telefon",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_11: Optional[str] = Field(
@@ -178,6 +191,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.11",
         title="Faxnummer",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_12: Optional[str] = Field(
@@ -189,6 +203,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.12",
         title="Online-Nummer",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'TN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cn_physician_13: Optional[str] = Field(
@@ -200,6 +215,7 @@ class CN_PHYSICIAN(HL7Model):
         ),
         serialization_alias="CN_PHYSICIAN.13",
         title="E-Mail",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

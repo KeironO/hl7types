@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 
-class ODS(HL7Model):
+class ODS(HL7Segment):
     """Dietary orders, supplements, and preferences (S4.6.1).
 
     Attributes
@@ -32,6 +32,9 @@ class ODS(HL7Model):
         ODS.4 - Text Instruction (ST) O S4.6.1
     """
 
+    segment_id = 'ODS'
+    version = '2.3'
+
     ods_1: str = Field(
         validation_alias=AliasChoices(
             "ods_1",
@@ -41,6 +44,7 @@ class ODS(HL7Model):
         serialization_alias="ODS.1",
         title="Type",
         description="R | Item #00269 | Table 0159 - Diet Type | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ods_2: Optional[List[CE]] = Field(
@@ -53,6 +57,7 @@ class ODS(HL7Model):
         serialization_alias="ODS.2",
         title="Service Period",
         description="O | Item #00270",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ods_3: List[CE] = Field(
@@ -65,6 +70,7 @@ class ODS(HL7Model):
         serialization_alias="ODS.3",
         title="Diet, Supplement, or Preference Code",
         description="R | Item #00271",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     ods_4: Optional[str] = Field(
@@ -77,6 +83,7 @@ class ODS(HL7Model):
         serialization_alias="ODS.4",
         title="Text Instruction",
         description="O | Item #00272 | LEN:80",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

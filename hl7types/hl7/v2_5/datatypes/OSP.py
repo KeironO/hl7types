@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CNE import CNE
 
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class OSP(HL7Model):
+class OSP(HL7Composite):
     """Occurrence span code and date (S2.A.51).
 
     Attributes
@@ -33,6 +33,9 @@ class OSP(HL7Model):
         OSP.3 (opt) - Occurrence Span Stop Date (DT)
     """
 
+    datatype_id = 'OSP'
+    version = '2.5'
+
     osp_1: Optional[CNE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -42,6 +45,7 @@ class OSP(HL7Model):
         ),
         serialization_alias="OSP.1",
         title="Occurrence Span Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osp_2: Optional[str] = Field(
@@ -53,6 +57,7 @@ class OSP(HL7Model):
         ),
         serialization_alias="OSP.2",
         title="Occurrence Span Start Date",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     osp_3: Optional[str] = Field(
@@ -64,6 +69,7 @@ class OSP(HL7Model):
         ),
         serialization_alias="OSP.3",
         title="Occurrence Span Stop Date",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("osp_2", "osp_3", mode='before')

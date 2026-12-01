@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ACC import ACC
 from ..segments.OBX import OBX
@@ -25,7 +25,7 @@ _OBX = OBX
 _PID = PID
 
 
-class EHC_E20_PAT_INFO(HL7Model):
+class EHC_E20_PAT_INFO(HL7Group):
     """HL7 v2 EHC_E20.PAT_INFO group.
 
     Attributes:
@@ -35,6 +35,26 @@ class EHC_E20_PAT_INFO(HL7Model):
         DIAGNOSIS (Optional[List[EHC_E20_DIAGNOSIS]]): optional
         OBX (Optional[List[OBX]]): Observation/Result, optional
     """
+
+    group_name = 'EHC_E20.PAT_INFO'
+    version = '2.8'
+    declared_members = (
+        Member('PID', _PID, 1, 1, 1, 'segment'),
+        Member('ACC', _ACC, 2, 0, None, 'segment'),
+        Member('INSURANCE', _EHC_E20_INSURANCE, 3, 1, None, 'group'),
+        Member('DIAGNOSIS', _EHC_E20_DIAGNOSIS, 4, 0, None, 'group'),
+        Member('OBX', _OBX, 5, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PID', _PID, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('ACC', _ACC, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, None, member=Member('INSURANCE', _EHC_E20_INSURANCE, 3, 1, None, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('DIAGNOSIS', _EHC_E20_DIAGNOSIS, 4, 0, None, 'group')),
+            Particle('member', (1, 5), 0, None, member=Member('OBX', _OBX, 5, 0, None, 'segment')),
+        )),
+    )
 
     PID: _PID = Field(
         title="PID",

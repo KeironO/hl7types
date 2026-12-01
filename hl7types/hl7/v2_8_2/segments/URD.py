@@ -8,11 +8,14 @@ Type: Segment
 from __future__ import annotations
 
 from pydantic import ConfigDict
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class URD(HL7Model):
+class URD(HL7Segment):
     """deprecated."""
+
+    segment_id = 'URD'
+    version = '2.8.2'
 
     pass
 

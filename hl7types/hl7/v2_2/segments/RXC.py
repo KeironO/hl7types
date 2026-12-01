@@ -10,14 +10,14 @@ from __future__ import annotations
 import re
 
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RXC(HL7Model):
+class RXC(HL7Segment):
     """PHARMACY COMPONENT ORDER (S4.8.4).
 
     Attributes
@@ -35,6 +35,9 @@ class RXC(HL7Model):
         RXC.4 - Component Units (CE) R S4.8.4.4
     """
 
+    segment_id = 'RXC'
+    version = '2.2'
+
     rxc_1: str = Field(
         validation_alias=AliasChoices(
             "rxc_1",
@@ -44,6 +47,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.1",
         title="RX Component Type",
         description="R | Item #00313 | Table 0166 - RX COMPONENT TYPE | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_2: CE = Field(
@@ -55,6 +59,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.2",
         title="Component Code",
         description="R | Item #00314",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_3: str = Field(
@@ -66,6 +71,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.3",
         title="Component Amount",
         description="R | Item #00315 | LEN:20",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxc_4: CE = Field(
@@ -77,6 +83,7 @@ class RXC(HL7Model):
         serialization_alias="RXC.4",
         title="Component Units",
         description="R | Item #00316",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     @field_validator("rxc_3", mode='before')

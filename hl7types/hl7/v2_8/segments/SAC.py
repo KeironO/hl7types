@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -23,7 +23,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class SAC(HL7Model):
+class SAC(HL7Segment):
     """Specimen Container detail (S13.4.3).
 
     Attributes
@@ -158,6 +158,9 @@ class SAC(HL7Model):
         SAC.44 - Other Environmental Factors (CWE) O rep S13.4.3.44 | 0377 - Other Environmental Factors
     """
 
+    segment_id = 'SAC'
+    version = '2.8'
+
     sac_1: Optional[EI] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -168,6 +171,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.1",
         title="External Accession Identifier",
         description="O | Item #01329",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_2: Optional[EI] = Field(
@@ -180,6 +184,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.2",
         title="Accession Identifier",
         description="O | Item #01330",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_3: Optional[EI] = Field(
@@ -192,6 +197,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.3",
         title="Container Identifier",
         description="C | Item #01331",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_4: Optional[EI] = Field(
@@ -204,6 +210,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.4",
         title="Primary (Parent) Container Identifier",
         description="C | Item #01332",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_5: Optional[EI] = Field(
@@ -216,6 +223,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.5",
         title="Equipment Container Identifier",
         description="O | Item #01333",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_7: Optional[str] = Field(
@@ -228,6 +236,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.7",
         title="Registration Date/Time",
         description="O | Item #01334",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_8: Optional[CWE] = Field(
@@ -240,6 +249,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.8",
         title="Container Status",
         description="O | Item #01335 | Table 0370 - Container Status",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_9: Optional[CWE] = Field(
@@ -252,6 +262,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.9",
         title="Carrier Type",
         description="O | Item #01336 | Table 0378 - Carrier Type",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_10: Optional[EI] = Field(
@@ -264,6 +275,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.10",
         title="Carrier Identifier",
         description="O | Item #01337",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_11: Optional[NA] = Field(
@@ -276,6 +288,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.11",
         title="Position in Carrier",
         description="O | Item #01338",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'NA', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_12: Optional[CWE] = Field(
@@ -288,6 +301,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.12",
         title="Tray Type - SAC",
         description="O | Item #01339 | Table 0379 - Tray Type",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_13: Optional[EI] = Field(
@@ -300,6 +314,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.13",
         title="Tray Identifier",
         description="O | Item #01340",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_14: Optional[NA] = Field(
@@ -312,6 +327,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.14",
         title="Position in Tray",
         description="O | Item #01341",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'NA', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_15: Optional[List[CWE]] = Field(
@@ -324,6 +340,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.15",
         title="Location",
         description="O | Item #01342 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     sac_16: Optional[str] = Field(
@@ -336,6 +353,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.16",
         title="Container Height",
         description="O | Item #01343",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_17: Optional[str] = Field(
@@ -348,6 +366,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.17",
         title="Container Diameter",
         description="O | Item #01344",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_18: Optional[str] = Field(
@@ -360,6 +379,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.18",
         title="Barrier Delta",
         description="O | Item #01345",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_19: Optional[str] = Field(
@@ -372,6 +392,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.19",
         title="Bottom Delta",
         description="O | Item #01346",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_20: Optional[CWE] = Field(
@@ -384,6 +405,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.20",
         title="Container Height/Diameter/Delta Units",
         description="O | Item #01347 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_21: Optional[str] = Field(
@@ -396,6 +418,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.21",
         title="Container Volume",
         description="O | Item #00644",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_22: Optional[str] = Field(
@@ -408,6 +431,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.22",
         title="Available Specimen Volume",
         description="O | Item #01349",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_23: Optional[str] = Field(
@@ -420,6 +444,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.23",
         title="Initial Specimen Volume",
         description="O | Item #01350",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_24: Optional[CWE] = Field(
@@ -432,6 +457,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.24",
         title="Volume Units",
         description="O | Item #01351 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_25: Optional[CWE] = Field(
@@ -444,6 +470,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.25",
         title="Separator Type",
         description="O | Item #01352 | Table 0380 - Separator Type",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_26: Optional[CWE] = Field(
@@ -456,6 +483,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.26",
         title="Cap Type",
         description="O | Item #01353 | Table 0381 - Cap Type",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_27: Optional[List[CWE]] = Field(
@@ -468,6 +496,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.27",
         title="Additive",
         description="O | Item #00647 | Table 0371 - Additive/Preservative",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     sac_28: Optional[CWE] = Field(
@@ -480,6 +509,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.28",
         title="Specimen Component",
         description="O | Item #01355 | Table 0372 - Specimen Component",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_29: Optional[SN] = Field(
@@ -492,6 +522,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.29",
         title="Dilution Factor",
         description="O | Item #01356",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_30: Optional[CWE] = Field(
@@ -504,6 +535,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.30",
         title="Treatment",
         description="O | Item #01357 | Table 0373 - Treatment",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_31: Optional[SN] = Field(
@@ -516,6 +548,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.31",
         title="Temperature",
         description="O | Item #01358",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_32: Optional[str] = Field(
@@ -528,6 +561,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.32",
         title="Hemolysis Index",
         description="O | Item #01359",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_33: Optional[CWE] = Field(
@@ -540,6 +574,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.33",
         title="Hemolysis Index Units",
         description="O | Item #01360 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_34: Optional[str] = Field(
@@ -552,6 +587,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.34",
         title="Lipemia Index",
         description="O | Item #01361",
+        json_schema_extra={"hl7_position": 34, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_35: Optional[CWE] = Field(
@@ -564,6 +600,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.35",
         title="Lipemia Index Units",
         description="O | Item #01362 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 35, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_36: Optional[str] = Field(
@@ -576,6 +613,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.36",
         title="Icterus Index",
         description="O | Item #01363",
+        json_schema_extra={"hl7_position": 36, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_37: Optional[CWE] = Field(
@@ -588,6 +626,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.37",
         title="Icterus Index Units",
         description="O | Item #01364 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 37, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_38: Optional[str] = Field(
@@ -600,6 +639,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.38",
         title="Fibrin Index",
         description="O | Item #01365",
+        json_schema_extra={"hl7_position": 38, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_39: Optional[CWE] = Field(
@@ -612,6 +652,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.39",
         title="Fibrin Index Units",
         description="O | Item #01366 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 39, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_40: Optional[List[CWE]] = Field(
@@ -626,6 +667,7 @@ class SAC(HL7Model):
         description=(
             "O | Item #01367 | Table 0374 - System Induced Contaminants"
         ),
+        json_schema_extra={"hl7_position": 40, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     sac_41: Optional[List[CWE]] = Field(
@@ -638,6 +680,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.41",
         title="Drug Interference",
         description="O | Item #01368 | Table 0382 - Drug Interference",
+        json_schema_extra={"hl7_position": 41, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     sac_42: Optional[CWE] = Field(
@@ -650,6 +693,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.42",
         title="Artificial Blood",
         description="O | Item #01369 | Table 0375 - Artificial Blood",
+        json_schema_extra={"hl7_position": 42, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     sac_43: Optional[List[CWE]] = Field(
@@ -662,6 +706,7 @@ class SAC(HL7Model):
         serialization_alias="SAC.43",
         title="Special Handling Code",
         description="O | Item #01370 | Table 0376 - Special Handling Code",
+        json_schema_extra={"hl7_position": 43, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     sac_44: Optional[List[CWE]] = Field(
@@ -676,6 +721,7 @@ class SAC(HL7Model):
         description=(
             "O | Item #01371 | Table 0377 - Other Environmental Factors"
         ),
+        json_schema_extra={"hl7_position": 44, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("sac_7", mode='before')

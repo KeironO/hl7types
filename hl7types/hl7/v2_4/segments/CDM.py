@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CK import CK
@@ -20,7 +20,7 @@ from ..datatypes.XON import XON
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CDM(HL7Model):
+class CDM(HL7Segment):
     """Charge Description Master (S8.10.2).
 
     Attributes
@@ -65,6 +65,9 @@ class CDM(HL7Model):
         CDM.13 - Room Fee Indicator (ID) O S8.10.2.13 | 0136 - Yes/no indicator
     """
 
+    segment_id = 'CDM'
+    version = '2.4'
+
     cdm_1: CE = Field(
         validation_alias=AliasChoices(
             "cdm_1",
@@ -74,6 +77,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.1",
         title="Primary Key Value - CDM",
         description="R | Item #01306 | Table 0132 - Transaction code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cdm_2: Optional[List[CE]] = Field(
@@ -88,6 +92,7 @@ class CDM(HL7Model):
         description=(
             "O | Item #00983 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cdm_3: str = Field(
@@ -99,6 +104,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.3",
         title="Charge Description Short",
         description="R | Item #00984 | LEN:20",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cdm_4: Optional[str] = Field(
@@ -111,6 +117,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.4",
         title="Charge Description Long",
         description="O | Item #00985 | LEN:250",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cdm_5: Optional[str] = Field(
@@ -123,6 +130,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.5",
         title="Description Override Indicator",
         description="O | Item #00986 | Table 0268 - Override | LEN:1",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cdm_6: Optional[List[CE]] = Field(
@@ -137,6 +145,7 @@ class CDM(HL7Model):
         description=(
             "O | Item #00987 | Table 9999 - for unknown CE data elements"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cdm_7: Optional[List[CE]] = Field(
@@ -149,6 +158,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.7",
         title="Procedure Code",
         description="O | Item #00393 | Table 0088 - Procedure Code",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cdm_8: Optional[str] = Field(
@@ -161,6 +171,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.8",
         title="Active/Inactive Flag",
         description="O | Item #00675 | Table 0183 - Active/inactive | LEN:1",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cdm_9: Optional[List[CE]] = Field(
@@ -173,6 +184,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.9",
         title="Inventory Number",
         description="O | Item #00990 | Table 0463 - Inventory number",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cdm_10: Optional[str] = Field(
@@ -185,6 +197,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.10",
         title="Resource Load",
         description="O | Item #00991 | LEN:12",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cdm_11: Optional[List[CK]] = Field(
@@ -197,6 +210,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.11",
         title="Contract Number",
         description="O | Item #00992",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CK', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cdm_12: Optional[List[XON]] = Field(
@@ -209,6 +223,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.12",
         title="Contract Organization",
         description="O | Item #00993",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cdm_13: Optional[str] = Field(
@@ -221,6 +236,7 @@ class CDM(HL7Model):
         serialization_alias="CDM.13",
         title="Room Fee Indicator",
         description="O | Item #00994 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cdm_10", mode='before')

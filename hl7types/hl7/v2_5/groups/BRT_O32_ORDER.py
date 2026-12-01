@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.BPO import BPO
 from ..segments.BTX import BTX
@@ -23,7 +23,7 @@ _BTX = BTX
 _ORC = ORC
 
 
-class BRT_O32_ORDER(HL7Model):
+class BRT_O32_ORDER(HL7Group):
     """HL7 v2 BRT_O32.ORDER group.
 
     Attributes:
@@ -32,6 +32,24 @@ class BRT_O32_ORDER(HL7Model):
         BPO (Optional[BPO]): Blood product order, optional
         BTX (Optional[List[BTX]]): Blood Product Transfusion/Disposition, optional
     """
+
+    group_name = 'BRT_O32.ORDER'
+    version = '2.5'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('TIMING', _BRT_O32_TIMING, 2, 0, None, 'group'),
+        Member('BPO', _BPO, 3, 0, 1, 'segment'),
+        Member('BTX', _BTX, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('TIMING', _BRT_O32_TIMING, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, 1, member=Member('BPO', _BPO, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('BTX', _BTX, 4, 0, None, 'segment')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

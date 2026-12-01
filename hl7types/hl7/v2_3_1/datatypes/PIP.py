@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 from .EI import EI
@@ -19,7 +19,7 @@ from .EI import EI
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class PIP(HL7Model):
+class PIP(HL7Composite):
     """Privileges (S8).
 
     Attributes
@@ -40,6 +40,9 @@ class PIP(HL7Model):
         PIP.5 (opt) - facility (EI) (EI)
     """
 
+    datatype_id = 'PIP'
+    version = '2.3.1'
+
     pip_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -49,6 +52,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.1",
         title="privilege",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pip_2: Optional[CE] = Field(
@@ -60,6 +64,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.2",
         title="privilege class",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pip_3: Optional[str] = Field(
@@ -71,6 +76,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.3",
         title="expiration date",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pip_4: Optional[str] = Field(
@@ -82,6 +88,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.4",
         title="activation date",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pip_5: Optional[EI] = Field(
@@ -93,6 +100,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.5",
         title="facility (EI)",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pip_3", "pip_4", mode='before')

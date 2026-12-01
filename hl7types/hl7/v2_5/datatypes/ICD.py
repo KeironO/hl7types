@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .TS import TS
 
 
-class ICD(HL7Model):
+class ICD(HL7Composite):
     """Insurance certification definition (S2.A.34).
 
     Attributes
@@ -29,6 +29,9 @@ class ICD(HL7Model):
         ICD.3 (opt) - Date/Time Certification Required (TS)
     """
 
+    datatype_id = 'ICD'
+    version = '2.5'
+
     icd_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -38,6 +41,7 @@ class ICD(HL7Model):
         ),
         serialization_alias="ICD.1",
         title="Certification Patient Type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     icd_2: Optional[str] = Field(
@@ -49,6 +53,7 @@ class ICD(HL7Model):
         ),
         serialization_alias="ICD.2",
         title="Certification Required",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     icd_3: Optional[TS] = Field(
@@ -60,6 +65,7 @@ class ICD(HL7Model):
         ),
         serialization_alias="ICD.3",
         title="Date/Time Certification Required",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

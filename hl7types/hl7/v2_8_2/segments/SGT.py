@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_SI = re.compile(r'\d*')
 
 
-class SGT(HL7Model):
+class SGT(HL7Segment):
     """Segment Group Trailer (S2.14.14).
 
     Attributes
@@ -28,6 +28,9 @@ class SGT(HL7Model):
         SGT.2 - Segment Group Name (ST) O S2.14.14.2
     """
 
+    segment_id = 'SGT'
+    version = '2.8.2'
+
     sgt_1: str = Field(
         validation_alias=AliasChoices(
             "sgt_1",
@@ -37,6 +40,7 @@ class SGT(HL7Model):
         serialization_alias="SGT.1",
         title="Set ID - SGT",
         description="R | Item #03394 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     sgt_2: Optional[str] = Field(
@@ -49,6 +53,7 @@ class SGT(HL7Model):
         serialization_alias="SGT.2",
         title="Segment Group Name",
         description="O | Item #03395",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("sgt_1", mode='before')

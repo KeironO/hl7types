@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CP import CP
@@ -21,7 +21,7 @@ from ..datatypes.TS import TS
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class PRC(HL7Model):
+class PRC(HL7Segment):
     """Pricing (S8.10.3).
 
     Attributes
@@ -81,6 +81,9 @@ class PRC(HL7Model):
         PRC.18 - Charge On Indicator (IS) O S8.10.3.18 | 0269 - Charge on indicator
     """
 
+    segment_id = 'PRC'
+    version = '2.4'
+
     prc_1: CE = Field(
         validation_alias=AliasChoices(
             "prc_1",
@@ -90,6 +93,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.1",
         title="Primary Key Value - PRC",
         description="R | Item #00982 | Table 0132 - Transaction code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     prc_2: Optional[List[CE]] = Field(
@@ -102,6 +106,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.2",
         title="Facility ID - PRC",
         description="O | Item #00995 | Table 0464 - Facility ID",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prc_3: Optional[List[CE]] = Field(
@@ -114,6 +119,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.3",
         title="Department",
         description="O | Item #00676 | Table 0184 - Department",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prc_4: Optional[List[str]] = Field(
@@ -126,6 +132,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.4",
         title="Valid Patient Classes",
         description="O | Item #00967 | Table 0004 - Patient class | LEN:1",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prc_5: Optional[List[CP]] = Field(
@@ -138,6 +145,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.5",
         title="Price",
         description="C | Item #00998",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prc_6: Optional[List[str]] = Field(
@@ -150,6 +158,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.6",
         title="Formula",
         description="O | Item #00999 | LEN:200",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prc_7: Optional[str] = Field(
@@ -162,6 +171,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.7",
         title="Minimum Quantity",
         description="O | Item #01000 | LEN:4",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_8: Optional[str] = Field(
@@ -174,6 +184,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.8",
         title="Maximum Quantity",
         description="O | Item #01001 | LEN:4",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_9: Optional[MO] = Field(
@@ -186,6 +197,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.9",
         title="Minimum Price",
         description="O | Item #01002",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_10: Optional[MO] = Field(
@@ -198,6 +210,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.10",
         title="Maximum Price",
         description="O | Item #01003",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_11: Optional[TS] = Field(
@@ -210,6 +223,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.11",
         title="Effective Start Date",
         description="O | Item #01004",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_12: Optional[TS] = Field(
@@ -222,6 +236,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.12",
         title="Effective End Date",
         description="O | Item #01005",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_13: Optional[str] = Field(
@@ -234,6 +249,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.13",
         title="Price Override Flag",
         description="O | Item #01006 | Table 0268 - Override | LEN:1",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_14: Optional[List[CE]] = Field(
@@ -246,6 +262,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.14",
         title="Billing Category",
         description="O | Item #01007 | Table 0293 - Billing category",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     prc_15: Optional[str] = Field(
@@ -258,6 +275,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.15",
         title="Chargeable Flag",
         description="O | Item #01008 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_16: Optional[str] = Field(
@@ -270,6 +288,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.16",
         title="Active/Inactive Flag",
         description="O | Item #00675 | Table 0183 - Active/inactive | LEN:1",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_17: Optional[MO] = Field(
@@ -282,6 +301,7 @@ class PRC(HL7Model):
         serialization_alias="PRC.17",
         title="Cost",
         description="O | Item #00989",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prc_18: Optional[str] = Field(
@@ -296,6 +316,7 @@ class PRC(HL7Model):
         description=(
             "O | Item #01009 | Table 0269 - Charge on indicator | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("prc_7", "prc_8", mode='before')

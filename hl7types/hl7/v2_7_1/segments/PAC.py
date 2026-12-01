@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.EI import EI
@@ -20,7 +20,7 @@ from ..datatypes.NA import NA
 _RE_SI = re.compile(r'\d*')
 
 
-class PAC(HL7Model):
+class PAC(HL7Segment):
     """Shipment Package (S7.18.3).
 
     Attributes
@@ -50,6 +50,9 @@ class PAC(HL7Model):
         PAC.8 - Package Risk Code (CWE) O rep S7.18.3.8 | 0489 - Risk Codes
     """
 
+    segment_id = 'PAC'
+    version = '2.7.1'
+
     pac_1: str = Field(
         validation_alias=AliasChoices(
             "pac_1",
@@ -59,6 +62,7 @@ class PAC(HL7Model):
         serialization_alias="PAC.1",
         title="Set Id - PAC",
         description="R | Item #02350 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pac_2: Optional[EI] = Field(
@@ -71,6 +75,7 @@ class PAC(HL7Model):
         serialization_alias="PAC.2",
         title="Package ID",
         description="C | Item #02351",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pac_3: Optional[EI] = Field(
@@ -83,6 +88,7 @@ class PAC(HL7Model):
         serialization_alias="PAC.3",
         title="Parent Package ID",
         description="O | Item #02352",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pac_4: Optional[NA] = Field(
@@ -95,6 +101,7 @@ class PAC(HL7Model):
         serialization_alias="PAC.4",
         title="Position in Parent Package",
         description="O | Item #02353",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NA', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pac_5: CWE = Field(
@@ -106,6 +113,7 @@ class PAC(HL7Model):
         serialization_alias="PAC.5",
         title="Package Type",
         description="R | Item #02354 | Table 0908 - Package Type",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pac_6: Optional[List[CWE]] = Field(
@@ -118,6 +126,7 @@ class PAC(HL7Model):
         serialization_alias="PAC.6",
         title="Package Condition",
         description="O | Item #02355 | Table 0544 - Container Condition",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pac_7: Optional[List[CWE]] = Field(
@@ -130,6 +139,7 @@ class PAC(HL7Model):
         serialization_alias="PAC.7",
         title="Package Handling Code",
         description="O | Item #02356 | Table 0376 - Special Handling Code",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pac_8: Optional[List[CWE]] = Field(
@@ -142,6 +152,7 @@ class PAC(HL7Model):
         serialization_alias="PAC.8",
         title="Package Risk Code",
         description="O | Item #02357 | Table 0489 - Risk Codes",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("pac_1", mode='before')

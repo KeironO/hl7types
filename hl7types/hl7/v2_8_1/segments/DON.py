@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.EI import EI
@@ -24,7 +24,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class DON(HL7Model):
+class DON(HL7Segment):
     """Donation (S4.17.1).
 
     Attributes
@@ -129,6 +129,9 @@ class DON(HL7Model):
         DON.33 - Donation Material Review Staff (XCN) R rep S4.17.1.33
     """
 
+    segment_id = 'DON'
+    version = '2.8.1'
+
     don_1: Optional[EI] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -139,6 +142,7 @@ class DON(HL7Model):
         serialization_alias="DON.1",
         title="Donation Identification Number - DIN",
         description="C | Item #03340",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     don_2: Optional[CNE] = Field(
@@ -151,6 +155,7 @@ class DON(HL7Model):
         serialization_alias="DON.2",
         title="Donation Type",
         description="C | Item #03341",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     don_3: str = Field(
@@ -162,6 +167,7 @@ class DON(HL7Model):
         serialization_alias="DON.3",
         title="Phlebotomy Start Date/Time",
         description="R | Item #03342",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_4: str = Field(
@@ -173,6 +179,7 @@ class DON(HL7Model):
         serialization_alias="DON.4",
         title="Phlebotomy End Date/Time",
         description="R | Item #03343",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_5: str = Field(
@@ -184,6 +191,7 @@ class DON(HL7Model):
         serialization_alias="DON.5",
         title="Donation Duration",
         description="R | Item #03344",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_6: CNE = Field(
@@ -195,6 +203,7 @@ class DON(HL7Model):
         serialization_alias="DON.6",
         title="Donation Duration Units",
         description="R | Item #03345 | Table 0932 - Donation Duration Units",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_7: List[CNE] = Field(
@@ -207,6 +216,7 @@ class DON(HL7Model):
         serialization_alias="DON.7",
         title="Intended Procedure Type",
         description="R | Item #03346 | Table 0933 - Intended Procedure Type",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     don_8: List[CNE] = Field(
@@ -219,6 +229,7 @@ class DON(HL7Model):
         serialization_alias="DON.8",
         title="Actual Procedure Type",
         description="R | Item #03347 | Table 0933 - Intended Procedure Type",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     don_9: str = Field(
@@ -230,6 +241,7 @@ class DON(HL7Model):
         serialization_alias="DON.9",
         title="Donor Eligibility Flag",
         description="R | Item #03348 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_10: List[CNE] = Field(
@@ -242,6 +254,7 @@ class DON(HL7Model):
         serialization_alias="DON.10",
         title="Donor Eligibility Procedure Type",
         description="R | Item #03349 | Table 0933 - Intended Procedure Type",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     don_11: str = Field(
@@ -253,6 +266,7 @@ class DON(HL7Model):
         serialization_alias="DON.11",
         title="Donor Eligibility Date",
         description="R | Item #03350",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_12: CNE = Field(
@@ -264,6 +278,7 @@ class DON(HL7Model):
         serialization_alias="DON.12",
         title="Process Interruption",
         description="R | Item #03351 | Table 0923 - Process Interruption",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_13: CNE = Field(
@@ -277,6 +292,7 @@ class DON(HL7Model):
         description=(
             "R | Item #03352 | Table 0935 - Process Interruption Reason"
         ),
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_14: List[CNE] = Field(
@@ -289,6 +305,7 @@ class DON(HL7Model):
         serialization_alias="DON.14",
         title="Phlebotomy Issue",
         description="R | Item #03353 | Table 0925 - Phlebotomy Issue",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     don_15: str = Field(
@@ -300,6 +317,7 @@ class DON(HL7Model):
         serialization_alias="DON.15",
         title="Intended Recipient Blood Relative",
         description="R | Item #03354 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_16: XPN = Field(
@@ -311,6 +329,7 @@ class DON(HL7Model):
         serialization_alias="DON.16",
         title="Intended Recipient Name",
         description="R | Item #03355",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'XPN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_17: str = Field(
@@ -322,6 +341,7 @@ class DON(HL7Model):
         serialization_alias="DON.17",
         title="Intended Recipient DOB",
         description="R | Item #03356",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_18: XON = Field(
@@ -333,6 +353,7 @@ class DON(HL7Model):
         serialization_alias="DON.18",
         title="Intended Recipient Facility",
         description="R | Item #03357",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'XON', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_19: str = Field(
@@ -344,6 +365,7 @@ class DON(HL7Model):
         serialization_alias="DON.19",
         title="Intended Recipient Procedure Date",
         description="R | Item #03358",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_20: XPN = Field(
@@ -355,6 +377,7 @@ class DON(HL7Model):
         serialization_alias="DON.20",
         title="Intended Recipient Ordering Provider",
         description="R | Item #03359",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'XPN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_21: CNE = Field(
@@ -366,6 +389,7 @@ class DON(HL7Model):
         serialization_alias="DON.21",
         title="Phlebotomy Status",
         description="R | Item #03360 | Table 0926 - Phlebotomy Status",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_22: CNE = Field(
@@ -377,6 +401,7 @@ class DON(HL7Model):
         serialization_alias="DON.22",
         title="Arm Stick",
         description="R | Item #03361 | Table 0927 - Arm Stick",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CNE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_23: XPN = Field(
@@ -388,6 +413,7 @@ class DON(HL7Model):
         serialization_alias="DON.23",
         title="Bleed Start Phlebotomist",
         description="R | Item #03362",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'XPN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_24: XPN = Field(
@@ -399,6 +425,7 @@ class DON(HL7Model):
         serialization_alias="DON.24",
         title="Bleed End Phlebotomist",
         description="R | Item #03363",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'XPN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_25: str = Field(
@@ -410,6 +437,7 @@ class DON(HL7Model):
         serialization_alias="DON.25",
         title="Aphaeresis Type Machine",
         description="R | Item #03364",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_26: str = Field(
@@ -421,6 +449,7 @@ class DON(HL7Model):
         serialization_alias="DON.26",
         title="Aphaeresis Machine Serial Number",
         description="R | Item #03365",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_27: str = Field(
@@ -432,6 +461,7 @@ class DON(HL7Model):
         serialization_alias="DON.27",
         title="Donor Reaction",
         description="R | Item #03366 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_28: XPN = Field(
@@ -443,6 +473,7 @@ class DON(HL7Model):
         serialization_alias="DON.28",
         title="Final Review Staff ID",
         description="R | Item #03367",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'XPN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_29: str = Field(
@@ -454,6 +485,7 @@ class DON(HL7Model):
         serialization_alias="DON.29",
         title="Final Review Date/Time",
         description="R | Item #03368",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_30: str = Field(
@@ -465,6 +497,7 @@ class DON(HL7Model):
         serialization_alias="DON.30",
         title="Number of Tubes Collected",
         description="R | Item #03369",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_31: List[EI] = Field(
@@ -477,6 +510,7 @@ class DON(HL7Model):
         serialization_alias="DON.31",
         title="Donation Sample Identifier",
         description="R | Item #03370",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     don_32: XCN = Field(
@@ -488,6 +522,7 @@ class DON(HL7Model):
         serialization_alias="DON.32",
         title="Donation Accept Staff",
         description="R | Item #03371",
+        json_schema_extra={"hl7_position": 32, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     don_33: List[XCN] = Field(
@@ -500,6 +535,7 @@ class DON(HL7Model):
         serialization_alias="DON.33",
         title="Donation Material Review Staff",
         description="R | Item #03372",
+        json_schema_extra={"hl7_position": 33, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     @field_validator("don_3", "don_4", "don_11", "don_17", "don_19", "don_29", mode='before')

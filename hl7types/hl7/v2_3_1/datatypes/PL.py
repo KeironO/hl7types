@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .HD import HD
 
 
-class PL(HL7Model):
+class PL(HL7Composite):
     """Person location (S2.8.28).
 
     Attributes
@@ -47,6 +47,9 @@ class PL(HL7Model):
         PL.9 (opt) - Location description (ST)
     """
 
+    datatype_id = 'PL'
+    version = '2.3.1'
+
     pl_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -56,6 +59,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.1",
         title="point of care",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_2: Optional[str] = Field(
@@ -67,6 +71,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.2",
         title="room",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_3: Optional[str] = Field(
@@ -78,6 +83,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.3",
         title="bed",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_4: Optional[HD] = Field(
@@ -89,6 +95,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.4",
         title="facility (HD)",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_5: Optional[str] = Field(
@@ -100,6 +107,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.5",
         title="location status",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_6: Optional[str] = Field(
@@ -111,6 +119,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.6",
         title="person location type",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_7: Optional[str] = Field(
@@ -122,6 +131,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.7",
         title="building",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_8: Optional[str] = Field(
@@ -133,6 +143,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.8",
         title="floor",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pl_9: Optional[str] = Field(
@@ -144,6 +155,7 @@ class PL(HL7Model):
         ),
         serialization_alias="PL.9",
         title="Location description",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

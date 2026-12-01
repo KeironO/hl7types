@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.CTD import CTD
 from ..segments.ERR import ERR
@@ -41,7 +41,7 @@ _SFT = SFT
 _UAC = UAC
 
 
-class EHC_E13(HL7Model):
+class EHC_E13(HL7Message):
     """Additional Information Response (S16.3.1).
 
     Attributes:
@@ -59,6 +59,42 @@ class EHC_E13(HL7Model):
         PSL (Optional[PSL]): Product/Service Line Item, optional
         REQUEST (List[EHC_E13_REQUEST]): required
     """
+
+    structure_id = 'EHC_E13'
+    version = '2.7'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('UAC', _UAC, 3, 0, None, 'segment'),
+        Member('MSA', _MSA, 4, 1, 1, 'segment'),
+        Member('ERR', _ERR, 5, 0, None, 'segment'),
+        Member('RFI', _RFI, 6, 1, 1, 'segment'),
+        Member('CTD', _CTD, 7, 0, None, 'segment'),
+        Member('IVC', _IVC, 8, 1, 1, 'segment'),
+        Member('PSS', _PSS, 9, 1, 1, 'segment'),
+        Member('PSG', _PSG, 10, 1, 1, 'segment'),
+        Member('PID', _PID, 11, 0, 1, 'segment'),
+        Member('PSL', _PSL, 12, 0, 1, 'segment'),
+        Member('REQUEST', _EHC_E13_REQUEST, 13, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('UAC', _UAC, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 1, 1, member=Member('MSA', _MSA, 4, 1, 1, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('ERR', _ERR, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 1, 1, member=Member('RFI', _RFI, 6, 1, 1, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('CTD', _CTD, 7, 0, None, 'segment')),
+            Particle('member', (1, 8), 1, 1, member=Member('IVC', _IVC, 8, 1, 1, 'segment')),
+            Particle('member', (1, 9), 1, 1, member=Member('PSS', _PSS, 9, 1, 1, 'segment')),
+            Particle('member', (1, 10), 1, 1, member=Member('PSG', _PSG, 10, 1, 1, 'segment')),
+            Particle('member', (1, 11), 0, 1, member=Member('PID', _PID, 11, 0, 1, 'segment')),
+            Particle('member', (1, 12), 0, 1, member=Member('PSL', _PSL, 12, 0, 1, 'segment')),
+            Particle('member', (1, 13), 1, None, member=Member('REQUEST', _EHC_E13_REQUEST, 13, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

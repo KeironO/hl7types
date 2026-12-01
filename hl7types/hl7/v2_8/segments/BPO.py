@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.PL import PL
@@ -23,7 +23,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class BPO(HL7Model):
+class BPO(HL7Segment):
     """Blood product order (S4.14.1).
 
     Attributes
@@ -71,6 +71,9 @@ class BPO(HL7Model):
         BPO.14 - BP Informed Consent Indicator (ID) O S4.14.1.14 | 0136 - Yes/no Indicator
     """
 
+    segment_id = 'BPO'
+    version = '2.8'
+
     bpo_1: str = Field(
         validation_alias=AliasChoices(
             "bpo_1",
@@ -80,6 +83,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.1",
         title="Set ID - BPO",
         description="R | Item #01700 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bpo_2: CWE = Field(
@@ -91,6 +95,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.2",
         title="BP Universal Service Identifier",
         description="R | Item #01701 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bpo_3: Optional[List[CWE]] = Field(
@@ -105,6 +110,7 @@ class BPO(HL7Model):
         description=(
             "O | Item #01702 | Table 0508 - Blood Product Processing Requirements"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     bpo_4: str = Field(
@@ -116,6 +122,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.4",
         title="BP Quantity",
         description="R | Item #01703",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     bpo_5: Optional[str] = Field(
@@ -128,6 +135,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.5",
         title="BP Amount",
         description="O | Item #01704",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpo_6: Optional[CWE] = Field(
@@ -140,6 +148,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.6",
         title="BP Units",
         description="O | Item #01705 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpo_7: Optional[str] = Field(
@@ -152,6 +161,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.7",
         title="BP Intended Use Date/Time",
         description="O | Item #01706",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpo_8: Optional[PL] = Field(
@@ -164,6 +174,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.8",
         title="BP Intended Dispense From Location",
         description="O | Item #01707",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpo_9: Optional[XAD] = Field(
@@ -176,6 +187,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.9",
         title="BP Intended Dispense From Address",
         description="O | Item #01708",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpo_10: Optional[str] = Field(
@@ -188,6 +200,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.10",
         title="BP Requested Dispense Date/Time",
         description="O | Item #01709",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpo_11: Optional[PL] = Field(
@@ -200,6 +213,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.11",
         title="BP Requested Dispense To Location",
         description="O | Item #01710",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpo_12: Optional[XAD] = Field(
@@ -212,6 +226,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.12",
         title="BP Requested Dispense To Address",
         description="O | Item #01711",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     bpo_13: Optional[List[CWE]] = Field(
@@ -224,6 +239,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.13",
         title="BP Indication for Use",
         description="O | Item #01712 | Table 0509 - Indication for Use",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     bpo_14: Optional[str] = Field(
@@ -236,6 +252,7 @@ class BPO(HL7Model):
         serialization_alias="BPO.14",
         title="BP Informed Consent Indicator",
         description="O | Item #01713 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("bpo_1", mode='before')

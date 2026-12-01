@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ADJ import ADJ
 from ..segments.PSL import PSL
@@ -18,13 +18,27 @@ _ADJ = ADJ
 _PSL = PSL
 
 
-class EHC_E15_PSL_ITEM_INFO(HL7Model):
+class EHC_E15_PSL_ITEM_INFO(HL7Group):
     """HL7 v2 EHC_E15.PSL_ITEM_INFO group.
 
     Attributes:
         PSL (PSL): Product/Service Line Item, required
         ADJ (Optional[List[ADJ]]): Adjustment, optional
     """
+
+    group_name = 'EHC_E15.PSL_ITEM_INFO'
+    version = '2.7.1'
+    declared_members = (
+        Member('PSL', _PSL, 1, 1, 1, 'segment'),
+        Member('ADJ', _ADJ, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PSL', _PSL, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('ADJ', _ADJ, 2, 0, None, 'segment')),
+        )),
+    )
 
     PSL: _PSL = Field(
         title="PSL",

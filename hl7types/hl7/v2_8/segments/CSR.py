@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.CX import CX
@@ -22,7 +22,7 @@ from ..datatypes.XCN import XCN
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class CSR(HL7Model):
+class CSR(HL7Segment):
     """Clinical Study Registration (S7.8.1).
 
     Attributes
@@ -76,6 +76,9 @@ class CSR(HL7Model):
         CSR.16 - Reason Ended Study (CWE) C S7.8.1.16 | 9999 - no table for CE
     """
 
+    segment_id = 'CSR'
+    version = '2.8'
+
     csr_1: EI = Field(
         validation_alias=AliasChoices(
             "csr_1",
@@ -85,6 +88,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.1",
         title="Sponsor Study ID",
         description="R | Item #01011",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csr_2: Optional[EI] = Field(
@@ -97,6 +101,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.2",
         title="Alternate Study ID",
         description="O | Item #01036",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_3: Optional[CWE] = Field(
@@ -109,6 +114,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.3",
         title="Institution Registering the Patient",
         description="O | Item #01037 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_4: CX = Field(
@@ -120,6 +126,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.4",
         title="Sponsor Patient ID",
         description="R | Item #01038",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CX', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csr_5: Optional[CX] = Field(
@@ -132,6 +139,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.5",
         title="Alternate Patient ID - CSR",
         description="O | Item #01039",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_6: str = Field(
@@ -143,6 +151,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.6",
         title="Date/Time of Patient Study Registration",
         description="R | Item #01040",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     csr_7: Optional[List[XCN]] = Field(
@@ -155,6 +164,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.7",
         title="Person Performing Study Registration",
         description="O | Item #01041",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     csr_8: List[XCN] = Field(
@@ -167,6 +177,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.8",
         title="Study Authorizing Provider",
         description="R | Item #01042",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XCN', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     csr_9: Optional[str] = Field(
@@ -179,6 +190,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.9",
         title="Date/Time Patient Study Consent Signed",
         description="C | Item #01043",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_10: Optional[CWE] = Field(
@@ -191,6 +203,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.10",
         title="Patient Study Eligibility Status",
         description="C | Item #01044 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_11: Optional[List[str]] = Field(
@@ -203,6 +216,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.11",
         title="Study Randomization Date/time",
         description="O | Item #01045",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 3},
     )
 
     csr_12: Optional[List[CWE]] = Field(
@@ -215,6 +229,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.12",
         title="Randomized Study Arm",
         description="O | Item #01046 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 3},
     )
 
     csr_13: Optional[List[CWE]] = Field(
@@ -227,6 +242,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.13",
         title="Stratum for Study Randomization",
         description="O | Item #01047 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 3},
     )
 
     csr_14: Optional[CWE] = Field(
@@ -239,6 +255,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.14",
         title="Patient Evaluability Status",
         description="C | Item #01048 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_15: Optional[str] = Field(
@@ -251,6 +268,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.15",
         title="Date/Time Ended Study",
         description="C | Item #01049",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     csr_16: Optional[CWE] = Field(
@@ -263,6 +281,7 @@ class CSR(HL7Model):
         serialization_alias="CSR.16",
         title="Reason Ended Study",
         description="C | Item #01050 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("csr_6", "csr_9", "csr_11", "csr_15", mode='before')

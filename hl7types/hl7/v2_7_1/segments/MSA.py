@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class MSA(HL7Model):
+class MSA(HL7Segment):
     """Message Acknowledgment (S2.14.8).
 
     Attributes
@@ -37,6 +37,9 @@ class MSA(HL7Model):
         MSA.8 - Message Waiting Priority (ID) O S2.14.8.8 | 0520 - Message Waiting Priority
     """
 
+    segment_id = 'MSA'
+    version = '2.7.1'
+
     msa_1: str = Field(
         validation_alias=AliasChoices(
             "msa_1",
@@ -48,6 +51,7 @@ class MSA(HL7Model):
         description=(
             "R | Item #00018 | Table 0008 - Acknowledgment Code | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     msa_2: str = Field(
@@ -59,6 +63,7 @@ class MSA(HL7Model):
         serialization_alias="MSA.2",
         title="Message Control ID",
         description="R | Item #00010 | LEN:199",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     msa_4: Optional[str] = Field(
@@ -71,6 +76,7 @@ class MSA(HL7Model):
         serialization_alias="MSA.4",
         title="Expected Sequence Number",
         description="O | Item #00021",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msa_7: Optional[str] = Field(
@@ -83,6 +89,7 @@ class MSA(HL7Model):
         serialization_alias="MSA.7",
         title="Message Waiting Number",
         description="O | Item #01827",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     msa_8: Optional[str] = Field(
@@ -97,6 +104,7 @@ class MSA(HL7Model):
         description=(
             "O | Item #01828 | Table 0520 - Message Waiting Priority | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("msa_4", "msa_7", mode='before')

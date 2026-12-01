@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.OBX import OBX
@@ -22,7 +22,7 @@ _SID = SID
 _TCD = TCD
 
 
-class OUL_R21_OBSERVATION(HL7Model):
+class OUL_R21_OBSERVATION(HL7Group):
     """HL7 v2 OUL_R21.OBSERVATION group.
 
     Attributes:
@@ -31,6 +31,24 @@ class OUL_R21_OBSERVATION(HL7Model):
         SID (Optional[List[SID]]): Substance Identifier, optional
         NTE (Optional[List[NTE]]): Notes and Comments, optional
     """
+
+    group_name = 'OUL_R21.OBSERVATION'
+    version = '2.4'
+    declared_members = (
+        Member('OBX', _OBX, 1, 0, 1, 'segment'),
+        Member('TCD', _TCD, 2, 0, 1, 'segment'),
+        Member('SID', _SID, 3, 0, None, 'segment'),
+        Member('NTE', _NTE, 4, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('OBX', _OBX, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('TCD', _TCD, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('SID', _SID, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('NTE', _NTE, 4, 0, None, 'segment')),
+        )),
+    )
 
     OBX: Optional[_OBX] = Field(
         default=None,

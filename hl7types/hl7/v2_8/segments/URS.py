@@ -8,11 +8,14 @@ Type: Segment
 from __future__ import annotations
 
 from pydantic import ConfigDict
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class URS(HL7Model):
+class URS(HL7Segment):
     """withdrawn."""
+
+    segment_id = 'URS'
+    version = '2.8'
 
     pass
 

@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.ED import ED
@@ -23,7 +23,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class CER(HL7Model):
+class CER(HL7Segment):
     """Certificate Detail (S15.4.2).
 
     Attributes
@@ -122,6 +122,9 @@ class CER(HL7Model):
         CER.31 - Certificate Status Code (CWE) O S15.4.2.31 | 0536 - Certificate Status
     """
 
+    segment_id = 'CER'
+    version = '2.6'
+
     cer_1: str = Field(
         validation_alias=AliasChoices(
             "cer_1",
@@ -131,6 +134,7 @@ class CER(HL7Model):
         serialization_alias="CER.1",
         title="Set ID - CER",
         description="R | Item #01856 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cer_2: Optional[str] = Field(
@@ -143,6 +147,7 @@ class CER(HL7Model):
         serialization_alias="CER.2",
         title="Serial Number",
         description="O | Item #01857 | LEN:80",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_3: Optional[str] = Field(
@@ -155,6 +160,7 @@ class CER(HL7Model):
         serialization_alias="CER.3",
         title="Version",
         description="O | Item #01858 | LEN:80",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_4: Optional[XON] = Field(
@@ -167,6 +173,7 @@ class CER(HL7Model):
         serialization_alias="CER.4",
         title="Granting Authority",
         description="O | Item #01859",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_5: Optional[XCN] = Field(
@@ -179,6 +186,7 @@ class CER(HL7Model):
         serialization_alias="CER.5",
         title="Issuing Authority",
         description="O | Item #01860",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_6: Optional[ED] = Field(
@@ -191,6 +199,7 @@ class CER(HL7Model):
         serialization_alias="CER.6",
         title="Signature of Issuing Authority",
         description="O | Item #01861",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ED', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_7: Optional[str] = Field(
@@ -203,6 +212,7 @@ class CER(HL7Model):
         serialization_alias="CER.7",
         title="Granting Country",
         description="O | Item #01862 | Table 0399 - Country code | LEN:3",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_8: Optional[CWE] = Field(
@@ -215,6 +225,7 @@ class CER(HL7Model):
         serialization_alias="CER.8",
         title="Granting State/Province",
         description="O | Item #01863 | Table 0347 - State/province",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_9: Optional[CWE] = Field(
@@ -227,6 +238,7 @@ class CER(HL7Model):
         serialization_alias="CER.9",
         title="Granting County/Parish",
         description="O | Item #01864 | Table 0289 - County/parish",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_10: Optional[CWE] = Field(
@@ -239,6 +251,7 @@ class CER(HL7Model):
         serialization_alias="CER.10",
         title="Certificate Type",
         description="O | Item #01865",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_11: Optional[CWE] = Field(
@@ -251,6 +264,7 @@ class CER(HL7Model):
         serialization_alias="CER.11",
         title="Certificate Domain",
         description="O | Item #01866",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_12: Optional[str] = Field(
@@ -263,6 +277,7 @@ class CER(HL7Model):
         serialization_alias="CER.12",
         title="Subject ID",
         description="C | Item #01867 | LEN:250",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_13: str = Field(
@@ -274,6 +289,7 @@ class CER(HL7Model):
         serialization_alias="CER.13",
         title="Subject Name",
         description="R | Item #01907 | LEN:250",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     cer_14: Optional[List[CWE]] = Field(
@@ -286,6 +302,7 @@ class CER(HL7Model):
         serialization_alias="CER.14",
         title="Subject Directory Attribute Extension",
         description="O | Item #01868",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cer_15: Optional[CWE] = Field(
@@ -298,6 +315,7 @@ class CER(HL7Model):
         serialization_alias="CER.15",
         title="Subject Public Key Info",
         description="O | Item #01869",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_16: Optional[CWE] = Field(
@@ -310,6 +328,7 @@ class CER(HL7Model):
         serialization_alias="CER.16",
         title="Authority Key Identifier",
         description="O | Item #01870",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_17: Optional[str] = Field(
@@ -322,6 +341,7 @@ class CER(HL7Model):
         serialization_alias="CER.17",
         title="Basic Constraint",
         description="O | Item #01871 | Table 0136 - Yes/no indicator | LEN:250",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_18: Optional[List[CWE]] = Field(
@@ -334,6 +354,7 @@ class CER(HL7Model):
         serialization_alias="CER.18",
         title="CRL Distribution Point",
         description="O | Item #01872",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cer_19: Optional[str] = Field(
@@ -346,6 +367,7 @@ class CER(HL7Model):
         serialization_alias="CER.19",
         title="Jurisdiction Country",
         description="O | Item #01875 | Table 0399 - Country code | LEN:3",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_20: Optional[CWE] = Field(
@@ -358,6 +380,7 @@ class CER(HL7Model):
         serialization_alias="CER.20",
         title="Jurisdiction State/Province",
         description="O | Item #01873 | Table 0347 - State/province",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_21: Optional[CWE] = Field(
@@ -370,6 +393,7 @@ class CER(HL7Model):
         serialization_alias="CER.21",
         title="Jurisdiction County/Parish",
         description="O | Item #01874 | Table 0289 - County/parish",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_22: Optional[List[CWE]] = Field(
@@ -382,6 +406,7 @@ class CER(HL7Model):
         serialization_alias="CER.22",
         title="Jurisdiction Breadth",
         description="O | Item #01895 | Table 0547 - Jurisdictional Breadth",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     cer_23: Optional[str] = Field(
@@ -394,6 +419,7 @@ class CER(HL7Model):
         serialization_alias="CER.23",
         title="Granting Date",
         description="O | Item #01876 | LEN:24",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_24: Optional[str] = Field(
@@ -406,6 +432,7 @@ class CER(HL7Model):
         serialization_alias="CER.24",
         title="Issuing Date",
         description="O | Item #01877 | LEN:24",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_25: Optional[str] = Field(
@@ -418,6 +445,7 @@ class CER(HL7Model):
         serialization_alias="CER.25",
         title="Activation Date",
         description="O | Item #01878 | LEN:24",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_26: Optional[str] = Field(
@@ -430,6 +458,7 @@ class CER(HL7Model):
         serialization_alias="CER.26",
         title="Inactivation Date",
         description="O | Item #01879 | LEN:24",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_27: Optional[str] = Field(
@@ -442,6 +471,7 @@ class CER(HL7Model):
         serialization_alias="CER.27",
         title="Expiration Date",
         description="O | Item #01880 | LEN:24",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_28: Optional[str] = Field(
@@ -454,6 +484,7 @@ class CER(HL7Model):
         serialization_alias="CER.28",
         title="Renewal Date",
         description="O | Item #01881 | LEN:24",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_29: Optional[str] = Field(
@@ -466,6 +497,7 @@ class CER(HL7Model):
         serialization_alias="CER.29",
         title="Revocation Date",
         description="O | Item #01882 | LEN:24",
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_30: Optional[CWE] = Field(
@@ -478,6 +510,7 @@ class CER(HL7Model):
         serialization_alias="CER.30",
         title="Revocation Reason Code",
         description="O | Item #01883",
+        json_schema_extra={"hl7_position": 30, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cer_31: Optional[CWE] = Field(
@@ -490,6 +523,7 @@ class CER(HL7Model):
         serialization_alias="CER.31",
         title="Certificate Status Code",
         description="O | Item #01884 | Table 0536 - Certificate Status",
+        json_schema_extra={"hl7_position": 31, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cer_1", mode='before')

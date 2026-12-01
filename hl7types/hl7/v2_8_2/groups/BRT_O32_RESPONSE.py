@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ARV import ARV
 from ..segments.PID import PID
@@ -21,7 +21,7 @@ _BRT_O32_ORDER = BRT_O32_ORDER
 _PID = PID
 
 
-class BRT_O32_RESPONSE(HL7Model):
+class BRT_O32_RESPONSE(HL7Group):
     """HL7 v2 BRT_O32.RESPONSE group.
 
     Attributes:
@@ -29,6 +29,22 @@ class BRT_O32_RESPONSE(HL7Model):
         ARV (Optional[List[ARV]]): Access Restriction, optional
         ORDER (Optional[List[BRT_O32_ORDER]]): optional
     """
+
+    group_name = 'BRT_O32.RESPONSE'
+    version = '2.8.2'
+    declared_members = (
+        Member('PID', _PID, 1, 0, 1, 'segment'),
+        Member('ARV', _ARV, 2, 0, None, 'segment'),
+        Member('ORDER', _BRT_O32_ORDER, 3, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('PID', _PID, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('ARV', _ARV, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ORDER', _BRT_O32_ORDER, 3, 0, None, 'group')),
+        )),
+    )
 
     PID: Optional[_PID] = Field(
         default=None,

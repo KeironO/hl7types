@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.NTE import NTE
 from ..segments.OBR import OBR
@@ -21,7 +21,7 @@ _OBR = OBR
 _REF_I12_OBSERVATION = REF_I12_OBSERVATION
 
 
-class REF_I12_RESULTS(HL7Model):
+class REF_I12_RESULTS(HL7Group):
     """HL7 v2 REF_I12.RESULTS group.
 
     Attributes:
@@ -29,6 +29,22 @@ class REF_I12_RESULTS(HL7Model):
         NTE (Optional[List[NTE]]): Notes and comments segment, optional
         OBSERVATION (Optional[List[REF_I12_OBSERVATION]]): optional
     """
+
+    group_name = 'REF_I12.RESULTS'
+    version = '2.3'
+    declared_members = (
+        Member('OBR', _OBR, 1, 1, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+        Member('OBSERVATION', _REF_I12_OBSERVATION, 3, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('OBR', _OBR, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('OBSERVATION', _REF_I12_OBSERVATION, 3, 0, None, 'group')),
+        )),
+    )
 
     OBR: _OBR = Field(
         title="OBR",

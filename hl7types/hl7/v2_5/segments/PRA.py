@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.PIP import PIP
@@ -22,7 +22,7 @@ _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 _RE_SI = re.compile(r'\d*')
 
 
-class PRA(HL7Model):
+class PRA(HL7Segment):
     """Practitioner Detail (S15.4.6).
 
     Attributes
@@ -64,6 +64,9 @@ class PRA(HL7Model):
         PRA.12 - Set ID - PRA (SI) C S15.4.6.12
     """
 
+    segment_id = 'PRA'
+    version = '2.5'
+
     pra_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -74,6 +77,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.1",
         title="Primary Key Value - PRA",
         description="C | Item #00685 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pra_2: Optional[List[CE]] = Field(
@@ -86,6 +90,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.2",
         title="Practitioner Group",
         description="O | Item #00686 | Table 0358 - Practitioner group",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pra_3: Optional[List[str]] = Field(
@@ -100,6 +105,7 @@ class PRA(HL7Model):
         description=(
             "O | Item #00687 | Table 0186 - Practitioner category | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pra_4: Optional[str] = Field(
@@ -112,6 +118,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.4",
         title="Provider Billing",
         description="O | Item #00688 | Table 0187 - Provider billing | LEN:1",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pra_5: Optional[List[SPD]] = Field(
@@ -124,6 +131,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.5",
         title="Specialty",
         description="O | Item #00689 | Table 0337 - Certification status",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'SPD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pra_6: Optional[List[PLN]] = Field(
@@ -138,6 +146,7 @@ class PRA(HL7Model):
         description=(
             "O | Item #00690 | Table 0338 - Practitioner ID number type"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'PLN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pra_7: Optional[List[PIP]] = Field(
@@ -150,6 +159,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.7",
         title="Privileges",
         description="O | Item #00691",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'PIP', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pra_8: Optional[str] = Field(
@@ -162,6 +172,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.8",
         title="Date Entered Practice",
         description="O | Item #01296 | LEN:8",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pra_9: Optional[CE] = Field(
@@ -174,6 +185,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.9",
         title="Institution",
         description="O | Item #01613 | Table 0537 - Institution",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pra_10: Optional[str] = Field(
@@ -186,6 +198,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.10",
         title="Date Left Practice",
         description="O | Item #01348 | LEN:8",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pra_11: Optional[List[CE]] = Field(
@@ -200,6 +213,7 @@ class PRA(HL7Model):
         description=(
             "O | Item #01388 | Table 0401 - Government reimbursement program"
         ),
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pra_12: Optional[str] = Field(
@@ -212,6 +226,7 @@ class PRA(HL7Model):
         serialization_alias="PRA.12",
         title="Set ID - PRA",
         description="C | Item #01616 | LEN:60",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'SI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pra_8", "pra_10", mode='before')

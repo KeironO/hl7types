@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 from .EI import EI
@@ -19,7 +19,7 @@ from .EI import EI
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class PIP(HL7Model):
+class PIP(HL7Composite):
     """Practitioner institutional privileges (S2.A.53).
 
     Attributes
@@ -40,6 +40,9 @@ class PIP(HL7Model):
         PIP.5 (opt) - Facility (EI)
     """
 
+    datatype_id = 'PIP'
+    version = '2.8.2'
+
     pip_1: CWE = Field(
         validation_alias=AliasChoices(
             "pip_1",
@@ -48,6 +51,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.1",
         title="Privilege",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pip_2: Optional[CWE] = Field(
@@ -59,6 +63,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.2",
         title="Privilege Class",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pip_3: Optional[str] = Field(
@@ -70,6 +75,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.3",
         title="Expiration Date",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pip_4: Optional[str] = Field(
@@ -81,6 +87,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.4",
         title="Activation Date",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pip_5: Optional[EI] = Field(
@@ -92,6 +99,7 @@ class PIP(HL7Model):
         ),
         serialization_alias="PIP.5",
         title="Facility",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pip_3", "pip_4", mode='before')

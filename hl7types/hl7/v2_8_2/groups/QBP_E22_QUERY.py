@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.QPD import QPD
 from ..segments.RCP import RCP
@@ -18,13 +18,27 @@ _QPD = QPD
 _RCP = RCP
 
 
-class QBP_E22_QUERY(HL7Model):
+class QBP_E22_QUERY(HL7Group):
     """HL7 v2 QBP_E22.QUERY group.
 
     Attributes:
         QPD (Optional[QPD]): Query Parameter Definition, optional
         RCP (Optional[RCP]): Response Control Parameter, optional
     """
+
+    group_name = 'QBP_E22.QUERY'
+    version = '2.8.2'
+    declared_members = (
+        Member('QPD', _QPD, 1, 0, 1, 'segment'),
+        Member('RCP', _RCP, 2, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('choice', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('QPD', _QPD, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('RCP', _RCP, 2, 1, 1, 'segment')),
+        )),
+    )
 
     QPD: Optional[_QPD] = Field(
         default=None,

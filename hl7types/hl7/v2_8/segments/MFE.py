@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.XCN import XCN
 from ..datatypes.varies import varies
@@ -20,7 +20,7 @@ from ..datatypes.varies import varies
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class MFE(HL7Model):
+class MFE(HL7Segment):
     """Master File Entry (S8.5.2).
 
     Attributes
@@ -47,6 +47,9 @@ class MFE(HL7Model):
         MFE.7 - Entered By (XCN) O S2.14.10.5
     """
 
+    segment_id = 'MFE'
+    version = '2.8'
+
     mfe_1: str = Field(
         validation_alias=AliasChoices(
             "mfe_1",
@@ -58,6 +61,7 @@ class MFE(HL7Model):
         description=(
             "R | Item #00664 | Table 0180 - Record-level Event Code | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfe_2: Optional[str] = Field(
@@ -70,6 +74,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.2",
         title="MFN Control ID",
         description="C | Item #00665",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfe_3: Optional[str] = Field(
@@ -82,6 +87,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.3",
         title="Effective Date/Time",
         description="O | Item #00662",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfe_4: List[varies] = Field(
@@ -94,6 +100,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.4",
         title="Primary Key Value - MFE",
         description="R | Item #00667 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'varies', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     mfe_5: List[str] = Field(
@@ -108,6 +115,7 @@ class MFE(HL7Model):
         description=(
             "R | Item #01319 | Table 0355 - Primary Key Value Type | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     mfe_6: Optional[str] = Field(
@@ -120,6 +128,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.6",
         title="Entered Date/Time",
         description="O | Item #00661",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfe_7: Optional[XCN] = Field(
@@ -132,6 +141,7 @@ class MFE(HL7Model):
         serialization_alias="MFE.7",
         title="Entered By",
         description="O | Item #00224",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("mfe_3", "mfe_6", mode='before')

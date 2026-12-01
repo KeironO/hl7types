@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ACC import ACC
 from ..segments.OBX import OBX
@@ -29,7 +29,7 @@ _PV1 = PV1
 _PV2 = PV2
 
 
-class EHC_E01_PATIENT_INFO(HL7Model):
+class EHC_E01_PATIENT_INFO(HL7Group):
     """HL7 v2 EHC_E01.PATIENT_INFO group.
 
     Attributes:
@@ -41,6 +41,30 @@ class EHC_E01_PATIENT_INFO(HL7Model):
         DIAGNOSIS (Optional[List[EHC_E01_DIAGNOSIS]]): optional
         OBX (Optional[List[OBX]]): Observation/Result, optional
     """
+
+    group_name = 'EHC_E01.PATIENT_INFO'
+    version = '2.7.1'
+    declared_members = (
+        Member('PID', _PID, 1, 1, 1, 'segment'),
+        Member('PV1', _PV1, 2, 0, 1, 'segment'),
+        Member('PV2', _PV2, 3, 0, 1, 'segment'),
+        Member('ACC', _ACC, 4, 0, None, 'segment'),
+        Member('INSURANCE', _EHC_E01_INSURANCE, 5, 1, None, 'group'),
+        Member('DIAGNOSIS', _EHC_E01_DIAGNOSIS, 6, 0, None, 'group'),
+        Member('OBX', _OBX, 7, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PID', _PID, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('PV1', _PV1, 2, 0, 1, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('PV2', _PV2, 3, 0, 1, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('ACC', _ACC, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 1, None, member=Member('INSURANCE', _EHC_E01_INSURANCE, 5, 1, None, 'group')),
+            Particle('member', (1, 6), 0, None, member=Member('DIAGNOSIS', _EHC_E01_DIAGNOSIS, 6, 0, None, 'group')),
+            Particle('member', (1, 7), 0, None, member=Member('OBX', _OBX, 7, 0, None, 'segment')),
+        )),
+    )
 
     PID: _PID = Field(
         title="PID",

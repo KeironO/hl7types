@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CP import CP
@@ -22,7 +22,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class IVT(HL7Model):
+class IVT(HL7Segment):
     """Material Location (S17.4.7).
 
     Attributes
@@ -106,6 +106,9 @@ class IVT(HL7Model):
         IVT.26 - Operating Room Par Level Indicator (CNE) O S17.4.7.26 | 0532 - Expanded Yes/no Indicator
     """
 
+    segment_id = 'IVT'
+    version = '2.7'
+
     ivt_1: str = Field(
         validation_alias=AliasChoices(
             "ivt_1",
@@ -115,6 +118,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.1",
         title="Set Id - IVT",
         description="R | Item #02062 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivt_2: EI = Field(
@@ -126,6 +130,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.2",
         title="Inventory Location Identifier",
         description="R | Item #02063",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     ivt_3: Optional[str] = Field(
@@ -138,6 +143,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.3",
         title="Inventory Location Name",
         description="O | Item #02277",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_4: Optional[EI] = Field(
@@ -150,6 +156,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.4",
         title="Source Location Identifier",
         description="O | Item #02064",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_5: Optional[str] = Field(
@@ -162,6 +169,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.5",
         title="Source Location Name",
         description="O | Item #02278",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_6: Optional[CWE] = Field(
@@ -174,6 +182,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.6",
         title="Item Status",
         description="O | Item #02065 | Table 0625 - Item Status Codes",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_7: Optional[List[EI]] = Field(
@@ -186,6 +195,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.7",
         title="Bin Location Identifier",
         description="O | Item #02066",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ivt_8: Optional[CWE] = Field(
@@ -198,6 +208,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.8",
         title="Order Packaging",
         description="O | Item #02067 | Table 0818 - Package",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_9: Optional[CWE] = Field(
@@ -210,6 +221,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.9",
         title="Issue Packaging",
         description="O | Item #02068",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_10: Optional[EI] = Field(
@@ -222,6 +234,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.10",
         title="Default Inventory Asset Account",
         description="O | Item #02069",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_11: Optional[CNE] = Field(
@@ -234,6 +247,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.11",
         title="Patient Chargeable Indicator",
         description="O | Item #02070 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_12: Optional[CWE] = Field(
@@ -246,6 +260,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.12",
         title="Transaction Code",
         description="O | Item #00361 | Table 0132 - Transaction Code",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_13: Optional[CP] = Field(
@@ -258,6 +273,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.13",
         title="Transaction amount - unit",
         description="O | Item #00366",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_14: Optional[CWE] = Field(
@@ -270,6 +286,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.14",
         title="Item Importance Code",
         description="O | Item #02073 | Table 0634 - Item Importance Codes",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_15: Optional[CNE] = Field(
@@ -282,6 +299,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.15",
         title="Stocked Item Indicator",
         description="O | Item #02074 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_16: Optional[CNE] = Field(
@@ -294,6 +312,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.16",
         title="Consignment Item Indicator",
         description="O | Item #02075 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_17: Optional[CNE] = Field(
@@ -306,6 +325,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.17",
         title="Reusable Item Indicator",
         description="O | Item #02076 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_18: Optional[CP] = Field(
@@ -318,6 +338,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.18",
         title="Reusable Cost",
         description="O | Item #02077",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_19: Optional[List[EI]] = Field(
@@ -330,6 +351,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.19",
         title="Substitute Item Identifier",
         description="O | Item #02078",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     ivt_20: Optional[EI] = Field(
@@ -342,6 +364,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.20",
         title="Latex-Free Substitute Item Identifier",
         description="O | Item #02079",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_21: Optional[CWE] = Field(
@@ -354,6 +377,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.21",
         title="Recommended Reorder Theory",
         description="O | Item #02080 | Table 0642 - Reorder Theory Codes",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_22: Optional[str] = Field(
@@ -366,6 +390,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.22",
         title="Recommended Safety Stock Days",
         description="O | Item #02081",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_23: Optional[str] = Field(
@@ -378,6 +403,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.23",
         title="Recommended Maximum Days Inventory",
         description="O | Item #02082",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_24: Optional[str] = Field(
@@ -390,6 +416,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.24",
         title="Recommended Order Point",
         description="O | Item #02083",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_25: Optional[str] = Field(
@@ -402,6 +429,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.25",
         title="Recommended Order Amount",
         description="O | Item #02084",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ivt_26: Optional[CNE] = Field(
@@ -414,6 +442,7 @@ class IVT(HL7Model):
         serialization_alias="IVT.26",
         title="Operating Room Par Level Indicator",
         description="O | Item #02085 | Table 0532 - Expanded Yes/no Indicator",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ivt_1", mode='before')

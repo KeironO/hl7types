@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.EQU import EQU
 from ..segments.MSH import MSH
@@ -25,7 +25,7 @@ _SFT = SFT
 _TCU_U10_TEST_CONFIGURATION = TCU_U10_TEST_CONFIGURATION
 
 
-class TCU_U10(HL7Model):
+class TCU_U10(HL7Message):
     """TCU/ACK - Automated equipment test code settings update (S13.3.10).
 
     Attributes:
@@ -35,6 +35,26 @@ class TCU_U10(HL7Model):
         TEST_CONFIGURATION (List[TCU_U10_TEST_CONFIGURATION]): required
         ROL (Optional[ROL]): Role, optional
     """
+
+    structure_id = 'TCU_U10'
+    version = '2.5.1'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('SFT', _SFT, 2, 0, None, 'segment'),
+        Member('EQU', _EQU, 3, 1, 1, 'segment'),
+        Member('TEST_CONFIGURATION', _TCU_U10_TEST_CONFIGURATION, 4, 1, None, 'group'),
+        Member('ROL', _ROL, 5, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('SFT', _SFT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('EQU', _EQU, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 1, None, member=Member('TEST_CONFIGURATION', _TCU_U10_TEST_CONFIGURATION, 4, 1, None, 'group')),
+            Particle('member', (1, 5), 0, 1, member=Member('ROL', _ROL, 5, 0, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

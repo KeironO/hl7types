@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CQ import CQ
@@ -21,7 +21,7 @@ from ..datatypes.SRT import SRT
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class RCP(HL7Model):
+class RCP(HL7Segment):
     """Response Control Parameter (S5.5.6).
 
     Attributes
@@ -48,6 +48,9 @@ class RCP(HL7Model):
         RCP.7 - Segment group inclusion (ID) O rep S5.5.6.7 | 0391 - Segment Group
     """
 
+    segment_id = 'RCP'
+    version = '2.7.1'
+
     rcp_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -58,6 +61,7 @@ class RCP(HL7Model):
         serialization_alias="RCP.1",
         title="Query Priority",
         description="O | Item #00027 | Table 0091 - Query Priority | LEN:1",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rcp_2: Optional[CQ] = Field(
@@ -70,6 +74,7 @@ class RCP(HL7Model):
         serialization_alias="RCP.2",
         title="Quantity Limited Request",
         description="O | Item #00031 | Table 0126 - Quantity Limited Request",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rcp_3: Optional[CNE] = Field(
@@ -82,6 +87,7 @@ class RCP(HL7Model):
         serialization_alias="RCP.3",
         title="Response Modality",
         description="O | Item #01440 | Table 0394 - Response Modality",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rcp_4: Optional[str] = Field(
@@ -94,6 +100,7 @@ class RCP(HL7Model):
         serialization_alias="RCP.4",
         title="Execution and Delivery Time",
         description="C | Item #01441",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rcp_5: Optional[str] = Field(
@@ -106,6 +113,7 @@ class RCP(HL7Model):
         serialization_alias="RCP.5",
         title="Modify Indicator",
         description="O | Item #01443 | Table 0395 - Modify Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rcp_6: Optional[List[SRT]] = Field(
@@ -118,6 +126,7 @@ class RCP(HL7Model):
         serialization_alias="RCP.6",
         title="Sort-by Field",
         description="O | Item #01624",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'SRT', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rcp_7: Optional[List[str]] = Field(
@@ -130,6 +139,7 @@ class RCP(HL7Model):
         serialization_alias="RCP.7",
         title="Segment group inclusion",
         description="O | Item #01594 | Table 0391 - Segment Group | LEN:256",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("rcp_4", mode='before')

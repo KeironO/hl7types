@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class HD(HL7Model):
+class HD(HL7Composite):
     """Hierarchic designator (S2.A.1.33).
 
     Attributes
@@ -27,6 +27,9 @@ class HD(HL7Model):
         HD.3 (opt) - Universal ID Type (ID)
     """
 
+    datatype_id = 'HD'
+    version = '2.5.1'
+
     hd_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -36,6 +39,7 @@ class HD(HL7Model):
         ),
         serialization_alias="HD.1",
         title="Namespace ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     hd_2: Optional[str] = Field(
@@ -47,6 +51,7 @@ class HD(HL7Model):
         ),
         serialization_alias="HD.2",
         title="Universal ID",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     hd_3: Optional[str] = Field(
@@ -58,6 +63,7 @@ class HD(HL7Model):
         ),
         serialization_alias="HD.3",
         title="Universal ID Type",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

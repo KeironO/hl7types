@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.varies import varies
 
 
-class QPD(HL7Model):
+class QPD(HL7Segment):
     """Query Parameter Definition (S5.5.4).
 
     Attributes
@@ -30,6 +30,9 @@ class QPD(HL7Model):
         QPD.3 - User Parameters (in successive fields) (varies) O S5.5.4.3
     """
 
+    segment_id = 'QPD'
+    version = '2.8.1'
+
     qpd_1: CWE = Field(
         validation_alias=AliasChoices(
             "qpd_1",
@@ -39,6 +42,7 @@ class QPD(HL7Model):
         serialization_alias="QPD.1",
         title="Message Query Name",
         description="R | Item #01375 | Table 0471 - Query Name",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     qpd_2: Optional[str] = Field(
@@ -51,6 +55,7 @@ class QPD(HL7Model):
         serialization_alias="QPD.2",
         title="Query Tag",
         description="C | Item #00696",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qpd_3: Optional[varies] = Field(
@@ -63,6 +68,7 @@ class QPD(HL7Model):
         serialization_alias="QPD.3",
         title="User Parameters (in successive fields)",
         description="O | Item #01435",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'varies', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.EVN import EVN
 from ..segments.MRG import MRG
@@ -24,7 +24,7 @@ _PD1 = PD1
 _PID = PID
 
 
-class ADT_A30(HL7Model):
+class ADT_A30(HL7Message):
     """ADT/ACK -  Merge person information (S3).
 
     Attributes:
@@ -34,6 +34,26 @@ class ADT_A30(HL7Model):
         PD1 (Optional[PD1]): patient additional demographic, optional
         MRG (MRG): Merge patient information, required
     """
+
+    structure_id = 'ADT_A30'
+    version = '2.4'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('EVN', _EVN, 2, 1, 1, 'segment'),
+        Member('PID', _PID, 3, 1, 1, 'segment'),
+        Member('PD1', _PD1, 4, 0, 1, 'segment'),
+        Member('MRG', _MRG, 5, 1, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('EVN', _EVN, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, 1, member=Member('PID', _PID, 3, 1, 1, 'segment')),
+            Particle('member', (1, 4), 0, 1, member=Member('PD1', _PD1, 4, 0, 1, 'segment')),
+            Particle('member', (1, 5), 1, 1, member=Member('MRG', _MRG, 5, 1, 1, 'segment')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.PL import PL
@@ -21,7 +21,7 @@ from ..datatypes.XCN import XCN
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OM7(HL7Model):
+class OM7(HL7Segment):
     """Additional Basic Attributes (S8.8.14).
 
     Attributes
@@ -99,6 +99,9 @@ class OM7(HL7Model):
         OM7.24 - Primary Key Value - CDM (CE) O rep S8.10.2.1 | 0132 - Transaction Code
     """
 
+    segment_id = 'OM7'
+    version = '2.5.1'
+
     om7_1: str = Field(
         validation_alias=AliasChoices(
             "om7_1",
@@ -108,6 +111,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.1",
         title="Sequence Number - Test/Observation Master File",
         description="R | Item #00586 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     om7_2: CE = Field(
@@ -119,6 +123,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.2",
         title="Universal Service Identifier",
         description="R | Item #00238",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     om7_3: Optional[List[CE]] = Field(
@@ -131,6 +136,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.3",
         title="Category Identifier",
         description="O | Item #01481 | Table 0412 - Category Identifier",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om7_4: Optional[str] = Field(
@@ -143,6 +149,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.4",
         title="Category Description",
         description="O | Item #01482",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_5: Optional[List[str]] = Field(
@@ -155,6 +162,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.5",
         title="Category Synonym",
         description="O | Item #01483 | LEN:200",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om7_6: Optional[TS] = Field(
@@ -167,6 +175,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.6",
         title="Effective Test/Service Start Date/Time",
         description="O | Item #01484",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_7: Optional[TS] = Field(
@@ -179,6 +188,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.7",
         title="Effective Test/Service End Date/Time",
         description="O | Item #01485",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_8: Optional[str] = Field(
@@ -191,6 +201,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.8",
         title="Test/Service Default Duration Quantity",
         description="O | Item #01486 | LEN:5",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_9: Optional[CE] = Field(
@@ -203,6 +214,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.9",
         title="Test/Service Default Duration Units",
         description="O | Item #01487 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_10: Optional[str] = Field(
@@ -215,6 +227,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.10",
         title="Test/Service Default Frequency",
         description="O | Item #01488 | Table 0335 - Repeat pattern | LEN:60",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_11: Optional[str] = Field(
@@ -227,6 +240,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.11",
         title="Consent Indicator",
         description="O | Item #01489 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_12: Optional[CE] = Field(
@@ -239,6 +253,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.12",
         title="Consent Identifier",
         description="O | Item #01490 | Table 0413 - Consent Identifier",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_13: Optional[TS] = Field(
@@ -251,6 +266,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.13",
         title="Consent Effective Start Date/Time",
         description="O | Item #01491",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_14: Optional[TS] = Field(
@@ -263,6 +279,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.14",
         title="Consent Effective End Date/Time",
         description="O | Item #01492",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_15: Optional[str] = Field(
@@ -275,6 +292,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.15",
         title="Consent Interval Quantity",
         description="O | Item #01493 | LEN:5",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_16: Optional[CE] = Field(
@@ -287,6 +305,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.16",
         title="Consent Interval Units",
         description="C | Item #01494 | Table 0414 - Units of Time",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_17: Optional[str] = Field(
@@ -299,6 +318,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.17",
         title="Consent Waiting Period Quantity",
         description="O | Item #01495 | LEN:5",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_18: Optional[CE] = Field(
@@ -311,6 +331,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.18",
         title="Consent Waiting Period Units",
         description="C | Item #01496 | Table 0414 - Units of Time",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_19: Optional[TS] = Field(
@@ -323,6 +344,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.19",
         title="Effective Date/Time of Change",
         description="O | Item #00607",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_20: Optional[XCN] = Field(
@@ -335,6 +357,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.20",
         title="Entered By",
         description="O | Item #00224",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_21: Optional[List[PL]] = Field(
@@ -347,6 +370,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.21",
         title="Orderable-at Location",
         description="O | Item #01497",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'PL', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om7_22: Optional[str] = Field(
@@ -359,6 +383,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.22",
         title="Formulary Status",
         description="O | Item #01498 | Table 0473 - Formulary Status | LEN:1",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_23: Optional[str] = Field(
@@ -371,6 +396,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.23",
         title="Special Order Indicator",
         description="O | Item #01499 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om7_24: Optional[List[CE]] = Field(
@@ -383,6 +409,7 @@ class OM7(HL7Model):
         serialization_alias="OM7.24",
         title="Primary Key Value - CDM",
         description="O | Item #01306 | Table 0132 - Transaction Code",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     @field_validator("om7_1", "om7_8", "om7_15", "om7_17", mode='before')

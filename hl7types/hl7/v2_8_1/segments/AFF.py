@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.DR import DR
 from ..datatypes.XAD import XAD
@@ -20,7 +20,7 @@ from ..datatypes.XON import XON
 _RE_SI = re.compile(r'\d*')
 
 
-class AFF(HL7Model):
+class AFF(HL7Segment):
     """Professional Affiliation (S15.4.1).
 
     Attributes
@@ -41,6 +41,9 @@ class AFF(HL7Model):
         AFF.5 - Professional Affiliation Additional Information (ST) O S15.4.1.5
     """
 
+    segment_id = 'AFF'
+    version = '2.8.1'
+
     aff_1: str = Field(
         validation_alias=AliasChoices(
             "aff_1",
@@ -50,6 +53,7 @@ class AFF(HL7Model):
         serialization_alias="AFF.1",
         title="Set ID - AFF",
         description="R | Item #01427 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     aff_2: XON = Field(
@@ -61,6 +65,7 @@ class AFF(HL7Model):
         serialization_alias="AFF.2",
         title="Professional Organization",
         description="R | Item #01444",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'XON', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     aff_3: Optional[XAD] = Field(
@@ -73,6 +78,7 @@ class AFF(HL7Model):
         serialization_alias="AFF.3",
         title="Professional Organization Address",
         description="O | Item #01445",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aff_4: Optional[List[DR]] = Field(
@@ -85,6 +91,7 @@ class AFF(HL7Model):
         serialization_alias="AFF.4",
         title="Professional Organization Affiliation Date Range",
         description="O | Item #01446",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     aff_5: Optional[str] = Field(
@@ -97,6 +104,7 @@ class AFF(HL7Model):
         serialization_alias="AFF.5",
         title="Professional Affiliation Additional Information",
         description="O | Item #01447",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("aff_1", mode='before')

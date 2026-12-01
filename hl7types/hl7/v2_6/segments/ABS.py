@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.XCN import XCN
@@ -21,7 +21,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class ABS(HL7Model):
+class ABS(HL7Segment):
     """Abstract (S6.5.12).
 
     Attributes
@@ -69,6 +69,9 @@ class ABS(HL7Model):
         ABS.14 - Stillborn Indicator (ID) O S6.5.12.14 | 0136 - Yes/no indicator
     """
 
+    segment_id = 'ABS'
+    version = '2.6'
+
     abs_1: Optional[XCN] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -79,6 +82,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.1",
         title="Discharge Care Provider",
         description="O | Item #01514 | Table 0010 - Physician ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_2: Optional[CWE] = Field(
@@ -91,6 +95,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.2",
         title="Transfer Medical Service Code",
         description="O | Item #01515 | Table 0069 - Hospital Service",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_3: Optional[CWE] = Field(
@@ -103,6 +108,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.3",
         title="Severity of Illness Code",
         description="O | Item #01516 | Table 0421 - Severity of Illness Code",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_4: Optional[str] = Field(
@@ -115,6 +121,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.4",
         title="Date/Time of Attestation",
         description="O | Item #01517 | LEN:24",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_5: Optional[XCN] = Field(
@@ -127,6 +134,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.5",
         title="Attested By",
         description="O | Item #01518",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_6: Optional[CWE] = Field(
@@ -139,6 +147,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.6",
         title="Triage Code",
         description="O | Item #01519 | Table 0422 - Triage Code",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_7: Optional[str] = Field(
@@ -151,6 +160,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.7",
         title="Abstract Completion Date/Time",
         description="O | Item #01520 | LEN:24",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_8: Optional[XCN] = Field(
@@ -163,6 +173,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.8",
         title="Abstracted By",
         description="O | Item #01521",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_9: Optional[CWE] = Field(
@@ -175,6 +186,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.9",
         title="Case Category Code",
         description="O | Item #01522 | Table 0423 - Case Category Code",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_10: Optional[str] = Field(
@@ -187,6 +199,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.10",
         title="Caesarian Section Indicator",
         description="O | Item #01523 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_11: Optional[CWE] = Field(
@@ -199,6 +212,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.11",
         title="Gestation Category Code",
         description="O | Item #01524 | Table 0424 - Gestation Category Code",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_12: Optional[str] = Field(
@@ -211,6 +225,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.12",
         title="Gestation Period - Weeks",
         description="O | Item #01525 | LEN:3",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_13: Optional[CWE] = Field(
@@ -223,6 +238,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.13",
         title="Newborn Code",
         description="O | Item #01526 | Table 0425 - Newborn Code",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     abs_14: Optional[str] = Field(
@@ -235,6 +251,7 @@ class ABS(HL7Model):
         serialization_alias="ABS.14",
         title="Stillborn Indicator",
         description="O | Item #01527 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("abs_4", "abs_7", mode='before')

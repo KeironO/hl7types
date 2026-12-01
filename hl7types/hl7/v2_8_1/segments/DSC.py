@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class DSC(HL7Model):
+class DSC(HL7Segment):
     """Continuation Pointer (S2.14.4).
 
     Attributes
@@ -24,6 +24,9 @@ class DSC(HL7Model):
         DSC.2 - Continuation Style (ID) O S2.14.4.2 | 0398 - Continuation Style Code
     """
 
+    segment_id = 'DSC'
+    version = '2.8.1'
+
     dsc_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -34,6 +37,7 @@ class DSC(HL7Model):
         serialization_alias="DSC.1",
         title="Continuation Pointer",
         description="O | Item #00014",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dsc_2: Optional[str] = Field(
@@ -48,6 +52,7 @@ class DSC(HL7Model):
         description=(
             "O | Item #01354 | Table 0398 - Continuation Style Code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

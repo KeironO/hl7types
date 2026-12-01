@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.BLG import BLG
 from ..segments.CTI import CTI
@@ -29,7 +29,7 @@ _OPL_O37_PRIOR_RESULT = OPL_O37_PRIOR_RESULT
 _OPL_O37_SPECIMEN = OPL_O37_SPECIMEN
 
 
-class OPL_O37_ORDER(HL7Model):
+class OPL_O37_ORDER(HL7Group):
     """HL7 v2 OPL_O37.ORDER group.
 
     Attributes:
@@ -41,6 +41,30 @@ class OPL_O37_ORDER(HL7Model):
         CTI (Optional[List[CTI]]): Clinical Trial Identification, optional
         BLG (Optional[BLG]): Billing, optional
     """
+
+    group_name = 'OPL_O37.ORDER'
+    version = '2.7'
+    declared_members = (
+        Member('NK1', _NK1, 1, 1, None, 'segment'),
+        Member('PATIENT', _OPL_O37_PATIENT, 2, 0, 1, 'group'),
+        Member('SPECIMEN', _OPL_O37_SPECIMEN, 3, 1, None, 'group'),
+        Member('PRIOR_RESULT', _OPL_O37_PRIOR_RESULT, 4, 0, 1, 'group'),
+        Member('FT1', _FT1, 5, 0, None, 'segment'),
+        Member('CTI', _CTI, 6, 0, None, 'segment'),
+        Member('BLG', _BLG, 7, 0, 1, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, None, member=Member('NK1', _NK1, 1, 1, None, 'segment')),
+            Particle('member', (1, 2), 0, 1, member=Member('PATIENT', _OPL_O37_PATIENT, 2, 0, 1, 'group')),
+            Particle('member', (1, 3), 1, None, member=Member('SPECIMEN', _OPL_O37_SPECIMEN, 3, 1, None, 'group')),
+            Particle('member', (1, 4), 0, 1, member=Member('PRIOR_RESULT', _OPL_O37_PRIOR_RESULT, 4, 0, 1, 'group')),
+            Particle('member', (1, 5), 0, None, member=Member('FT1', _FT1, 5, 0, None, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('CTI', _CTI, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, 1, member=Member('BLG', _BLG, 7, 0, 1, 'segment')),
+        )),
+    )
 
     NK1: List[_NK1] = Field(
         min_length=1,

@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class PTA(HL7Model):
+class PTA(HL7Composite):
     """Policy type (S6.4.7.29).
 
     Attributes
@@ -31,6 +31,9 @@ class PTA(HL7Model):
         PTA.3 (opt) - amount (NM)
     """
 
+    datatype_id = 'PTA'
+    version = '2.3.1'
+
     pta_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -40,6 +43,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.1",
         title="policy type",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pta_2: Optional[str] = Field(
@@ -51,6 +55,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.2",
         title="amount class",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pta_3: Optional[str] = Field(
@@ -62,6 +67,7 @@ class PTA(HL7Model):
         ),
         serialization_alias="PTA.3",
         title="amount",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pta_3", mode='before')

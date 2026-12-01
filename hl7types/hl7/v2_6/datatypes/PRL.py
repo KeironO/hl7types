@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 
 
-class PRL(HL7Model):
+class PRL(HL7Composite):
     """Parent result link (S2.A.56).
 
     Attributes
@@ -29,6 +29,9 @@ class PRL(HL7Model):
         PRL.3 (opt) - Parent Observation Value Descriptor (TX)
     """
 
+    datatype_id = 'PRL'
+    version = '2.6'
+
     prl_1: CWE = Field(
         validation_alias=AliasChoices(
             "prl_1",
@@ -37,6 +40,7 @@ class PRL(HL7Model):
         ),
         serialization_alias="PRL.1",
         title="Parent Observation Identifier",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     prl_2: Optional[str] = Field(
@@ -49,6 +53,7 @@ class PRL(HL7Model):
         ),
         serialization_alias="PRL.2",
         title="Parent Observation Sub-identifier",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     prl_3: Optional[str] = Field(
@@ -60,6 +65,7 @@ class PRL(HL7Model):
         ),
         serialization_alias="PRL.3",
         title="Parent Observation Value Descriptor",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

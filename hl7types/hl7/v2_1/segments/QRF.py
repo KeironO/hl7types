@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 
-class QRF(HL7Model):
+class QRF(HL7Segment):
     """QUERY FILTER (S5.3.4).
 
     Attributes
@@ -33,6 +33,9 @@ class QRF(HL7Model):
         QRF.5 - OTHER QRY SUBJECT FILTER (ST) O rep
     """
 
+    segment_id = 'QRF'
+    version = '2.1'
+
     qrf_1: List[str] = Field(
         min_length=1,
         validation_alias=AliasChoices(
@@ -43,6 +46,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.1",
         title="WHERE SUBJECT FILTER",
         description="R | Item #00173 | LEN:20",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     qrf_2: Optional[str] = Field(
@@ -55,6 +59,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.2",
         title="WHEN DATA START DATE/TIME",
         description="O | Item #00174 | LEN:19",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrf_3: Optional[str] = Field(
@@ -67,6 +72,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.3",
         title="WHEN DATA END DATE/TIME",
         description="O | Item #00176 | LEN:19",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     qrf_4: Optional[List[str]] = Field(
@@ -79,6 +85,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.4",
         title="WHAT USER QUALIFIER",
         description="O | Item #00178 | LEN:20",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     qrf_5: Optional[List[str]] = Field(
@@ -91,6 +98,7 @@ class QRF(HL7Model):
         serialization_alias="QRF.5",
         title="OTHER QRY SUBJECT FILTER",
         description="O | Item #00179 | LEN:20",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

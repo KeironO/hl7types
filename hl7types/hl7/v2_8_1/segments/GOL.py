@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CNE import CNE
 from ..datatypes.CWE import CWE
@@ -23,7 +23,7 @@ _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class GOL(HL7Model):
+class GOL(HL7Segment):
     """Goal Detail (S12.4.1).
 
     Attributes
@@ -92,6 +92,9 @@ class GOL(HL7Model):
         GOL.22 - Mood Code (CNE) C S12.4.1.22 | 0725 - Mood Codes
     """
 
+    segment_id = 'GOL'
+    version = '2.8.1'
+
     gol_1: str = Field(
         validation_alias=AliasChoices(
             "gol_1",
@@ -101,6 +104,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.1",
         title="Action Code",
         description="R | Item #00816 | Table 0206 - Segment Action Code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     gol_2: str = Field(
@@ -112,6 +116,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.2",
         title="Action Date/Time",
         description="R | Item #00817",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'DTM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     gol_3: CWE = Field(
@@ -123,6 +128,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.3",
         title="Goal ID",
         description="R | Item #00818",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     gol_4: EI = Field(
@@ -134,6 +140,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.4",
         title="Goal Instance ID",
         description="R | Item #00819",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'EI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     gol_5: Optional[EI] = Field(
@@ -146,6 +153,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.5",
         title="Episode of Care ID",
         description="O | Item #00820",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_6: Optional[str] = Field(
@@ -158,6 +166,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.6",
         title="Goal List Priority",
         description="O | Item #00821",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_7: Optional[str] = Field(
@@ -170,6 +179,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.7",
         title="Goal Established Date/Time",
         description="O | Item #00822",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_8: Optional[str] = Field(
@@ -182,6 +192,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.8",
         title="Expected Goal Achieve Date/Time",
         description="O | Item #00824",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_9: Optional[CWE] = Field(
@@ -194,6 +205,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.9",
         title="Goal Classification",
         description="O | Item #00825",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_10: Optional[CWE] = Field(
@@ -206,6 +218,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.10",
         title="Goal Management Discipline",
         description="O | Item #00826",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_11: Optional[CWE] = Field(
@@ -218,6 +231,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.11",
         title="Current Goal Review Status",
         description="O | Item #00827",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_12: Optional[str] = Field(
@@ -230,6 +244,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.12",
         title="Current Goal Review Date/Time",
         description="O | Item #00828",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_13: Optional[str] = Field(
@@ -242,6 +257,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.13",
         title="Next Goal Review Date/Time",
         description="O | Item #00829",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_14: Optional[str] = Field(
@@ -254,6 +270,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.14",
         title="Previous Goal Review Date/Time",
         description="O | Item #00830",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_16: Optional[CWE] = Field(
@@ -266,6 +283,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.16",
         title="Goal Evaluation",
         description="O | Item #00832",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_17: Optional[List[str]] = Field(
@@ -278,6 +296,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.17",
         title="Goal Evaluation Comment",
         description="O | Item #00833",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     gol_18: Optional[CWE] = Field(
@@ -290,6 +309,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.18",
         title="Goal Life Cycle Status",
         description="O | Item #00834",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_19: Optional[str] = Field(
@@ -302,6 +322,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.19",
         title="Goal Life Cycle Status Date/Time",
         description="O | Item #00835",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     gol_20: Optional[List[CWE]] = Field(
@@ -314,6 +335,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.20",
         title="Goal Target Type",
         description="O | Item #00836",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     gol_21: Optional[List[XPN]] = Field(
@@ -326,6 +348,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.21",
         title="Goal Target Name",
         description="O | Item #00837",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'XPN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     gol_22: Optional[CNE] = Field(
@@ -338,6 +361,7 @@ class GOL(HL7Model):
         serialization_alias="GOL.22",
         title="Mood Code",
         description="C | Item #02182 | Table 0725 - Mood Codes",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'CNE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("gol_2", "gol_7", "gol_8", "gol_12", "gol_13", "gol_14", "gol_19", mode='before')

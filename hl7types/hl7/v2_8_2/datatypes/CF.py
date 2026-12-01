@@ -11,13 +11,13 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class CF(HL7Model):
+class CF(HL7Composite):
     """Coded element with formatted values (S2.A.7).
 
     Attributes
@@ -89,6 +89,9 @@ class CF(HL7Model):
         CF.22 (opt) - Second Alternate Value Set Version ID (DTM)
     """
 
+    datatype_id = 'CF'
+    version = '2.8.2'
+
     cf_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -98,6 +101,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.1",
         title="Identifier",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_2: Optional[str] = Field(
@@ -109,6 +113,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.2",
         title="Formatted Text",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_3: Optional[str] = Field(
@@ -121,6 +126,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.3",
         title="Name of Coding System",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_4: Optional[str] = Field(
@@ -132,6 +138,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.4",
         title="Alternate Identifier",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_5: Optional[str] = Field(
@@ -143,6 +150,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.5",
         title="Alternate Formatted Text",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_6: Optional[str] = Field(
@@ -155,6 +163,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.6",
         title="Name of Alternate Coding System",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_7: Optional[str] = Field(
@@ -166,6 +175,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.7",
         title="Coding System Version ID",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_8: Optional[str] = Field(
@@ -177,6 +187,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.8",
         title="Alternate Coding System Version ID",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_9: Optional[str] = Field(
@@ -188,6 +199,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.9",
         title="Original Text",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_10: Optional[str] = Field(
@@ -199,6 +211,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.10",
         title="Second Alternate Identifier",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_11: Optional[str] = Field(
@@ -210,6 +223,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.11",
         title="Second Alternate Formatted Text",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_12: Optional[str] = Field(
@@ -222,6 +236,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.12",
         title="Name of Second Alternate Coding System",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_13: Optional[str] = Field(
@@ -233,6 +248,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.13",
         title="Second Alternate Coding System Version ID",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_14: Optional[str] = Field(
@@ -244,6 +260,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.14",
         title="Coding System OID",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_15: Optional[str] = Field(
@@ -255,6 +272,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.15",
         title="Value Set OID",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_16: Optional[str] = Field(
@@ -266,6 +284,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.16",
         title="Value Set Version ID",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_17: Optional[str] = Field(
@@ -277,6 +296,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.17",
         title="Alternate Coding System OID",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_18: Optional[str] = Field(
@@ -288,6 +308,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.18",
         title="Alternate Value Set OID",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_19: Optional[str] = Field(
@@ -299,6 +320,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.19",
         title="Alternate Value Set Version ID",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_20: Optional[str] = Field(
@@ -310,6 +332,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.20",
         title="Second Alternate Coding System OID",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_21: Optional[str] = Field(
@@ -321,6 +344,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.21",
         title="Second Alternate Value Set OID",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_22: Optional[str] = Field(
@@ -332,6 +356,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.22",
         title="Second Alternate Value Set Version ID",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cf_16", "cf_19", "cf_22", mode='before')

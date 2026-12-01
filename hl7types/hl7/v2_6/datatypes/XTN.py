@@ -11,8 +11,8 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Composite
 
 from .CWE import CWE
 from .EI import EI
@@ -21,7 +21,7 @@ _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class XTN(HL7Model):
+class XTN(HL7Composite):
     """Extended telecommunication number (S2.A.89).
 
     Attributes
@@ -78,6 +78,9 @@ class XTN(HL7Model):
         XTN.18 (opt) - Preference Order (NM)
     """
 
+    datatype_id = 'XTN'
+    version = '2.6'
+
     xtn_2: Optional[str] = Field(
         default=None,
         max_length=3,
@@ -88,6 +91,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.2",
         title="Telecommunication Use Code",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_3: Optional[str] = Field(
@@ -100,6 +104,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.3",
         title="Telecommunication Equipment Type",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_4: Optional[str] = Field(
@@ -112,6 +117,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.4",
         title="Communication Address",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_5: Optional[str] = Field(
@@ -124,6 +130,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.5",
         title="Country Code",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_6: Optional[str] = Field(
@@ -136,6 +143,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.6",
         title="Area/City Code",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_7: Optional[str] = Field(
@@ -148,6 +156,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.7",
         title="Local Number",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_8: Optional[str] = Field(
@@ -160,6 +169,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.8",
         title="Extension",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_9: Optional[str] = Field(
@@ -172,6 +182,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.9",
         title="Any Text",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_10: Optional[str] = Field(
@@ -184,6 +195,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.10",
         title="Extension Prefix",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_11: Optional[str] = Field(
@@ -196,6 +208,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.11",
         title="Speed Dial Code",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_12: Optional[str] = Field(
@@ -208,6 +221,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.12",
         title="Unformatted Telephone number",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_13: Optional[str] = Field(
@@ -220,6 +234,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.13",
         title="Effective Start Date",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_14: Optional[str] = Field(
@@ -232,6 +247,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.14",
         title="Expiration Date",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_15: Optional[CWE] = Field(
@@ -243,6 +259,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.15",
         title="Expiration Reason",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_16: Optional[CWE] = Field(
@@ -254,6 +271,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.16",
         title="Protection Code",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_17: Optional[EI] = Field(
@@ -265,6 +283,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.17",
         title="Shared Telecommunication Identifier",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xtn_18: Optional[str] = Field(
@@ -277,6 +296,7 @@ class XTN(HL7Model):
         ),
         serialization_alias="XTN.18",
         title="Preference Order",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("xtn_5", "xtn_6", "xtn_7", "xtn_8", "xtn_18", mode='before')

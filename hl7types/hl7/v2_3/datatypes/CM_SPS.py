@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 
 
-class CM_SPS(HL7Model):
+class CM_SPS(HL7Composite):
     """Specimen source.
 
     Attributes
@@ -38,6 +38,9 @@ class CM_SPS(HL7Model):
         CM_SPS.6 (opt) - collection modifier method code (CE)
     """
 
+    datatype_id = 'CM_SPS'
+    version = '2.3'
+
     cm_sps_1: Optional[CE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -47,6 +50,7 @@ class CM_SPS(HL7Model):
         ),
         serialization_alias="CM_SPS.1",
         title="specimen source name or code",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_sps_2: Optional[str] = Field(
@@ -58,6 +62,7 @@ class CM_SPS(HL7Model):
         ),
         serialization_alias="CM_SPS.2",
         title="additives",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_sps_3: Optional[str] = Field(
@@ -69,6 +74,7 @@ class CM_SPS(HL7Model):
         ),
         serialization_alias="CM_SPS.3",
         title="freetext",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TX', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_sps_4: Optional[CE] = Field(
@@ -80,6 +86,7 @@ class CM_SPS(HL7Model):
         ),
         serialization_alias="CM_SPS.4",
         title="body site",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_sps_5: Optional[CE] = Field(
@@ -91,6 +98,7 @@ class CM_SPS(HL7Model):
         ),
         serialization_alias="CM_SPS.5",
         title="site modifier",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_sps_6: Optional[CE] = Field(
@@ -102,6 +110,7 @@ class CM_SPS(HL7Model):
         ),
         serialization_alias="CM_SPS.6",
         title="collection modifier method code",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

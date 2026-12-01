@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.PRT import PRT
 from ..segments.RXO import RXO
@@ -21,7 +21,7 @@ _RDS_O13_ORDER_DETAIL_SUPPLEMENT = RDS_O13_ORDER_DETAIL_SUPPLEMENT
 _RXO = RXO
 
 
-class RDS_O13_ORDER_DETAIL(HL7Model):
+class RDS_O13_ORDER_DETAIL(HL7Group):
     """HL7 v2 RDS_O13.ORDER_DETAIL group.
 
     Attributes:
@@ -29,6 +29,22 @@ class RDS_O13_ORDER_DETAIL(HL7Model):
         PRT (Optional[List[PRT]]): Participation Information, optional
         ORDER_DETAIL_SUPPLEMENT (Optional[RDS_O13_ORDER_DETAIL_SUPPLEMENT]): optional
     """
+
+    group_name = 'RDS_O13.ORDER_DETAIL'
+    version = '2.8.1'
+    declared_members = (
+        Member('RXO', _RXO, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+        Member('ORDER_DETAIL_SUPPLEMENT', _RDS_O13_ORDER_DETAIL_SUPPLEMENT, 3, 0, 1, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('RXO', _RXO, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, 1, member=Member('ORDER_DETAIL_SUPPLEMENT', _RDS_O13_ORDER_DETAIL_SUPPLEMENT, 3, 0, 1, 'group')),
+        )),
+    )
 
     RXO: _RXO = Field(
         title="RXO",

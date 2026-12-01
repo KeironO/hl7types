@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.CX import CX
@@ -23,7 +23,7 @@ from ..datatypes.XTN import XTN
 _RE_DT = re.compile(r'(\d{4}([01]\d(\d{2})?)?)?')
 
 
-class PM1(HL7Model):
+class PM1(HL7Segment):
     """Payer Master File (S8.8.17).
 
     Attributes
@@ -101,6 +101,9 @@ class PM1(HL7Model):
         PM1.24 - Group Number Pattern (ST) O S8.8.17.24
     """
 
+    segment_id = 'PM1'
+    version = '2.8.2'
+
     pm1_1: CWE = Field(
         validation_alias=AliasChoices(
             "pm1_1",
@@ -110,6 +113,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.1",
         title="Health Plan ID",
         description="R | Item #00368 | Table 0072 - Insurance Plan ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     pm1_2: List[CX] = Field(
@@ -122,6 +126,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.2",
         title="Insurance Company ID",
         description="R | Item #00428",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CX', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     pm1_3: Optional[List[XON]] = Field(
@@ -134,6 +139,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.3",
         title="Insurance Company Name",
         description="O | Item #00429",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pm1_4: Optional[List[XAD]] = Field(
@@ -146,6 +152,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.4",
         title="Insurance Company Address",
         description="O | Item #00430",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'XAD', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pm1_5: Optional[List[XPN]] = Field(
@@ -158,6 +165,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.5",
         title="Insurance Co Contact Person",
         description="O | Item #00431",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'XPN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pm1_6: Optional[List[XTN]] = Field(
@@ -170,6 +178,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.6",
         title="Insurance Co Phone Number",
         description="O | Item #00432",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pm1_7: Optional[str] = Field(
@@ -182,6 +191,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.7",
         title="Group Number",
         description="O | Item #00433",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_8: Optional[List[XON]] = Field(
@@ -194,6 +204,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.8",
         title="Group Name",
         description="O | Item #00434",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pm1_9: Optional[str] = Field(
@@ -206,6 +217,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.9",
         title="Plan Effective Date",
         description="O | Item #00437",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_10: Optional[str] = Field(
@@ -218,6 +230,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.10",
         title="Plan Expiration Date",
         description="O | Item #00438",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'DT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_11: Optional[str] = Field(
@@ -230,6 +243,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.11",
         title="Patient DOB Required",
         description="O | Item #03454 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_12: Optional[str] = Field(
@@ -242,6 +256,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.12",
         title="Patient Gender Required",
         description="O | Item #03455 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_13: Optional[str] = Field(
@@ -254,6 +269,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.13",
         title="Patient Relationship Required",
         description="O | Item #03456 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_14: Optional[str] = Field(
@@ -266,6 +282,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.14",
         title="Patient Signature Required",
         description="O | Item #03457 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_15: Optional[str] = Field(
@@ -278,6 +295,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.15",
         title="Diagnosis Required",
         description="O | Item #03458 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_16: Optional[str] = Field(
@@ -290,6 +308,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.16",
         title="Service Required",
         description="O | Item #03459 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_17: Optional[str] = Field(
@@ -302,6 +321,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.17",
         title="Patient Name Required",
         description="O | Item #03460 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_18: Optional[str] = Field(
@@ -314,6 +334,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.18",
         title="Patient Address Required",
         description="O | Item #03461 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_19: Optional[str] = Field(
@@ -326,6 +347,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.19",
         title="Subscribers Name Required",
         description="O | Item #03462 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_20: Optional[str] = Field(
@@ -338,6 +360,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.20",
         title="Workman's Comp Indicator",
         description="O | Item #03463 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_21: Optional[str] = Field(
@@ -350,6 +373,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.21",
         title="Bill Type Required",
         description="O | Item #03464 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_22: Optional[str] = Field(
@@ -362,6 +386,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.22",
         title="Commercial Carrier Name and Address Required",
         description="O | Item #03465 | Table 0136 - Yes/no Indicator",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_23: Optional[str] = Field(
@@ -374,6 +399,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.23",
         title="Policy Number Pattern",
         description="O | Item #03466",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pm1_24: Optional[str] = Field(
@@ -386,6 +412,7 @@ class PM1(HL7Model):
         serialization_alias="PM1.24",
         title="Group Number Pattern",
         description="O | Item #03467",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("pm1_9", "pm1_10", mode='before')

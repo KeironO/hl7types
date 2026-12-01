@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.DG1 import DG1
 from ..segments.DRG import DRG
@@ -29,7 +29,7 @@ _FT1 = FT1
 _GT1 = GT1
 
 
-class DFT_P11_FINANCIAL(HL7Model):
+class DFT_P11_FINANCIAL(HL7Group):
     """HL7 v2 DFT_P11.FINANCIAL group.
 
     Attributes:
@@ -41,6 +41,30 @@ class DFT_P11_FINANCIAL(HL7Model):
         GT1 (Optional[List[GT1]]): Guarantor, optional
         FINANCIAL_INSURANCE (Optional[List[DFT_P11_FINANCIAL_INSURANCE]]): optional
     """
+
+    group_name = 'DFT_P11.FINANCIAL'
+    version = '2.6'
+    declared_members = (
+        Member('FT1', _FT1, 1, 1, 1, 'segment'),
+        Member('FINANCIAL_PROCEDURE', _DFT_P11_FINANCIAL_PROCEDURE, 2, 0, None, 'group'),
+        Member('FINANCIAL_COMMON_ORDER', _DFT_P11_FINANCIAL_COMMON_ORDER, 3, 0, None, 'group'),
+        Member('DG1', _DG1, 4, 0, None, 'segment'),
+        Member('DRG', _DRG, 5, 0, 1, 'segment'),
+        Member('GT1', _GT1, 6, 0, None, 'segment'),
+        Member('FINANCIAL_INSURANCE', _DFT_P11_FINANCIAL_INSURANCE, 7, 0, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('FT1', _FT1, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('FINANCIAL_PROCEDURE', _DFT_P11_FINANCIAL_PROCEDURE, 2, 0, None, 'group')),
+            Particle('member', (1, 3), 0, None, member=Member('FINANCIAL_COMMON_ORDER', _DFT_P11_FINANCIAL_COMMON_ORDER, 3, 0, None, 'group')),
+            Particle('member', (1, 4), 0, None, member=Member('DG1', _DG1, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, 1, member=Member('DRG', _DRG, 5, 0, 1, 'segment')),
+            Particle('member', (1, 6), 0, None, member=Member('GT1', _GT1, 6, 0, None, 'segment')),
+            Particle('member', (1, 7), 0, None, member=Member('FINANCIAL_INSURANCE', _DFT_P11_FINANCIAL_INSURANCE, 7, 0, None, 'group')),
+        )),
+    )
 
     FT1: _FT1 = Field(
         title="FT1",

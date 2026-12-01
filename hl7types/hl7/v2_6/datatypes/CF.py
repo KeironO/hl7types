@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 
-class CF(HL7Model):
+class CF(HL7Composite):
     """Coded element with formatted values (S2.A.7).
 
     Attributes
@@ -36,6 +36,9 @@ class CF(HL7Model):
         CF.6 (opt) - Name of Alternate Coding System (ID)
     """
 
+    datatype_id = 'CF'
+    version = '2.6'
+
     cf_1: Optional[str] = Field(
         default=None,
         max_length=20,
@@ -46,6 +49,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.1",
         title="Identifier",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_2: Optional[str] = Field(
@@ -57,6 +61,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.2",
         title="Formatted Text",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_3: Optional[str] = Field(
@@ -69,6 +74,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.3",
         title="Name of Coding System",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_4: Optional[str] = Field(
@@ -81,6 +87,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.4",
         title="Alternate Identifier",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_5: Optional[str] = Field(
@@ -92,6 +99,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.5",
         title="Alternate Formatted Text",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'FT', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cf_6: Optional[str] = Field(
@@ -104,6 +112,7 @@ class CF(HL7Model):
         ),
         serialization_alias="CF.6",
         title="Name of Alternate Coding System",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

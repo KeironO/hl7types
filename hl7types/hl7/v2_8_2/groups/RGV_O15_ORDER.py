@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ORC import ORC
 from ..segments.PRT import PRT
@@ -27,7 +27,7 @@ _RGV_O15_ORDER_DETAIL = RGV_O15_ORDER_DETAIL
 _RGV_O15_TIMING = RGV_O15_TIMING
 
 
-class RGV_O15_ORDER(HL7Model):
+class RGV_O15_ORDER(HL7Group):
     """HL7 v2 RGV_O15.ORDER group.
 
     Attributes:
@@ -38,6 +38,28 @@ class RGV_O15_ORDER(HL7Model):
         ENCODING (Optional[RGV_O15_ENCODING]): optional
         GIVE (List[RGV_O15_GIVE]): required
     """
+
+    group_name = 'RGV_O15.ORDER'
+    version = '2.8.2'
+    declared_members = (
+        Member('ORC', _ORC, 1, 1, 1, 'segment'),
+        Member('PRT', _PRT, 2, 0, None, 'segment'),
+        Member('TIMING', _RGV_O15_TIMING, 3, 0, None, 'group'),
+        Member('ORDER_DETAIL', _RGV_O15_ORDER_DETAIL, 4, 0, 1, 'group'),
+        Member('ENCODING', _RGV_O15_ENCODING, 5, 0, 1, 'group'),
+        Member('GIVE', _RGV_O15_GIVE, 6, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('ORC', _ORC, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('PRT', _PRT, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('TIMING', _RGV_O15_TIMING, 3, 0, None, 'group')),
+            Particle('member', (1, 4), 0, 1, member=Member('ORDER_DETAIL', _RGV_O15_ORDER_DETAIL, 4, 0, 1, 'group')),
+            Particle('member', (1, 5), 0, 1, member=Member('ENCODING', _RGV_O15_ENCODING, 5, 0, 1, 'group')),
+            Particle('member', (1, 6), 1, None, member=Member('GIVE', _RGV_O15_GIVE, 6, 1, None, 'group')),
+        )),
+    )
 
     ORC: _ORC = Field(
         title="ORC",

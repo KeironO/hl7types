@@ -11,7 +11,7 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CP import CP
@@ -22,7 +22,7 @@ _RE_SI = re.compile(r'\d*')
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class DG1(HL7Model):
+class DG1(HL7Segment):
     """DG1 - diagnosis segment (S6.4.2).
 
     Attributes
@@ -85,6 +85,9 @@ class DG1(HL7Model):
         DG1.19 - Attestation Date/Time (TS) O S6.4.2.19
     """
 
+    segment_id = 'DG1'
+    version = '2.3.1'
+
     dg1_1: str = Field(
         validation_alias=AliasChoices(
             "dg1_1",
@@ -94,6 +97,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.1",
         title="Set ID - DG1",
         description="R | Item #00375 | LEN:4",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'SI', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dg1_2: Optional[str] = Field(
@@ -108,6 +112,7 @@ class DG1(HL7Model):
         description=(
             "R | Item #00376 | Table 0053 - Diagnosis Coding Methed | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_3: Optional[CE] = Field(
@@ -120,6 +125,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.3",
         title="Diagnosis Code - DG1",
         description="O | Item #00377 | Table 0051 - Diagnosis Code",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_4: Optional[str] = Field(
@@ -132,6 +138,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.4",
         title="Diagnosis Description",
         description="O | Item #00378 | LEN:40",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_5: Optional[TS] = Field(
@@ -144,6 +151,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.5",
         title="Diagnosis Date/Time",
         description="O | Item #00379",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_6: str = Field(
@@ -155,6 +163,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.6",
         title="Diagnosis Type",
         description="R | Item #00380 | Table 0052 - Diagnosis Type | LEN:2",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     dg1_7: Optional[CE] = Field(
@@ -167,6 +176,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.7",
         title="Major Diagnostic Category",
         description="O | Item #00381 | Table 0118 - Major Diagnostic Category",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_8: Optional[CE] = Field(
@@ -179,6 +189,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.8",
         title="Diagnostic Related Group",
         description="O | Item #00382 | Table 0055 - Diagnostic Related Group",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_9: Optional[str] = Field(
@@ -191,6 +202,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.9",
         title="DRG Approval Indicator",
         description="O | Item #00383 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_10: Optional[str] = Field(
@@ -205,6 +217,7 @@ class DG1(HL7Model):
         description=(
             "O | Item #00384 | Table 0056 - DRG Grouper Review Code | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_11: Optional[CE] = Field(
@@ -217,6 +230,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.11",
         title="Outlier Type",
         description="O | Item #00385 | Table 0083 - Outlier Type",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_12: Optional[str] = Field(
@@ -229,6 +243,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.12",
         title="Outlier Days",
         description="O | Item #00386 | LEN:3",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_13: Optional[CP] = Field(
@@ -241,6 +256,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.13",
         title="Outlier Cost",
         description="O | Item #00387",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_14: Optional[str] = Field(
@@ -253,6 +269,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.14",
         title="Grouper Version And Type",
         description="O | Item #00388 | LEN:4",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_15: Optional[str] = Field(
@@ -265,6 +282,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.15",
         title="Diagnosis Priority",
         description="O | Item #00389 | Table 0359 - Diagnosis priority | LEN:2",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_16: Optional[List[XCN]] = Field(
@@ -277,6 +295,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.16",
         title="Diagnosing Clinician",
         description="O | Item #00390",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     dg1_17: Optional[str] = Field(
@@ -291,6 +310,7 @@ class DG1(HL7Model):
         description=(
             "O | Item #00766 | Table 0228 - Diagnosis classification | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_18: Optional[str] = Field(
@@ -303,6 +323,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.18",
         title="Confidential Indicator",
         description="O | Item #00767 | Table 0136 - Yes/no indicator | LEN:1",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     dg1_19: Optional[TS] = Field(
@@ -315,6 +336,7 @@ class DG1(HL7Model):
         serialization_alias="DG1.19",
         title="Attestation Date/Time",
         description="O | Item #00768",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("dg1_1", mode='before')

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.RXC import RXC
 from ..segments.RXG import RXG
@@ -20,7 +20,7 @@ _RXG = RXG
 _RXR = RXR
 
 
-class RSP_Z86_GIVE(HL7Model):
+class RSP_Z86_GIVE(HL7Group):
     """HL7 v2 RSP_Z86.GIVE group.
 
     Attributes:
@@ -28,6 +28,22 @@ class RSP_Z86_GIVE(HL7Model):
         RXR (List[RXR]): Pharmacy/Treatment Route, required
         RXC (Optional[List[RXC]]): Pharmacy/Treatment Component Order, optional
     """
+
+    group_name = 'RSP_Z86.GIVE'
+    version = '2.7.1'
+    declared_members = (
+        Member('RXG', _RXG, 1, 1, 1, 'segment'),
+        Member('RXR', _RXR, 2, 1, None, 'segment'),
+        Member('RXC', _RXC, 3, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('RXG', _RXG, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, None, member=Member('RXR', _RXR, 2, 1, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('RXC', _RXC, 3, 0, None, 'segment')),
+        )),
+    )
 
     RXG: _RXG = Field(
         title="RXG",

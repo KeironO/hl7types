@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 from .DR import DR
@@ -17,7 +17,7 @@ from .FN import FN
 from .HD import HD
 
 
-class XCN(HL7Model):
+class XCN(HL7Composite):
     """Extended composite id number and name for persons (S2.9.52).
 
     Attributes
@@ -77,6 +77,9 @@ class XCN(HL7Model):
         XCN.18 (opt) - name assembly order (ID)
     """
 
+    datatype_id = 'XCN'
+    version = '2.4'
+
     xcn_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -86,6 +89,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.1",
         title="ID number (ST)",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_2: Optional[FN] = Field(
@@ -97,6 +101,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.2",
         title="family name",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'FN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_3: Optional[str] = Field(
@@ -108,6 +113,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.3",
         title="given name",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_4: Optional[str] = Field(
@@ -119,6 +125,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.4",
         title="second and further given names or initials thereof",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_5: Optional[str] = Field(
@@ -130,6 +137,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.5",
         title="suffix (e.g., JR or III)",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_6: Optional[str] = Field(
@@ -141,6 +149,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.6",
         title="prefix (e.g., DR)",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_7: Optional[str] = Field(
@@ -152,6 +161,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.7",
         title="degree (e.g., MD)",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_8: Optional[str] = Field(
@@ -163,6 +173,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.8",
         title="source table",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_9: Optional[HD] = Field(
@@ -174,6 +185,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.9",
         title="assigning authority",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_10: Optional[str] = Field(
@@ -185,6 +197,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.10",
         title="name type code",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_11: Optional[str] = Field(
@@ -196,6 +209,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.11",
         title="identifier check digit",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_12: Optional[str] = Field(
@@ -207,6 +221,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.12",
         title="code identifying the check digit scheme employed",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_13: Optional[str] = Field(
@@ -218,6 +233,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.13",
         title="identifier type code (IS)",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_14: Optional[HD] = Field(
@@ -229,6 +245,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.14",
         title="assigning facility",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_15: Optional[str] = Field(
@@ -240,6 +257,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.15",
         title="Name Representation code",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_16: Optional[CE] = Field(
@@ -251,6 +269,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.16",
         title="name context",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_17: Optional[DR] = Field(
@@ -262,6 +281,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.17",
         title="name validity range",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'DR', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     xcn_18: Optional[str] = Field(
@@ -273,6 +293,7 @@ class XCN(HL7Model):
         ),
         serialization_alias="XCN.18",
         title="name assembly order",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

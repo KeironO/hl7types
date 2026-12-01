@@ -11,12 +11,12 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class ERL(HL7Model):
+class ERL(HL7Composite):
     """Error location (S2.A.28).
 
     Attributes
@@ -40,6 +40,9 @@ class ERL(HL7Model):
         ERL.6 (opt) - Sub-Component Number (NM)
     """
 
+    datatype_id = 'ERL'
+    version = '2.8.2'
+
     erl_1: str = Field(
         max_length=3,
         validation_alias=AliasChoices(
@@ -49,6 +52,7 @@ class ERL(HL7Model):
         ),
         serialization_alias="ERL.1",
         title="Segment ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     erl_2: str = Field(
@@ -59,6 +63,7 @@ class ERL(HL7Model):
         ),
         serialization_alias="ERL.2",
         title="Segment Sequence",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     erl_3: Optional[str] = Field(
@@ -70,6 +75,7 @@ class ERL(HL7Model):
         ),
         serialization_alias="ERL.3",
         title="Field Position",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     erl_4: Optional[str] = Field(
@@ -81,6 +87,7 @@ class ERL(HL7Model):
         ),
         serialization_alias="ERL.4",
         title="Field Repetition",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     erl_5: Optional[str] = Field(
@@ -92,6 +99,7 @@ class ERL(HL7Model):
         ),
         serialization_alias="ERL.5",
         title="Component Number",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     erl_6: Optional[str] = Field(
@@ -103,6 +111,7 @@ class ERL(HL7Model):
         ),
         serialization_alias="ERL.6",
         title="Sub-Component Number",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("erl_2", "erl_3", "erl_4", "erl_5", "erl_6", mode='before')

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ADJ import ADJ
 from ..segments.LOC import LOC
@@ -24,7 +24,7 @@ _PSL = PSL
 _ROL = ROL
 
 
-class EHC_E20_PSL_ITEM_INFO(HL7Model):
+class EHC_E20_PSL_ITEM_INFO(HL7Group):
     """HL7 v2 EHC_E20.PSL_ITEM_INFO group.
 
     Attributes:
@@ -34,6 +34,26 @@ class EHC_E20_PSL_ITEM_INFO(HL7Model):
         LOC (Optional[List[LOC]]): Location Identification, optional
         ROL (Optional[List[ROL]]): Role, optional
     """
+
+    group_name = 'EHC_E20.PSL_ITEM_INFO'
+    version = '2.7'
+    declared_members = (
+        Member('PSL', _PSL, 1, 1, 1, 'segment'),
+        Member('NTE', _NTE, 2, 0, None, 'segment'),
+        Member('ADJ', _ADJ, 3, 0, None, 'segment'),
+        Member('LOC', _LOC, 4, 0, None, 'segment'),
+        Member('ROL', _ROL, 5, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PSL', _PSL, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('NTE', _NTE, 2, 0, None, 'segment')),
+            Particle('member', (1, 3), 0, None, member=Member('ADJ', _ADJ, 3, 0, None, 'segment')),
+            Particle('member', (1, 4), 0, None, member=Member('LOC', _LOC, 4, 0, None, 'segment')),
+            Particle('member', (1, 5), 0, None, member=Member('ROL', _ROL, 5, 0, None, 'segment')),
+        )),
+    )
 
     PSL: _PSL = Field(
         title="PSL",

@@ -11,7 +11,7 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .CE import CE
 from .MO import MO
@@ -19,7 +19,7 @@ from .MO import MO
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CP(HL7Model):
+class CP(HL7Composite):
     """Composite price (S2.8.8).
 
     Attributes
@@ -43,6 +43,9 @@ class CP(HL7Model):
         CP.6 (opt) - range type (ID)
     """
 
+    datatype_id = 'CP'
+    version = '2.3'
+
     cp_1: Optional[MO] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -52,6 +55,7 @@ class CP(HL7Model):
         ),
         serialization_alias="CP.1",
         title="price",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cp_2: Optional[str] = Field(
@@ -63,6 +67,7 @@ class CP(HL7Model):
         ),
         serialization_alias="CP.2",
         title="price type",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cp_3: Optional[str] = Field(
@@ -74,6 +79,7 @@ class CP(HL7Model):
         ),
         serialization_alias="CP.3",
         title="from value",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cp_4: Optional[str] = Field(
@@ -85,6 +91,7 @@ class CP(HL7Model):
         ),
         serialization_alias="CP.4",
         title="to value",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cp_5: Optional[CE] = Field(
@@ -96,6 +103,7 @@ class CP(HL7Model):
         ),
         serialization_alias="CP.5",
         title="range units",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cp_6: Optional[str] = Field(
@@ -107,6 +115,7 @@ class CP(HL7Model):
         ),
         serialization_alias="CP.6",
         title="range type",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("cp_3", "cp_4", mode='before')

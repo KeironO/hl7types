@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 
 
-class MFI(HL7Model):
+class MFI(HL7Segment):
     """MASTER FILE IDENTIFICATION (S8.4.1).
 
     Attributes
@@ -39,6 +39,9 @@ class MFI(HL7Model):
         MFI.6 - Response level code (ID) R S8.4.1.6 | 0179 - Response Level
     """
 
+    segment_id = 'MFI'
+    version = '2.2'
+
     mfi_1: CE = Field(
         validation_alias=AliasChoices(
             "mfi_1",
@@ -50,6 +53,7 @@ class MFI(HL7Model):
         description=(
             "R | Item #00658 | Table 0175 - MASTER FILE IDENTIFIER CODE"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfi_2: Optional[str] = Field(
@@ -65,6 +69,7 @@ class MFI(HL7Model):
             "NA | Item #00659 | Table 0176 - MASTER FILE APPLICATION IDENTIFIER | "
             "LEN:6"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfi_3: str = Field(
@@ -78,6 +83,7 @@ class MFI(HL7Model):
         description=(
             "R | Item #00660 | Table 0178 - FILE-LEVEL EVENT CODE | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfi_4: Optional[TS] = Field(
@@ -90,6 +96,7 @@ class MFI(HL7Model):
         serialization_alias="MFI.4",
         title="Entered date / time",
         description="NA | Item #00661",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfi_5: Optional[TS] = Field(
@@ -102,6 +109,7 @@ class MFI(HL7Model):
         serialization_alias="MFI.5",
         title="Effective date / time",
         description="NA | Item #00662",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfi_6: str = Field(
@@ -113,6 +121,7 @@ class MFI(HL7Model):
         serialization_alias="MFI.6",
         title="Response level code",
         description="R | Item #00663 | Table 0179 - Response Level | LEN:2",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

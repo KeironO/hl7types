@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 from ..datatypes.SN import SN
 
 
-class TCD(HL7Model):
+class TCD(HL7Segment):
     """Test Code Detail (S13.4.10).
 
     Attributes
@@ -45,6 +45,9 @@ class TCD(HL7Model):
         TCD.8 - Analyte Repeat Status (CWE) O S13.4.10.8 | 0389 - Analyte repeat status
     """
 
+    segment_id = 'TCD'
+    version = '2.7.1'
+
     tcd_1: CWE = Field(
         validation_alias=AliasChoices(
             "tcd_1",
@@ -54,6 +57,7 @@ class TCD(HL7Model):
         serialization_alias="TCD.1",
         title="Universal Service Identifier",
         description="R | Item #00238",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     tcd_2: Optional[SN] = Field(
@@ -66,6 +70,7 @@ class TCD(HL7Model):
         serialization_alias="TCD.2",
         title="Auto-Dilution Factor",
         description="O | Item #01420",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcd_3: Optional[SN] = Field(
@@ -78,6 +83,7 @@ class TCD(HL7Model):
         serialization_alias="TCD.3",
         title="Rerun Dilution Factor",
         description="O | Item #01421",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcd_4: Optional[SN] = Field(
@@ -90,6 +96,7 @@ class TCD(HL7Model):
         serialization_alias="TCD.4",
         title="Pre-Dilution Factor",
         description="O | Item #01422",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcd_5: Optional[SN] = Field(
@@ -102,6 +109,7 @@ class TCD(HL7Model):
         serialization_alias="TCD.5",
         title="Endogenous Content of Pre-Dilution Diluent",
         description="O | Item #01413",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'SN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcd_6: Optional[str] = Field(
@@ -114,6 +122,7 @@ class TCD(HL7Model):
         serialization_alias="TCD.6",
         title="Automatic Repeat Allowed",
         description="O | Item #01416 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcd_7: Optional[str] = Field(
@@ -126,6 +135,7 @@ class TCD(HL7Model):
         serialization_alias="TCD.7",
         title="Reflex Allowed",
         description="O | Item #01424 | Table 0136 - Yes/no Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     tcd_8: Optional[CWE] = Field(
@@ -138,6 +148,7 @@ class TCD(HL7Model):
         serialization_alias="TCD.8",
         title="Analyte Repeat Status",
         description="O | Item #01425 | Table 0389 - Analyte repeat status",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

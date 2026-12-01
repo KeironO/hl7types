@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class OM3(HL7Model):
+class OM3(HL7Segment):
     """CATEGORICAL TEST/OBSERVATION (S7.6.6).
 
     Attributes
@@ -48,6 +48,9 @@ class OM3(HL7Model):
         OM3.8 - Data Type (ID) NA S7.6.6.8
     """
 
+    segment_id = 'OM3'
+    version = '2.2'
+
     om3_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -58,6 +61,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.1",
         title="Segment Type ID",
         description="NA | Item #00585 | LEN:3",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_2: Optional[str] = Field(
@@ -70,6 +74,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.2",
         title="Sequence Number - Test/ Observation Master File",
         description="NA | Item #00586 | LEN:4",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_3: Optional[str] = Field(
@@ -82,6 +87,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.3",
         title="Preferred Coding System",
         description="NA | Item #00636 | LEN:5",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_4: Optional[List[CE]] = Field(
@@ -94,6 +100,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.4",
         title="Valid coded answers",
         description="NA | Item #00637",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om3_5: Optional[List[CE]] = Field(
@@ -106,6 +113,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.5",
         title="Normal test codes for categorical observations",
         description="NA | Item #00638",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     om3_6: Optional[CE] = Field(
@@ -118,6 +126,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.6",
         title="Abnormal test codes for categorical observations",
         description="NA | Item #00639",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_7: Optional[CE] = Field(
@@ -130,6 +139,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.7",
         title="Critical test codes for categorical observations",
         description="NA | Item #00640",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     om3_8: Optional[str] = Field(
@@ -142,6 +152,7 @@ class OM3(HL7Model):
         serialization_alias="OM3.8",
         title="Data Type",
         description="NA | Item #00641 | LEN:2",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("om3_2", mode='before')

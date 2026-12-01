@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.PR1 import PR1
 from ..segments.ROL import ROL
@@ -18,13 +18,27 @@ _PR1 = PR1
 _ROL = ROL
 
 
-class ADT_A01_PROCEDURE(HL7Model):
+class ADT_A01_PROCEDURE(HL7Group):
     """HL7 v2 ADT_A01.PROCEDURE group.
 
     Attributes:
         PR1 (PR1): Procedures, required
         ROL (Optional[List[ROL]]): Role, optional
     """
+
+    group_name = 'ADT_A01.PROCEDURE'
+    version = '2.6'
+    declared_members = (
+        Member('PR1', _PR1, 1, 1, 1, 'segment'),
+        Member('ROL', _ROL, 2, 0, None, 'segment'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('PR1', _PR1, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 0, None, member=Member('ROL', _ROL, 2, 0, None, 'segment')),
+        )),
+    )
 
     PR1: _PR1 = Field(
         title="PR1",

@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.TS import TS
 
 
-class MFA(HL7Model):
+class MFA(HL7Segment):
     """MFA - master file acknowledgment segment (S8.4.3).
 
     Attributes
@@ -39,6 +39,9 @@ class MFA(HL7Model):
         MFA.6 - Primary Key Value Type - MFA (ID) R rep S8.4.3.6 | 0355 - Primary key value type
     """
 
+    segment_id = 'MFA'
+    version = '2.3.1'
+
     mfa_1: str = Field(
         validation_alias=AliasChoices(
             "mfa_1",
@@ -50,6 +53,7 @@ class MFA(HL7Model):
         description=(
             "R | Item #00664 | Table 0180 - Record-level event code | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfa_2: Optional[str] = Field(
@@ -62,6 +66,7 @@ class MFA(HL7Model):
         serialization_alias="MFA.2",
         title="MFN Control ID",
         description="C | Item #00665 | LEN:20",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfa_3: Optional[TS] = Field(
@@ -74,6 +79,7 @@ class MFA(HL7Model):
         serialization_alias="MFA.3",
         title="Event Completion Date/Time",
         description="O | Item #00668",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     mfa_4: CE = Field(
@@ -87,6 +93,7 @@ class MFA(HL7Model):
         description=(
             "R | Item #00669 | Table 0181 - MFN record-level error return"
         ),
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     mfa_5: List[CE] = Field(
@@ -99,6 +106,7 @@ class MFA(HL7Model):
         serialization_alias="MFA.5",
         title="Primary Key Value – MFA",
         description="R | Item #01308",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     mfa_6: List[str] = Field(
@@ -113,6 +121,7 @@ class MFA(HL7Model):
         description=(
             "R | Item #01320 | Table 0355 - Primary key value type | LEN:3"
         ),
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'ID', "hl7_min_occurs": 1, "hl7_max_occurs": None},
     )
 
     model_config = ConfigDict(populate_by_name=True)

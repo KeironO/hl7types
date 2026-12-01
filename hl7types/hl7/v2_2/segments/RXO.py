@@ -11,14 +11,14 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class RXO(HL7Model):
+class RXO(HL7Segment):
     """PHARMACY PRESCRIPTION ORDER (S4.8.2).
 
     Attributes
@@ -75,6 +75,9 @@ class RXO(HL7Model):
         RXO.17 - Requested Give Per (Time Unit) (ST) C S4.8.2.17
     """
 
+    segment_id = 'RXO'
+    version = '2.2'
+
     rxo_1: CE = Field(
         validation_alias=AliasChoices(
             "rxo_1",
@@ -84,6 +87,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.1",
         title="Requested Give Code",
         description="R | Item #00292",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxo_2: str = Field(
@@ -95,6 +99,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.2",
         title="Requested Give Amount - Minimum",
         description="R | Item #00293 | LEN:20",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxo_3: Optional[str] = Field(
@@ -107,6 +112,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.3",
         title="Requested Give Amount - Maximum",
         description="NA | Item #00294 | LEN:20",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_4: CE = Field(
@@ -118,6 +124,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.4",
         title="Requested Give Units",
         description="R | Item #00295",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxo_5: Optional[CE] = Field(
@@ -130,6 +137,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.5",
         title="Requested Dosage Form",
         description="NA | Item #00296",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_6: Optional[List[CE]] = Field(
@@ -142,6 +150,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.6",
         title="Provider's Pharmacy Instructions",
         description="NA | Item #00297",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxo_7: Optional[List[CE]] = Field(
@@ -154,6 +163,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.7",
         title="Provider's Administration Instructions",
         description="NA | Item #00298",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     rxo_8: Optional[str] = Field(
@@ -166,6 +176,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.8",
         title="Deliver-to location",
         description="C | Item #00299",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_9: Optional[str] = Field(
@@ -180,6 +191,7 @@ class RXO(HL7Model):
         description=(
             "NA | Item #00300 | Table 0161 - ALLOW SUBSTITUTION | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_10: Optional[CE] = Field(
@@ -192,6 +204,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.10",
         title="Requested Dispense Code",
         description="C | Item #00301",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_11: Optional[str] = Field(
@@ -204,6 +217,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.11",
         title="Requested Dispense Amount",
         description="C | Item #00302 | LEN:20",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_12: Optional[CE] = Field(
@@ -216,6 +230,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.12",
         title="Requested Dispense Units",
         description="C | Item #00303",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_13: Optional[str] = Field(
@@ -228,6 +243,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.13",
         title="Number of Refills",
         description="NA | Item #00304 | LEN:3",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_14: Optional[str] = Field(
@@ -240,6 +256,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.14",
         title="Ordering Provider's DEA Number",
         description="C | Item #00305",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_15: Optional[str] = Field(
@@ -252,6 +269,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.15",
         title="Pharmacist Verifier ID",
         description="C | Item #00306",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'CN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_16: Optional[str] = Field(
@@ -264,6 +282,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.16",
         title="Needs Human Review",
         description="NA | Item #00307 | LEN:1",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxo_17: Optional[str] = Field(
@@ -276,6 +295,7 @@ class RXO(HL7Model):
         serialization_alias="RXO.17",
         title="Requested Give Per (Time Unit)",
         description="C | Item #00308 | LEN:20",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("rxo_2", "rxo_3", "rxo_11", "rxo_13", mode='before')

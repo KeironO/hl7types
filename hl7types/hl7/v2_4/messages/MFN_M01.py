@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Message, Member, Particle
 
 from ..segments.MFI import MFI
 from ..segments.MSH import MSH
@@ -21,7 +21,7 @@ _MFN_M01_MF = MFN_M01_MF
 _MSH = MSH
 
 
-class MFN_M01(HL7Model):
+class MFN_M01(HL7Message):
     """MFN/MFK - Master file not otherwise specified (for backward compatibility only) (S8).
 
     Attributes:
@@ -29,6 +29,22 @@ class MFN_M01(HL7Model):
         MFI (MFI): Master File Identification, required
         MF (List[MFN_M01_MF]): required
     """
+
+    structure_id = 'MFN_M01'
+    version = '2.4'
+    declared_members = (
+        Member('MSH', _MSH, 1, 1, 1, 'segment'),
+        Member('MFI', _MFI, 2, 1, 1, 'segment'),
+        Member('MF', _MFN_M01_MF, 3, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 1, 1, member=Member('MSH', _MSH, 1, 1, 1, 'segment')),
+            Particle('member', (1, 2), 1, 1, member=Member('MFI', _MFI, 2, 1, 1, 'segment')),
+            Particle('member', (1, 3), 1, None, member=Member('MF', _MFN_M01_MF, 3, 1, None, 'group')),
+        )),
+    )
 
     MSH: _MSH = Field(
         title="MSH",

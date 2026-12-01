@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Group, Member, Particle
 
 from ..segments.ORC import ORC
 
@@ -19,13 +19,27 @@ _CSU_C09_RX_ADMIN = CSU_C09_RX_ADMIN
 _ORC = ORC
 
 
-class CSU_C09_STUDY_PHARM(HL7Model):
+class CSU_C09_STUDY_PHARM(HL7Group):
     """HL7 v2 CSU_C09.STUDY_PHARM group.
 
     Attributes:
         ORC (Optional[ORC]): Common Order, optional
         RX_ADMIN (List[CSU_C09_RX_ADMIN]): required
     """
+
+    group_name = 'CSU_C09.STUDY_PHARM'
+    version = '2.5'
+    declared_members = (
+        Member('ORC', _ORC, 1, 0, 1, 'segment'),
+        Member('RX_ADMIN', _CSU_C09_RX_ADMIN, 2, 1, None, 'group'),
+    )
+
+    declared_structure = (
+        Particle('sequence', (1,), 1, 1, children=(
+            Particle('member', (1, 1), 0, 1, member=Member('ORC', _ORC, 1, 0, 1, 'segment')),
+            Particle('member', (1, 2), 1, None, member=Member('RX_ADMIN', _CSU_C09_RX_ADMIN, 2, 1, None, 'group')),
+        )),
+    )
 
     ORC: Optional[_ORC] = Field(
         default=None,

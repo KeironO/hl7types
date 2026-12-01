@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CWE import CWE
 
 
-class RXR(HL7Model):
+class RXR(HL7Segment):
     """Pharmacy/Treatment Route (S4.A.2).
 
     Attributes
@@ -38,6 +38,9 @@ class RXR(HL7Model):
         RXR.6 - Administration Site Modifier (CWE) O S4.A.2.6 | 0495 - Body Site Modifier
     """
 
+    segment_id = 'RXR'
+    version = '2.8.2'
+
     rxr_1: CWE = Field(
         validation_alias=AliasChoices(
             "rxr_1",
@@ -47,6 +50,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.1",
         title="Route",
         description="R | Item #00309 | Table 0162 - Route of Administration",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     rxr_2: Optional[CWE] = Field(
@@ -59,6 +63,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.2",
         title="Administration Site",
         description="O | Item #00310 | Table 0550 - Body Parts",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxr_3: Optional[CWE] = Field(
@@ -71,6 +76,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.3",
         title="Administration Device",
         description="O | Item #00311 | Table 0164 - Administration Device",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxr_4: Optional[CWE] = Field(
@@ -83,6 +89,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.4",
         title="Administration Method",
         description="O | Item #00312 | Table 0165 - Administration Method",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxr_5: Optional[CWE] = Field(
@@ -95,6 +102,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.5",
         title="Routing Instruction",
         description="O | Item #01315 | Table 9999 - no table for CE",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     rxr_6: Optional[CWE] = Field(
@@ -107,6 +115,7 @@ class RXR(HL7Model):
         serialization_alias="RXR.6",
         title="Administration Site Modifier",
         description="O | Item #01670 | Table 0495 - Body Site Modifier",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

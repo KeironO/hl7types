@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CE import CE
 from ..datatypes.CX import CX
@@ -17,7 +17,7 @@ from ..datatypes.XCN import XCN
 from ..datatypes.XON import XON
 
 
-class PD1(HL7Model):
+class PD1(HL7Segment):
     """Patient Demographic (S3.3.9).
 
     Attributes
@@ -59,6 +59,9 @@ class PD1(HL7Model):
         PD1.12 - Protection Indicator (ID) O S3.3.5 | 0136 - Yes/No Indicator
     """
 
+    segment_id = 'PD1'
+    version = '2.3'
+
     pd1_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -69,6 +72,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.1",
         title="Living Dependency",
         description="O | Item #00755 | Table 0223 - Living Dependency | LEN:2",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pd1_2: Optional[str] = Field(
@@ -83,6 +87,7 @@ class PD1(HL7Model):
         description=(
             "O | Item #00742 | Table 0220 - Living Arrangements | LEN:2"
         ),
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pd1_3: Optional[List[XON]] = Field(
@@ -95,6 +100,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.3",
         title="Patient Primary Facility",
         description="O | Item #00756",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pd1_4: Optional[List[XCN]] = Field(
@@ -107,6 +113,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.4",
         title="Patient Primary Care Provider Name & ID No.",
         description="O | Item #00757",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pd1_5: Optional[str] = Field(
@@ -119,6 +126,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.5",
         title="Student Indicator",
         description="O | Item #00745 | Table 0231 - Student Status | LEN:2",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pd1_6: Optional[str] = Field(
@@ -131,6 +139,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.6",
         title="Handicap",
         description="O | Item #00753 | Table 0295 - Handicap | LEN:2",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pd1_7: Optional[str] = Field(
@@ -143,6 +152,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.7",
         title="Living Will",
         description="O | Item #00759 | Table 0315 - Living Will | LEN:2",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pd1_8: Optional[str] = Field(
@@ -155,6 +165,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.8",
         title="Organ Donor",
         description="O | Item #00760 | Table 0316 - Organ Donor | LEN:2",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'IS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pd1_9: Optional[str] = Field(
@@ -167,6 +178,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.9",
         title="Separate Bill",
         description="O | Item #00761 | Table 0136 - Yes/No Indicator | LEN:2",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pd1_10: Optional[List[CX]] = Field(
@@ -179,6 +191,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.10",
         title="Duplicate Patient",
         description="O | Item #00762",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'CX', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     pd1_11: Optional[CE] = Field(
@@ -191,6 +204,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.11",
         title="Publicity Indicator",
         description="O | Item #00743 | Table 0215 - Publicity Code",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     pd1_12: Optional[str] = Field(
@@ -203,6 +217,7 @@ class PD1(HL7Model):
         serialization_alias="PD1.12",
         title="Protection Indicator",
         description="O | Item #00744 | Table 0136 - Yes/No Indicator | LEN:1",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)

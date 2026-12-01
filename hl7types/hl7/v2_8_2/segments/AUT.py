@@ -11,8 +11,8 @@ import re
 
 from typing import Optional, List
 from pydantic import AliasChoices, ConfigDict, Field, ValidationInfo, field_validator
-from hl7types.hl7 import HL7Model
 from hl7types.hl7._validators import _apply_dt_fallback
+from hl7types.hl7 import HL7Segment
 
 from ..datatypes.CP import CP
 from ..datatypes.CQ import CQ
@@ -26,7 +26,7 @@ from ..datatypes.XTN import XTN
 _RE_DTM = re.compile(r'(\d{4}([01]\d(\d{2}([012]\d([0-5]\d([0-5]\d(\.\d(\d(\d(\d)?)?)?)?)?)?)?)?)?)?([+\-]\d{4})?')
 
 
-class AUT(HL7Model):
+class AUT(HL7Segment):
     """Authorization Information (S11.8.2).
 
     Attributes
@@ -119,6 +119,9 @@ class AUT(HL7Model):
         AUT.29 - Action Code (ID) O S11.8.2.29 | 0206 - Segment Action Code
     """
 
+    segment_id = 'AUT'
+    version = '2.8.2'
+
     aut_1: Optional[CWE] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -129,6 +132,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.1",
         title="Authorizing Payor, Plan ID",
         description="O | Item #01146 | Table 0072 - Insurance Plan ID",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_2: CWE = Field(
@@ -140,6 +144,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.2",
         title="Authorizing Payor, Company ID",
         description="R | Item #01147 | Table 0285 - Insurance Company ID Codes",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     aut_3: Optional[str] = Field(
@@ -152,6 +157,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.3",
         title="Authorizing Payor, Company Name",
         description="O | Item #01148",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_4: Optional[str] = Field(
@@ -164,6 +170,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.4",
         title="Authorization Effective Date",
         description="O | Item #01149",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_5: Optional[str] = Field(
@@ -176,6 +183,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.5",
         title="Authorization Expiration Date",
         description="O | Item #01150",
+        json_schema_extra={"hl7_position": 5, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_6: Optional[EI] = Field(
@@ -188,6 +196,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.6",
         title="Authorization Identifier",
         description="C | Item #01151",
+        json_schema_extra={"hl7_position": 6, "hl7_datatype": 'EI', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_7: Optional[CP] = Field(
@@ -200,6 +209,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.7",
         title="Reimbursement Limit",
         description="O | Item #01152",
+        json_schema_extra={"hl7_position": 7, "hl7_datatype": 'CP', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_8: Optional[CQ] = Field(
@@ -212,6 +222,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.8",
         title="Requested Number of Treatments",
         description="O | Item #01153",
+        json_schema_extra={"hl7_position": 8, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_9: Optional[CQ] = Field(
@@ -224,6 +235,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.9",
         title="Authorized Number of Treatments",
         description="O | Item #01154",
+        json_schema_extra={"hl7_position": 9, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_10: Optional[str] = Field(
@@ -236,6 +248,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.10",
         title="Process Date",
         description="O | Item #01145",
+        json_schema_extra={"hl7_position": 10, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_11: Optional[List[CWE]] = Field(
@@ -248,6 +261,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.11",
         title="Requested Discipline(s)",
         description="O | Item #02375",
+        json_schema_extra={"hl7_position": 11, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     aut_12: Optional[List[CWE]] = Field(
@@ -260,6 +274,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.12",
         title="Authorized Discipline(s)",
         description="O | Item #02376",
+        json_schema_extra={"hl7_position": 12, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": None},
     )
 
     aut_13: CWE = Field(
@@ -271,6 +286,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.13",
         title="Authorization Referral Type",
         description="R | Item #03413",
+        json_schema_extra={"hl7_position": 13, "hl7_datatype": 'CWE', "hl7_min_occurs": 1, "hl7_max_occurs": 1},
     )
 
     aut_14: Optional[CWE] = Field(
@@ -283,6 +299,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.14",
         title="Approval Status",
         description="O | Item #03414",
+        json_schema_extra={"hl7_position": 14, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_15: Optional[str] = Field(
@@ -295,6 +312,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.15",
         title="Planned Treatment Stop Date",
         description="O | Item #03415 | LEN:24",
+        json_schema_extra={"hl7_position": 15, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_16: Optional[CWE] = Field(
@@ -307,6 +325,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.16",
         title="Clinical Service",
         description="O | Item #03416",
+        json_schema_extra={"hl7_position": 16, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_17: Optional[str] = Field(
@@ -319,6 +338,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.17",
         title="Reason Text",
         description="O | Item #03417 | LEN:60",
+        json_schema_extra={"hl7_position": 17, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_18: Optional[CQ] = Field(
@@ -331,6 +351,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.18",
         title="Number of Authorized Treatments/Units",
         description="O | Item #03418",
+        json_schema_extra={"hl7_position": 18, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_19: Optional[CQ] = Field(
@@ -343,6 +364,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.19",
         title="Number of Used Treatments/Units",
         description="O | Item #03419",
+        json_schema_extra={"hl7_position": 19, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_20: Optional[CQ] = Field(
@@ -355,6 +377,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.20",
         title="Number of Schedule Treatments/Units",
         description="O | Item #03420",
+        json_schema_extra={"hl7_position": 20, "hl7_datatype": 'CQ', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_21: Optional[CWE] = Field(
@@ -367,6 +390,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.21",
         title="Encounter Type",
         description="O | Item #03421",
+        json_schema_extra={"hl7_position": 21, "hl7_datatype": 'CWE', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_22: Optional[MO] = Field(
@@ -379,6 +403,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.22",
         title="Remaining Benefit Amount",
         description="O | Item #03422",
+        json_schema_extra={"hl7_position": 22, "hl7_datatype": 'MO', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_23: Optional[XON] = Field(
@@ -391,6 +416,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.23",
         title="Authorized Provider",
         description="O | Item #03423",
+        json_schema_extra={"hl7_position": 23, "hl7_datatype": 'XON', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_24: Optional[XCN] = Field(
@@ -403,6 +429,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.24",
         title="Authorized Health Professional",
         description="O | Item #03424",
+        json_schema_extra={"hl7_position": 24, "hl7_datatype": 'XCN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_25: Optional[str] = Field(
@@ -415,6 +442,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.25",
         title="Source Text",
         description="O | Item #03425 | LEN:60",
+        json_schema_extra={"hl7_position": 25, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_26: Optional[str] = Field(
@@ -427,6 +455,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.26",
         title="Source Date",
         description="O | Item #03426 | LEN:24",
+        json_schema_extra={"hl7_position": 26, "hl7_datatype": 'DTM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_27: Optional[XTN] = Field(
@@ -439,6 +468,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.27",
         title="Source Phone",
         description="O | Item #03427",
+        json_schema_extra={"hl7_position": 27, "hl7_datatype": 'XTN', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_28: Optional[str] = Field(
@@ -451,6 +481,7 @@ class AUT(HL7Model):
         serialization_alias="AUT.28",
         title="Comment",
         description="O | Item #03428 | LEN:254",
+        json_schema_extra={"hl7_position": 28, "hl7_datatype": 'ST', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     aut_29: Optional[str] = Field(
@@ -465,6 +496,7 @@ class AUT(HL7Model):
         description=(
             "O | Item #03429 | Table 0206 - Segment Action Code | LEN:1"
         ),
+        json_schema_extra={"hl7_position": 29, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("aut_4", "aut_5", "aut_10", "aut_15", "aut_26", mode='before')

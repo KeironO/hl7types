@@ -11,14 +11,14 @@ import re
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field, field_validator
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .HD import HD
 
 _RE_NM = re.compile(r'(\+|\-)?\d*\.?\d*')
 
 
-class CK(HL7Model):
+class CK(HL7Composite):
     """Composite id with check digit (S2.8.5).
 
     Attributes
@@ -36,6 +36,9 @@ class CK(HL7Model):
         CK.4 (opt) - assigning authority (HD)
     """
 
+    datatype_id = 'CK'
+    version = '2.3.1'
+
     ck_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -45,6 +48,7 @@ class CK(HL7Model):
         ),
         serialization_alias="CK.1",
         title="ID number (NM)",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ck_2: Optional[str] = Field(
@@ -56,6 +60,7 @@ class CK(HL7Model):
         ),
         serialization_alias="CK.2",
         title="check digit",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'NM', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ck_3: Optional[str] = Field(
@@ -67,6 +72,7 @@ class CK(HL7Model):
         ),
         serialization_alias="CK.3",
         title="code identifying the check digit scheme employed",
+        json_schema_extra={"hl7_position": 3, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     ck_4: Optional[HD] = Field(
@@ -78,6 +84,7 @@ class CK(HL7Model):
         ),
         serialization_alias="CK.4",
         title="assigning authority",
+        json_schema_extra={"hl7_position": 4, "hl7_datatype": 'HD', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     @field_validator("ck_1", "ck_2", mode='before')

@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from typing import Optional
 from pydantic import AliasChoices, ConfigDict, Field
-from hl7types.hl7 import HL7Model
+from hl7types.hl7 import HL7Composite
 
 from .TS import TS
 
 
-class CM_CCD(HL7Model):
+class CM_CCD(HL7Composite):
     """Charge time.
 
     Attributes
@@ -26,6 +26,9 @@ class CM_CCD(HL7Model):
         CM_CCD.2 (opt) - date/time (TS)
     """
 
+    datatype_id = 'CM_CCD'
+    version = '2.2'
+
     cm_ccd_1: Optional[str] = Field(
         default=None,
         validation_alias=AliasChoices(
@@ -35,6 +38,7 @@ class CM_CCD(HL7Model):
         ),
         serialization_alias="CM_CCD.1",
         title="When to Charge",
+        json_schema_extra={"hl7_position": 1, "hl7_datatype": 'ID', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     cm_ccd_2: Optional[TS] = Field(
@@ -46,6 +50,7 @@ class CM_CCD(HL7Model):
         ),
         serialization_alias="CM_CCD.2",
         title="date/time",
+        json_schema_extra={"hl7_position": 2, "hl7_datatype": 'TS', "hl7_min_occurs": 0, "hl7_max_occurs": 1},
     )
 
     model_config = ConfigDict(populate_by_name=True)
