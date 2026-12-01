@@ -163,9 +163,10 @@ def _parse_file(path: Path) -> tuple[str, str, list[FieldInfo]] | None:
             base_path = path.parent / f"{base_name}.py"
             if base_path.exists():
                 base = _parse_file(base_path)
-                if base is not None:
-                    _, _, inherited = base
-                    return cls_name, summary, inherited
+                if base is None:
+                    continue
+                _, _, inherited = base
+                return cls_name, summary, inherited
 
     return None
 

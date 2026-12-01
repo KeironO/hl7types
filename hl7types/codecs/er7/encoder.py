@@ -221,28 +221,29 @@ def encode_er7(model: BaseModel, segment_separator: str = "\r") -> str:
 
     enc = DEFAULT_ENCODING
     for seg in segments:
-        if type(seg).__name__ in DELIM_DEF:
-            d = seg.model_dump(by_alias=True)
-            msh1 = d.get("MSH.1") or d.get("FHS.1") or d.get("BHS.1")
-            msh2 = d.get("MSH.2") or d.get("FHS.2") or d.get("BHS.2")
-            msh12 = d.get("MSH.12") or d.get("FHS.12") or d.get("BHS.12")
-            if isinstance(msh12, str):
-                hl7_version = msh12
-            elif isinstance(msh12, dict):
-                # VID composite , first component is the version string
-                hl7_version = next((v for v in msh12.values() if isinstance(v, str)), None)  # type: ignore
-            else:
-                hl7_version = None
-            field_sep = msh1 if isinstance(msh1, str) and msh1 else DEFAULT_ENCODING.field
-            base = EncodingChars.from_msh2(msh2, hl7_version) if msh2 else DEFAULT_ENCODING
-            enc = EncodingChars(
-                field=field_sep,
-                component=base.component,
-                repetition=base.repetition,
-                escape=base.escape,
-                subcomponent=base.subcomponent,
-                truncation=base.truncation,
-            )
-            break
+        if type(seg).__name__ not in DELIM_DEF:
+            continue
+        d = seg.model_dump(by_alias=True)
+        msh1 = d.get("MSH.1") or d.get("FHS.1") or d.get("BHS.1")
+        msh2 = d.get("MSH.2") or d.get("FHS.2") or d.get("BHS.2")
+        msh12 = d.get("MSH.12") or d.get("FHS.12") or d.get("BHS.12")
+        if isinstance(msh12, str):
+            hl7_version = msh12
+        elif isinstance(msh12, dict):
+            # VID composite , first component is the version string
+            hl7_version = next((v for v in msh12.values() if isinstance(v, str)), None)  # type: ignore
+        else:
+            hl7_version = None
+        field_sep = msh1 if isinstance(msh1, str) and msh1 else DEFAULT_ENCODING.field
+        base = EncodingChars.from_msh2(msh2, hl7_version) if msh2 else DEFAULT_ENCODING
+        enc = EncodingChars(
+            field=field_sep,
+            component=base.component,
+            repetition=base.repetition,
+            escape=base.escape,
+            subcomponent=base.subcomponent,
+            truncation=base.truncation,
+        )
+        break
 
     return segment_separator.join(encode_er7_segment(seg, enc) for seg in segments)
